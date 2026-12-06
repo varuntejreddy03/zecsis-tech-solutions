@@ -30,7 +30,7 @@ const POINTER_RADIUS = 150
 const POINTER_PUSH = 14
 
 const HERO_SCRIM_CLASS =
-  "pointer-events-none absolute inset-0 bg-[rgba(10,46,36,0.84)] sm:bg-[linear-gradient(96deg,rgba(10,46,36,0.96)_0%,rgba(10,46,36,0.88)_42%,rgba(10,46,36,0.34)_66%,rgba(10,46,36,0.04)_100%)]"
+  "pointer-events-none absolute inset-0 bg-[rgba(10,46,36,0.78)] sm:bg-[linear-gradient(94deg,rgba(10,46,36,0.96)_0%,rgba(10,46,36,0.88)_38%,rgba(10,46,36,0.22)_54%,rgba(10,46,36,0)_66%)]"
 
 type LiveNode = {
   baseX: number
@@ -52,19 +52,18 @@ type RingParticle = {
 
 function createRingParticles(): RingParticle[] {
   const particles: RingParticle[] = []
-  const count = 110
+  const count = 220
   for (let i = 0; i < count; i++) {
     const t = i / count
     const angle = t * Math.PI * 2 + (i % 7) * 0.13
-    // Layered orbital band around the hub
-    const band = (i % 5) - 2
+    const band = (i % 6) - 2.5
     particles.push({
       angle,
-      ringRadius: 132 + band * 20 + Math.sin(i * 1.9) * 14,
-      yOffset: Math.cos(i * 2.3) * 38,
-      size: 1.5 + (i % 4) * 0.55,
+      ringRadius: 120 + band * 22 + Math.sin(i * 1.9) * 18,
+      yOffset: Math.cos(i * 2.3) * 44,
+      size: 1.8 + (i % 4) * 0.65,
       tone: i % 3 === 0 ? "emerald" : "gold",
-      speed: 0.14 + (i % 3) * 0.03,
+      speed: 0.18 + (i % 3) * 0.04,
     })
   }
   return particles
@@ -163,19 +162,19 @@ function LiveNetwork({
       const hubNode = hubIndex >= 0 ? nodes[hubIndex] : undefined
       const centerX = hubNode ? hubNode.x : w * 0.76
       const centerY = hubNode ? hubNode.y : h * 0.5
-      const ringScale = Math.min(w, h) / 520
+      const ringScale = Math.min(w, h) / 460
 
-      // Subtle radial depth aura behind the right-side hub
+      // Vivid radial depth aura behind the right-side hub
       const aura = ctx.createRadialGradient(
         centerX,
         centerY,
-        12,
+        16,
         centerX,
         centerY,
-        250 * ringScale,
+        290 * ringScale,
       )
-      aura.addColorStop(0, "rgba(200, 155, 60, 0.14)")
-      aura.addColorStop(0.5, "rgba(47, 119, 96, 0.10)")
+      aura.addColorStop(0, "rgba(217, 174, 85, 0.24)")
+      aura.addColorStop(0.45, "rgba(47, 119, 96, 0.16)")
       aura.addColorStop(1, "rgba(10, 46, 36, 0)")
       ctx.fillStyle = aura
       ctx.fillRect(0, 0, w, h)
@@ -215,12 +214,12 @@ function LiveNetwork({
         const perspective = 480 / (480 + pz)
         const sx = centerX + rx * perspective
         const sy = centerY + py * perspective
-        const depthAlpha = Math.max(0.14, Math.min(0.85, (perspective - 0.65) * 1.4))
+        const depthAlpha = Math.max(0.24, Math.min(0.95, (perspective - 0.62) * 1.6))
 
         ctx.fillStyle =
           p.tone === "gold"
-            ? `rgba(227, 192, 120, ${depthAlpha.toFixed(2)})`
-            : `rgba(127, 179, 157, ${(depthAlpha * 0.75).toFixed(2)})`
+            ? `rgba(238, 217, 164, ${depthAlpha.toFixed(2)})`
+            : `rgba(94, 212, 184, ${(depthAlpha * 0.85).toFixed(2)})`
         ctx.beginPath()
         ctx.arc(sx, sy, p.size * perspective, 0, Math.PI * 2)
         ctx.fill()
@@ -251,94 +250,107 @@ function LiveNetwork({
         const na = nodes[a]
         const nb = nodes[b]
         if (!na || !nb) return
-        ctx.strokeStyle = "rgba(200, 155, 60, 0.30)"
-        ctx.lineWidth = 1.2
+        ctx.strokeStyle = "rgba(227, 192, 120, 0.46)"
+        ctx.lineWidth = 1.4
         ctx.beginPath()
         ctx.moveTo(na.x, na.y)
         ctx.lineTo(nb.x, nb.y)
         ctx.stroke()
 
-        pulsesRef.current[i] = (pulsesRef.current[i] + dt * 0.12) % 1
+        pulsesRef.current[i] = (pulsesRef.current[i] + dt * 0.16) % 1
         const p = pulsesRef.current[i]
         const px = na.x + (nb.x - na.x) * p
         const py = na.y + (nb.y - na.y) * p
-        ctx.fillStyle = "rgba(227, 192, 120, 0.25)"
+        ctx.fillStyle = "rgba(238, 217, 164, 0.38)"
         ctx.beginPath()
-        ctx.arc(px, py, 6, 0, Math.PI * 2)
+        ctx.arc(px, py, 7, 0, Math.PI * 2)
         ctx.fill()
-        ctx.fillStyle = "#e3c078"
+        ctx.fillStyle = "#f7ecd2"
         ctx.beginPath()
-        ctx.arc(px, py, 2.4, 0, Math.PI * 2)
+        ctx.arc(px, py, 2.8, 0, Math.PI * 2)
         ctx.fill()
       })
 
-      // Constellation nodes and hub.
+      // Constellation nodes and hub (with crisp service labels on wide heroes).
+      const showNodeLabels = w >= 960
       layout.nodes.forEach((node, i) => {
         const n = nodes[i]
         if (!n) return
 
         if (node.kind === "small") {
-          ctx.fillStyle = "rgba(200, 155, 60, 0.9)"
+          ctx.fillStyle = "rgba(227, 192, 120, 0.95)"
           ctx.beginPath()
-          ctx.arc(n.x, n.y, 3.5, 0, Math.PI * 2)
+          ctx.arc(n.x, n.y, 4, 0, Math.PI * 2)
           ctx.fill()
           return
         }
 
         if (node.kind === "hub") {
-          ctx.strokeStyle = "rgba(227, 192, 120, 0.28)"
-          ctx.lineWidth = 1
-          ctx.setLineDash([2, 6])
+          ctx.strokeStyle = "rgba(238, 217, 164, 0.36)"
+          ctx.lineWidth = 1.2
+          ctx.setLineDash([3, 6])
           ctx.beginPath()
-          ctx.arc(n.x, n.y, 58, 0, Math.PI * 2)
+          ctx.arc(n.x, n.y, 68, 0, Math.PI * 2)
           ctx.stroke()
-          ctx.strokeStyle = "rgba(227, 192, 120, 0.60)"
+          ctx.strokeStyle = "rgba(238, 217, 164, 0.72)"
           ctx.setLineDash([2, 5])
           ctx.beginPath()
-          ctx.arc(n.x, n.y, 38, 0, Math.PI * 2)
+          ctx.arc(n.x, n.y, 44, 0, Math.PI * 2)
           ctx.stroke()
           ctx.setLineDash([])
           ctx.fillStyle = "#0a2e24"
-          ctx.strokeStyle = "#e3c078"
-          ctx.lineWidth = 1.75
+          ctx.strokeStyle = "#eed9a4"
+          ctx.lineWidth = 2
           ctx.beginPath()
-          ctx.arc(n.x, n.y, 28, 0, Math.PI * 2)
+          ctx.arc(n.x, n.y, 32, 0, Math.PI * 2)
           ctx.fill()
           ctx.stroke()
           if (node.hubIcon === "phone") {
-            ctx.strokeStyle = "#e3c078"
-            ctx.lineWidth = 4
+            ctx.strokeStyle = "#eed9a4"
+            ctx.lineWidth = 4.5
             ctx.lineCap = "round"
             ctx.beginPath()
-            ctx.arc(n.x, n.y, 11, Math.PI * 0.75, Math.PI * 1.75)
+            ctx.arc(n.x, n.y, 12, Math.PI * 0.75, Math.PI * 1.75)
             ctx.stroke()
-            ctx.fillStyle = "#e3c078"
+            ctx.fillStyle = "#eed9a4"
             ctx.beginPath()
-            ctx.arc(n.x - 8, n.y + 8, 3, 0, Math.PI * 2)
-            ctx.arc(n.x + 8, n.y - 8, 3, 0, Math.PI * 2)
+            ctx.arc(n.x - 9, n.y + 9, 3.2, 0, Math.PI * 2)
+            ctx.arc(n.x + 9, n.y - 9, 3.2, 0, Math.PI * 2)
             ctx.fill()
           } else {
-            ctx.fillStyle = "#e3c078"
-            ctx.font = "600 26px 'Allo', ui-sans-serif, sans-serif"
+            ctx.fillStyle = "#eed9a4"
+            ctx.font = "600 30px 'DM Sans Variable', ui-sans-serif, sans-serif"
             ctx.textAlign = "center"
             ctx.textBaseline = "middle"
             ctx.fillText("Z", n.x, n.y + 1)
           }
         } else {
-          const r = node.number ? 19 : 8
+          const r = node.number ? 20 : 10
           ctx.fillStyle = "#0a2e24"
-          ctx.strokeStyle = "#c89b3c"
-          ctx.lineWidth = 1.5
+          ctx.strokeStyle = "#e3c078"
+          ctx.lineWidth = 1.75
           ctx.beginPath()
           ctx.arc(n.x, n.y, r, 0, Math.PI * 2)
           ctx.fill()
           ctx.stroke()
           if (node.number) {
-            ctx.fillStyle = "#e3c078"
-            ctx.font = "600 15px 'Allo', ui-sans-serif, sans-serif"
+            ctx.fillStyle = "#f7ecd2"
+            ctx.font = "600 15px 'DM Sans Variable', ui-sans-serif, sans-serif"
             ctx.textAlign = "center"
             ctx.textBaseline = "middle"
             ctx.fillText(node.number, n.x, n.y + 0.5)
+          } else {
+            ctx.fillStyle = "#eed9a4"
+            ctx.beginPath()
+            ctx.arc(n.x, n.y, 3, 0, Math.PI * 2)
+            ctx.fill()
+          }
+          if (showNodeLabels && node.label && n.x > w * 0.48) {
+            ctx.fillStyle = "rgba(251, 247, 238, 0.88)"
+            ctx.font = "600 12.5px 'DM Sans Variable', ui-sans-serif, sans-serif"
+            ctx.textAlign = "center"
+            ctx.textBaseline = "top"
+            ctx.fillText(node.label, n.x, n.y + r + 8)
           }
         }
       })

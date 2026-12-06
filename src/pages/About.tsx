@@ -4,17 +4,20 @@ import { ArrowRight, Building2, Handshake, MessagesSquare, Phone, type LucideIco
 import { CtaBand } from "../components/CtaBand"
 import { NetworkCanvas } from "../components/NetworkCanvas"
 import { SectionHeading } from "../components/SectionHeading"
+import { ShowcaseImage } from "../components/ShowcaseImage"
 import { BlurFade } from "../components/ui/blur-fade"
 import { PHONE_DISPLAY, PHONE_TEL } from "../lib/site"
 
 const DIFFERENTIATORS: {
   icon: LucideIcon
+  iconColor: string
   title: string
   text: string
   expanded: string
 }[] = [
   {
     icon: Handshake,
+    iconColor: "text-teal-700",
     title: "One point of contact",
     text: "Support, networks, websites and security from one team. So when something goes wrong, there is one number to call and no passing the blame between vendors.",
     expanded:
@@ -22,6 +25,7 @@ const DIFFERENTIATORS: {
   },
   {
     icon: MessagesSquare,
+    iconColor: "text-amber-700",
     title: "Plain English, not jargon",
     text: "We explain what is wrong, what it will take to fix, and what it means for your business, in words you can act on, not a wall of technical terms.",
     expanded:
@@ -29,6 +33,7 @@ const DIFFERENTIATORS: {
   },
   {
     icon: Building2,
+    iconColor: "text-blue-700",
     title: "Built for small businesses",
     text: "Practical solutions sized to a small-business budget: the protection and reliability you need, without enterprise complexity or enterprise prices.",
     expanded:
@@ -79,7 +84,7 @@ export default function About() {
               </nav>
               <h1 className="mt-5 font-display text-[38px] leading-[1.05] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-5xl lg:text-[56px]">
                 Technology should{" "}
-                <em className="text-gold-400 italic">help</em> your business, not
+                <span className="text-gold-400">help</span> your business, not
                 slow it down.
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-pine-100 sm:text-lg">
@@ -148,13 +153,11 @@ export default function About() {
                 to hide behind, no enterprise complexity you didn&apos;t
                 ask for.
               </p>
-              <div className="mt-8 overflow-hidden rounded-2xl shadow-sm ring-1 ring-cream-300">
-                <img
-                  src="/images/about-craft.webp"
-                  alt="Emerald architectural pillars joined by a brushed gold bridge"
-                  width={1100}
-                  height={825}
-                  className="aspect-[16/9] w-full object-cover"
+              <div className="mt-8">
+                <ShowcaseImage
+                  src="/images/real-office-it.webp"
+                  alt="Sunlit small-business workspace with modern computers and greenery"
+                  aspectClass="aspect-[16/9]"
                 />
               </div>
             </BlurFade>
@@ -205,7 +208,7 @@ export default function About() {
               <div className="md:col-span-4">
                 <BlurFade delay={i * 0.06}>
                   <h3 className="flex items-center gap-2 text-xl font-semibold">
-                    <item.icon className="size-[18px] shrink-0 text-pine-800" aria-hidden="true" />
+                    <item.icon className={`size-[18px] shrink-0 ${item.iconColor}`} aria-hidden="true" />
                     {item.title}
                   </h3>
                 </BlurFade>

@@ -6,6 +6,7 @@ import { Faq } from "../components/Faq"
 import { NetworkCanvas } from "../components/NetworkCanvas"
 import { ProcessChapters } from "../components/ProcessChapters"
 import { SectionHeading } from "../components/SectionHeading"
+import { ShowcaseImage } from "../components/ShowcaseImage"
 import { BlurFade } from "../components/ui/blur-fade"
 import { FAQ_PROCESS, PHONE_DISPLAY, PHONE_TEL } from "../lib/site"
 
@@ -122,7 +123,7 @@ export default function Process() {
             <span className="text-cream-100">How we work</span>
           </nav>
           <h1 className="mt-5 max-w-3xl font-display text-[38px] leading-[1.05] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-5xl lg:text-[56px]">
-            Simple, <em className="text-gold-400 italic">start</em> to finish.
+            Simple, <span className="text-gold-400">start</span> to finish.
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-pine-100 sm:text-lg">
             Four steps, agreed with you before any work starts. So you
@@ -178,15 +179,11 @@ export default function Process() {
                   </ol>
                 </div>
                 <div className="lg:col-span-5">
-                  <div className="overflow-hidden rounded-2xl shadow-sm ring-1 ring-cream-300">
-                    <img
-                      src="/images/hero-hub.webp"
-                      alt="Matte emerald and brushed gold Zecsis network hub sculpture"
-                      width={1100}
-                      height={619}
-                      className="aspect-[16/10] w-full object-cover"
-                    />
-                  </div>
+                  <ShowcaseImage
+                    src="/images/real-freelancing.webp"
+                    alt="Sunlit engineer workspace with laptop, mechanical keyboard, and green notebook"
+                    aspectClass="aspect-[16/10]"
+                  />
                 </div>
               </div>
             </div>

@@ -5,6 +5,7 @@ import { ContactForm } from "../components/ContactForm"
 import { Faq } from "../components/Faq"
 import { NetworkCanvas } from "../components/NetworkCanvas"
 import { SectionHeading } from "../components/SectionHeading"
+import { ShowcaseImage } from "../components/ShowcaseImage"
 import { UrgencyStrip } from "./Process"
 import { BlurFade } from "../components/ui/blur-fade"
 import {
@@ -21,6 +22,7 @@ import {
 const CHANNELS = [
   {
     icon: Phone,
+    iconColor: "text-amber-700",
     title: "Call",
     detail: PHONE_DISPLAY,
     href: PHONE_TEL,
@@ -29,6 +31,7 @@ const CHANNELS = [
   },
   {
     icon: MessageCircle,
+    iconColor: "text-teal-700",
     title: "WhatsApp",
     detail: PHONE_DISPLAY,
     href: whatsappUrl(),
@@ -38,6 +41,7 @@ const CHANNELS = [
   },
   {
     icon: Mail,
+    iconColor: "text-blue-700",
     title: "Email",
     detail: EMAIL,
     href: `mailto:${EMAIL}`,
@@ -83,7 +87,7 @@ export default function Contact() {
               </nav>
               <h1 className="mt-5 font-display text-[38px] leading-[1.05] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-5xl lg:text-[56px]">
                 Tell us what you{" "}
-                <em className="text-gold-400 italic">need.</em>
+                <span className="text-gold-400">need.</span>
               </h1>
               <p className="mt-5 max-w-md text-base leading-relaxed text-pine-100 sm:text-lg">
                 Call, WhatsApp or email, whichever is easiest. Or send a short
@@ -145,7 +149,7 @@ export default function Contact() {
                   className="flex h-full min-h-11 flex-col rounded-2xl bg-cream-50 p-6 shadow-sm ring-1 ring-cream-300 transition-colors hover:bg-cream-100 hover:ring-gold-500/60 sm:p-7"
                 >
                   <span className="flex items-center gap-2 text-sm font-semibold text-pine-800">
-                    <channel.icon className="size-[18px] shrink-0 text-pine-800" aria-hidden="true" />
+                    <channel.icon className={`size-[18px] shrink-0 ${channel.iconColor}`} aria-hidden="true" />
                     {channel.title}
                   </span>
                   <span className="mt-2 font-display text-xl leading-tight font-semibold break-words tabular-nums text-pine-900 sm:text-2xl">
@@ -178,13 +182,13 @@ export default function Contact() {
               Business hours: [PLACEHOLDER: needs owner input]
             </p>
           </div>
-          <div className="overflow-hidden rounded-2xl shadow-sm ring-1 ring-cream-300 lg:col-span-5">
-            <img
-              src="/images/about-craft.webp"
-              alt="Emerald architectural pillars joined by a brushed gold bridge"
-              width={1100}
-              height={825}
-              className="aspect-[16/9] h-full w-full object-cover"
+          <div className="lg:col-span-5">
+            <ShowcaseImage
+              src="/images/real-freelancing.webp"
+              alt="Sunlit Zecsis workspace desk with laptop, keyboard, and greenery"
+              aspectClass="aspect-[16/9]"
+              className="h-full"
+              imgClassName="h-full"
             />
           </div>
         </div>

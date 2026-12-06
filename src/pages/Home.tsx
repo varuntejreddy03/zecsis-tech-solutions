@@ -9,6 +9,7 @@ import { HomeBento } from "../components/HomeBento"
 import { NetworkCanvas } from "../components/NetworkCanvas"
 import { SectionHeading } from "../components/SectionHeading"
 import { ServicesShowcase } from "../components/ServicesShowcase"
+import { useLoaderReady } from "../lib/use-loader-ready"
 import { usePrefersReducedMotion } from "../lib/use-prefers-reduced-motion"
 import {
   FAQ_HOME,
@@ -28,30 +29,40 @@ const PROCESS_STEPS = [
   { name: "Support", text: "We stay on call after the work is done. One number for help." },
 ]
 
-function HeroHeadline({ reduced }: { reduced: boolean }) {
+function HeroHeadline({
+  reduced,
+  ready,
+}: {
+  reduced: boolean
+  ready: boolean
+}) {
   if (reduced) {
     return (
-      <h1 className="max-w-3xl font-display text-[40px] leading-[1.04] font-normal tracking-[-0.035em] text-balance text-cream-100 sm:text-[54px] lg:text-[64px]">
+      <h1 className="max-w-2xl font-display text-[38px] leading-[1.06] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-[50px] lg:text-[58px]">
         Your IT, looked after. So your business just{" "}
-        <em className="font-semibold text-gold-400 italic">works.</em>
+        <span className="text-gold-400">works.</span>
       </h1>
     )
   }
   return (
     <h1
       aria-label="Your IT, looked after. So your business just works."
-      className="max-w-3xl font-display text-[40px] leading-[1.04] font-normal tracking-[-0.035em] text-balance text-cream-100 sm:text-[54px] lg:text-[64px]"
+      className="max-w-2xl font-display text-[38px] leading-[1.06] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-[50px] lg:text-[58px]"
     >
       {HEADLINE_WORDS.map((word, i) => (
         <motion.span
           key={`${word}-${i}`}
           aria-hidden="true"
-          className={i >= 5 ? "inline-block font-semibold" : "inline-block"}
-          initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          className="inline-block font-semibold"
+          initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
+          animate={
+            ready
+              ? { opacity: 1, y: 0, filter: "blur(0px)" }
+              : { opacity: 0, y: 20, filter: "blur(8px)" }
+          }
           transition={{
-            delay: 0.1 + i * 0.055,
-            duration: 0.55,
+            delay: 0.05 + i * 0.055,
+            duration: 0.58,
             ease: APPLE_EASE,
           }}
         >
@@ -59,25 +70,40 @@ function HeroHeadline({ reduced }: { reduced: boolean }) {
           {"\u00A0"}
         </motion.span>
       ))}
-      <motion.em
+      <motion.span
         aria-hidden="true"
-        className="inline-block font-semibold text-gold-400 italic"
-        initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
-        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        className="relative inline-block"
+        initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
+        animate={
+          ready
+            ? { opacity: 1, y: 0, filter: "blur(0px)" }
+            : { opacity: 0, y: 20, filter: "blur(8px)" }
+        }
         transition={{
-          delay: 0.1 + HEADLINE_WORDS.length * 0.055,
-          duration: 0.6,
+          delay: 0.05 + HEADLINE_WORDS.length * 0.055,
+          duration: 0.62,
           ease: APPLE_EASE,
         }}
       >
-        works.
-      </motion.em>
+        <span className="font-semibold text-gold-400">works.</span>
+        <motion.span
+          className="absolute inset-x-0 -bottom-1 h-[3px] origin-left rounded-full bg-gold-400/85"
+          initial={{ scaleX: 0 }}
+          animate={ready ? { scaleX: 1 } : { scaleX: 0 }}
+          transition={{
+            delay: 0.12 + HEADLINE_WORDS.length * 0.055 + 0.25,
+            duration: 0.55,
+            ease: APPLE_EASE,
+          }}
+        />
+      </motion.span>
     </h1>
   )
 }
 
 export default function Home() {
   const reduced = usePrefersReducedMotion()
+  const ready = useLoaderReady()
   const heroRef = useRef<HTMLElement | null>(null)
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -120,43 +146,93 @@ export default function Home() {
               className="absolute inset-0 h-full w-full"
             />
           </motion.div>
-          <div className="relative mx-auto max-w-7xl px-6 pt-28 pb-20 sm:pt-36 sm:pb-24">
-            <HeroHeadline reduced={reduced} />
-            <motion.p
-              initial={reduced ? false : { opacity: 0, y: 14, filter: "blur(4px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ delay: 0.52, duration: 0.55, ease: APPLE_EASE }}
-              className="mt-5 max-w-xl text-base leading-relaxed text-pine-100 sm:text-lg"
-            >
-              IT support, networks, websites and security from one small team
-              that answers the phone. So you can get on with the work that
-              actually earns money.
-            </motion.p>
-            <motion.div
-              initial={reduced ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.64, duration: 0.55, ease: APPLE_EASE }}
-              className="mt-9 flex flex-col items-start gap-3.5 sm:flex-row sm:items-center"
-            >
-              <a
-                href={PHONE_TEL}
-                className="group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-gold-500 py-1.5 pr-6 pl-2 text-base font-semibold tabular-nums text-pine-950 transition-colors hover:bg-gold-400 sm:w-auto"
+          <div className="relative mx-auto max-w-7xl px-6 pt-28 pb-16 sm:pt-36 sm:pb-24">
+            <div className="grid items-center gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <HeroHeadline reduced={reduced} ready={ready} />
+                <motion.p
+                  initial={reduced ? false : { opacity: 0, y: 16, filter: "blur(6px)" }}
+                  animate={
+                    ready
+                      ? { opacity: 1, y: 0, filter: "blur(0px)" }
+                      : { opacity: 0, y: 16, filter: "blur(6px)" }
+                  }
+                  transition={{ delay: 0.5, duration: 0.58, ease: APPLE_EASE }}
+                  className="mt-5 max-w-lg text-base leading-relaxed text-pine-100 sm:text-lg"
+                >
+                  IT support, networks, websites and security from one small
+                  team that answers the phone. So you can get on with the work
+                  that actually earns money.
+                </motion.p>
+                <motion.div
+                  initial={reduced ? false : { opacity: 0, y: 16 }}
+                  animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                  transition={{ delay: 0.62, duration: 0.55, ease: APPLE_EASE }}
+                  className="mt-8 flex flex-col items-start gap-3.5 sm:flex-row sm:items-center"
+                >
+                  <a
+                    href={PHONE_TEL}
+                    className="group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-gold-500 py-1.5 pr-6 pl-2 text-base font-semibold tabular-nums text-pine-950 transition-colors hover:bg-gold-400 sm:w-auto"
+                  >
+                    <span className="flex size-8 items-center justify-center rounded-full bg-pine-950 text-gold-400 transition-transform duration-200 group-hover:scale-105">
+                      <Phone className="size-4" aria-hidden="true" />
+                    </span>
+                    Call {PHONE_DISPLAY}
+                  </a>
+                  <Link
+                    to="/services"
+                    className="group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-cream-100/12 py-1.5 pr-6 pl-2 text-base font-semibold text-cream-100 ring-1 ring-cream-100/30 backdrop-blur-sm transition-colors hover:bg-cream-100/20 sm:w-auto"
+                  >
+                    <span className="flex size-8 items-center justify-center rounded-full bg-cream-100/20 text-cream-100 transition-transform duration-200 group-hover:translate-x-0.5">
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </span>
+                    See what we do
+                  </Link>
+                </motion.div>
+              </div>
+
+              <motion.div
+                initial={reduced ? false : { opacity: 0, y: 22, scale: 0.97 }}
+                animate={
+                  ready
+                    ? { opacity: 1, y: 0, scale: 1 }
+                    : { opacity: 0, y: 22, scale: 0.97 }
+                }
+                transition={{ delay: 0.35, duration: 0.68, ease: APPLE_EASE }}
+                className="lg:col-span-5"
               >
-                <span className="flex size-8 items-center justify-center rounded-full bg-pine-950 text-gold-400 transition-transform duration-200 group-hover:scale-105">
-                  <Phone className="size-4" aria-hidden="true" />
-                </span>
-                Call {PHONE_DISPLAY}
-              </a>
-              <Link
-                to="/services"
-                className="group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-cream-100/12 py-1.5 pr-6 pl-2 text-base font-semibold text-cream-100 ring-1 ring-cream-100/30 backdrop-blur-sm transition-colors hover:bg-cream-100/20 sm:w-auto"
-              >
-                <span className="flex size-8 items-center justify-center rounded-full bg-cream-100/20 text-cream-100 transition-transform duration-200 group-hover:translate-x-0.5">
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </span>
-                See what we do
-              </Link>
-            </motion.div>
+                <div className="group overflow-hidden rounded-3xl bg-pine-950/75 p-2.5 shadow-xl ring-1 ring-gold-500/35 backdrop-blur-sm">
+                  <div className="overflow-hidden rounded-2xl">
+                    <img
+                      src="/images/real-office-it.webp"
+                      alt="Sunlit small-business workspace powered by Zecsis IT support and networking"
+                      width={1200}
+                      height={675}
+                      className={
+                        reduced
+                          ? "aspect-[4/3] w-full object-cover"
+                          : "aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      }
+                    />
+                  </div>
+                  <div className="flex items-center justify-between gap-2 px-3 pt-3 pb-1.5 text-xs">
+                    <span className="inline-flex items-center gap-2 font-semibold text-cream-100">
+                      {!reduced && (
+                        <motion.span
+                          className="size-2 rounded-full bg-emerald-400"
+                          animate={{ opacity: [0.45, 1, 0.45] }}
+                          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+                        />
+                      )}
+                      Five services, one team
+                    </span>
+                    <span className="font-medium text-gold-400">
+                      Your Trusted IT Partner
+                    </span>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
           </div>
         </section>
 
