@@ -1,10 +1,11 @@
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 import { Link } from "react-router-dom"
-import { motion } from "motion/react"
+import { motion, useScroll, useTransform } from "motion/react"
 import { ArrowRight, Phone } from "lucide-react"
 import { Marquee } from "../components/Marquee"
 import { CtaBand } from "../components/CtaBand"
 import { Faq } from "../components/Faq"
+import { HomeBento } from "../components/HomeBento"
 import { NetworkCanvas } from "../components/NetworkCanvas"
 import { SectionHeading } from "../components/SectionHeading"
 import { ServicesShowcase } from "../components/ServicesShowcase"
@@ -18,6 +19,7 @@ import {
 import { BlurFade } from "../components/ui/blur-fade"
 
 const HEADLINE_WORDS = ["Your", "IT,", "looked", "after.", "So", "your", "business", "just"]
+const APPLE_EASE = [0.22, 1, 0.36, 1] as const
 
 const PROCESS_STEPS = [
   { name: "Assess", text: "We look at what you have now and find what is actually causing problems." },
@@ -29,7 +31,7 @@ const PROCESS_STEPS = [
 function HeroHeadline({ reduced }: { reduced: boolean }) {
   if (reduced) {
     return (
-      <h1 className="max-w-3xl font-display text-[44px] leading-[0.95] font-normal tracking-[-0.03em] text-balance text-cream-100 sm:text-6xl lg:text-7xl">
+      <h1 className="max-w-3xl font-display text-[44px] leading-[1.0] font-normal tracking-[-0.035em] text-balance text-cream-100 sm:text-6xl lg:text-[76px]">
         Your IT, looked after. So your business just{" "}
         <em className="font-semibold text-gold-400 italic">works.</em>
       </h1>
@@ -38,16 +40,20 @@ function HeroHeadline({ reduced }: { reduced: boolean }) {
   return (
     <h1
       aria-label="Your IT, looked after. So your business just works."
-      className="max-w-3xl font-display text-[44px] leading-[0.95] font-normal tracking-[-0.03em] text-balance text-cream-100 sm:text-6xl lg:text-7xl"
+      className="max-w-3xl font-display text-[44px] leading-[1.0] font-normal tracking-[-0.035em] text-balance text-cream-100 sm:text-6xl lg:text-[76px]"
     >
       {HEADLINE_WORDS.map((word, i) => (
         <motion.span
           key={`${word}-${i}`}
           aria-hidden="true"
           className={i >= 5 ? "inline-block font-semibold" : "inline-block"}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15 + i * 0.07, duration: 0.45, ease: "easeOut" }}
+          initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{
+            delay: 0.1 + i * 0.055,
+            duration: 0.55,
+            ease: APPLE_EASE,
+          }}
         >
           {word}
           {"\u00A0"}
@@ -56,9 +62,13 @@ function HeroHeadline({ reduced }: { reduced: boolean }) {
       <motion.em
         aria-hidden="true"
         className="inline-block font-semibold text-gold-400 italic"
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.15 + HEADLINE_WORDS.length * 0.07, duration: 0.45, ease: "easeOut" }}
+        initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
+        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        transition={{
+          delay: 0.1 + HEADLINE_WORDS.length * 0.055,
+          duration: 0.6,
+          ease: APPLE_EASE,
+        }}
       >
         works.
       </motion.em>
@@ -68,6 +78,12 @@ function HeroHeadline({ reduced }: { reduced: boolean }) {
 
 export default function Home() {
   const reduced = usePrefersReducedMotion()
+  const heroRef = useRef<HTMLElement | null>(null)
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  })
+  const canvasY = useTransform(scrollYProgress, [0, 1], [0, 44])
 
   useEffect(() => {
     document.title =
@@ -88,21 +104,40 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(LOCAL_BUSINESS_JSON_LD) }}
       />
 
-      {/* Dark pine architectural zone: Hero + Marquee + 5/7 Editorial Split + 4-step strip */}
+      {/* Dark pine hero + Marquee */}
       <div className="bg-pine-900">
-        <section aria-label="Introduction" className="relative overflow-hidden">
-          <NetworkCanvas
-            variant="home"
+        <section
+          ref={heroRef}
+          aria-label="Introduction"
+          className="relative overflow-hidden"
+        >
+          <motion.div
+            style={reduced ? undefined : { y: canvasY }}
             className="absolute inset-0 h-full w-full"
-          />
-          <div className="relative mx-auto max-w-7xl px-6 pt-32 pb-20 sm:pt-40 sm:pb-28">
+          >
+            <NetworkCanvas
+              variant="home"
+              className="absolute inset-0 h-full w-full"
+            />
+          </motion.div>
+          <div className="relative mx-auto max-w-7xl px-6 pt-32 pb-24 sm:pt-44 sm:pb-32">
             <HeroHeadline reduced={reduced} />
-            <p className="mt-6 max-w-xl text-lg text-pine-100">
+            <motion.p
+              initial={reduced ? false : { opacity: 0, y: 14, filter: "blur(4px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ delay: 0.52, duration: 0.55, ease: APPLE_EASE }}
+              className="mt-6 max-w-xl text-lg text-pine-100 sm:text-xl"
+            >
               IT support, networks, websites and security from one small team
               that answers the phone. So you can get on with the work that
               actually earns money.
-            </p>
-            <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            </motion.p>
+            <motion.div
+              initial={reduced ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.64, duration: 0.55, ease: APPLE_EASE }}
+              className="mt-9 flex flex-col items-start gap-3.5 sm:flex-row sm:items-center"
+            >
               <a
                 href={PHONE_TEL}
                 className="group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-gold-500 py-1.5 pr-6 pl-2 text-base font-semibold tabular-nums text-pine-950 transition-colors hover:bg-gold-400 sm:w-auto"
@@ -114,44 +149,77 @@ export default function Home() {
               </a>
               <Link
                 to="/services"
-                className="inline-flex min-h-11 items-center justify-center gap-2 px-2 py-3 text-base font-semibold text-cream-100 underline underline-offset-4 hover:text-gold-400"
+                className="group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-cream-100/12 py-1.5 pr-6 pl-2 text-base font-semibold text-cream-100 ring-1 ring-cream-100/30 backdrop-blur-sm transition-colors hover:bg-cream-100/20 sm:w-auto"
               >
+                <span className="flex size-8 items-center justify-center rounded-full bg-cream-100/20 text-cream-100 transition-transform duration-200 group-hover:translate-x-0.5">
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </span>
                 See what we do
-                <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
-            </div>
+            </motion.div>
           </div>
         </section>
 
         <Marquee />
+      </div>
 
-        {/* Asymmetric 5/7 editorial statement + 4-column process strip */}
-        <section aria-label="How we work" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
+      {/* Section 01 — Apple-style Bento showcase on cream */}
+      <section aria-label="Built to just work" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
+        <BlurFade>
+          <SectionHeading
+            number="01"
+            title="Built to just work."
+            tone="cream"
+          />
+        </BlurFade>
+        <div className="mt-12">
+          <HomeBento />
+        </div>
+      </section>
+
+      {/* Section 02 — Interactive Services explorer with live diagram switching */}
+      <section aria-label="Services overview" className="mx-auto max-w-7xl px-6 pb-16 sm:pb-24">
+        <BlurFade>
+          <SectionHeading
+            number="02"
+            title="Five services. One team."
+            tone="cream"
+          />
+        </BlurFade>
+        <div className="mt-12">
+          <ServicesShowcase />
+        </div>
+      </section>
+
+      {/* Dark pine editorial split + 4-step process row */}
+      <section aria-label="How we work" className="bg-pine-900">
+        <div className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
           <BlurFade>
             <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
               <div className="lg:col-span-5">
-                <h2 className="font-display text-3xl leading-[1.1] font-normal tracking-[-0.02em] text-balance text-cream-100 sm:text-4xl">
-                  One team for{" "}
+                <h2 className="font-display text-3xl leading-[1.08] font-normal tracking-[-0.03em] text-balance text-cream-100 sm:text-5xl">
+                  Simple,{" "}
                   <span className="font-semibold text-gold-400">
-                    everything your office runs on.
+                    start to finish.
                   </span>
                 </h2>
               </div>
               <div className="lg:col-span-7">
                 <p className="max-w-prose text-lg text-pine-100">
-                  Computers, Wi-Fi, servers, websites and security all depend
-                  on each other. When one team looks after the whole setup,
-                  nothing falls between vendors and one phone call sorts it.
+                  Four steps, agreed with you before any work starts. So you
+                  always know what happens next, without jargon or surprises.
                 </p>
-                <p className="mt-5">
+                <div className="mt-6">
                   <Link
                     to="/process"
-                    className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-gold-400 hover:underline hover:underline-offset-4"
+                    className="group inline-flex min-h-11 items-center gap-2.5 rounded-full bg-pine-800 py-1.5 pr-5 pl-2 text-sm font-semibold text-cream-100 ring-1 ring-gold-500/45 transition-colors hover:bg-pine-700"
                   >
-                    How working together actually works
-                    <ArrowRight className="size-4" aria-hidden="true" />
+                    <span className="flex size-7 items-center justify-center rounded-full bg-gold-500 text-pine-950 transition-transform duration-200 group-hover:translate-x-0.5">
+                      <ArrowRight className="size-3.5" aria-hidden="true" />
+                    </span>
+                    How working together works
                   </Link>
-                </p>
+                </div>
               </div>
             </div>
           </BlurFade>
@@ -159,7 +227,7 @@ export default function Home() {
           <ol className="mt-14 grid gap-8 border-t border-gold-500/25 pt-10 sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS_STEPS.map((step, i) => (
               <li key={step.name}>
-                <BlurFade delay={i * 0.06}>
+                <BlurFade delay={i * 0.07}>
                   <span
                     className="font-display block text-3xl font-semibold tabular-nums text-gold-400"
                     aria-hidden="true"
@@ -176,43 +244,31 @@ export default function Home() {
               </li>
             ))}
           </ol>
-        </section>
-      </div>
-
-      {/* Interactive Services explorer — 5/7 desktop switcher, accordion on mobile */}
-      <section aria-label="Services overview" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
-        <BlurFade>
-          <SectionHeading
-            number="01"
-            title="Five services. One team."
-            tone="cream"
-          />
-        </BlurFade>
-        <div className="mt-12">
-          <ServicesShowcase />
         </div>
       </section>
 
-      {/* FAQ teaser — 12-col split */}
-      <section aria-label="Frequently asked questions" className="mx-auto max-w-7xl px-6 pb-16 sm:pb-24">
+      {/* Section 03 — FAQ teaser with pill button */}
+      <section aria-label="Frequently asked questions" className="mx-auto max-w-7xl px-6 pt-16 sm:pt-24">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <BlurFade>
               <SectionHeading
-                number="02"
+                number="03"
                 title="Questions, answered."
                 tone="cream"
                 compact
               />
-              <p className="mt-6">
+              <div className="mt-6">
                 <Link
                   to="/contact"
-                  className="inline-flex min-h-11 items-center gap-1 font-semibold text-pine-800 hover:underline hover:underline-offset-4"
+                  className="group inline-flex min-h-11 items-center gap-2.5 rounded-full bg-pine-800 py-1.5 pr-5 pl-2 text-sm font-semibold text-cream-100 transition-colors hover:bg-pine-700"
                 >
-                  See all questions on the Contact page
-                  <ArrowRight className="size-4" aria-hidden="true" />
+                  <span className="flex size-7 items-center justify-center rounded-full bg-cream-100 text-pine-900 transition-transform duration-200 group-hover:translate-x-0.5">
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </span>
+                  See all questions
                 </Link>
-              </p>
+              </div>
             </BlurFade>
           </div>
           <div className="lg:col-span-8">

@@ -98,10 +98,12 @@ export default function About() {
                 </a>
                 <Link
                   to="/services"
-                  className="inline-flex min-h-11 items-center gap-1.5 px-2 text-base font-semibold text-cream-100 underline underline-offset-4 hover:text-gold-400"
+                  className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-cream-100/12 py-1.5 pr-6 pl-2 text-base font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-cream-100/20"
                 >
+                  <span className="flex size-8 items-center justify-center rounded-full bg-cream-100/20 text-cream-100 transition-transform duration-200 group-hover:translate-x-0.5">
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </span>
                   See our services
-                  <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>

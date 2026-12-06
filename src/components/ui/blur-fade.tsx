@@ -34,12 +34,12 @@ export function BlurFade({
   children,
   className,
   variant,
-  duration = 0.4,
+  duration = 0.55,
   delay = 0,
-  offset = 6,
-  direction = "down",
-  inView = false,
-  inViewMargin = "-50px",
+  offset = 16,
+  direction = "up",
+  inView = true,
+  inViewMargin = "-40px",
   blur = "6px",
   ...props
 }: BlurFadeProps) {
@@ -91,7 +91,7 @@ export function BlurFade({
         transition={{
           delay: 0.04 + delay,
           duration,
-          ease: "easeOut",
+          ease: [0.22, 1, 0.36, 1],
           ...(shouldTransitionFilter ? { filter: { duration } } : {}),
         }}
         className={className}

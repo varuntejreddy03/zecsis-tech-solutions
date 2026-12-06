@@ -4,14 +4,14 @@ import { BlurFade } from "./ui/blur-fade"
 
 /**
  * CtaBand — architectural full-bleed pine closing CTA band, reused across
- * Home, About, Services and Process. Uses the signature pill button with
- * an inner circular icon badge.
+ * Home, About, Services and Process. Uses tactile pill buttons for both
+ * primary and secondary actions.
  */
 export function CtaBand() {
   return (
     <section aria-label="Get in touch" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
       <BlurFade>
-        <div className="relative overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#0a2e24_0%,#0e3b2e_60%,#1a4d3f_100%)] px-6 py-14 text-center ring-1 ring-gold-500/35 sm:px-12 sm:py-16">
+        <div className="relative overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#0a2e24_0%,#0e3b2e_60%,#1a4d3f_100%)] px-6 py-14 text-center ring-1 ring-gold-500/35 sm:px-12 sm:py-16">
           <p className="text-base font-medium text-pine-100">
             Looking for plain-English IT help?
           </p>
@@ -33,9 +33,11 @@ export function CtaBand() {
               href={whatsappUrl()}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2 text-base font-semibold text-cream-100 underline underline-offset-4 hover:text-gold-400"
+              className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-cream-100/12 py-1.5 pr-6 pl-2 text-base font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-cream-100/20"
             >
-              <MessageCircle className="size-5" aria-hidden="true" />
+              <span className="flex size-8 items-center justify-center rounded-full bg-cream-100/20 text-cream-100 transition-transform duration-200 group-hover:scale-105">
+                <MessageCircle className="size-4" aria-hidden="true" />
+              </span>
               WhatsApp us
             </a>
           </div>

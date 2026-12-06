@@ -13,8 +13,8 @@ system; do not repaint it in another style.
   large display text, hairline rules, section numerals, one italic
   accent word per page (hero only). Never body text: gold on cream
   fails contrast.
-- **Type:** Fraunces (display) + Inter (body), self-hosted. Headings
-  tighter than body (H1 0.95, H2 1.05), body leading 1.5.
+- **Type:** Instrument Sans (display) + Inter (body), self-hosted. Headings
+  tighter than body (H1 1.0, H2 1.06, tracking -0.03em), body leading 1.5.
 - **Cards:** a hairline ring in the shadow stack plus one soft shadow
   (`ring-1 ring-cream-300 shadow-sm`), not a border. Lists prefer
   hairline gold rules over per-item cards.
