@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { Handshake, MessagesSquare, Store } from "lucide-react"
+import { Handshake, MessagesSquare, type LucideIcon } from "lucide-react"
 import { CtaBand } from "../components/CtaBand"
 import { NetworkCanvas } from "../components/NetworkCanvas"
 import { SectionHeading } from "../components/SectionHeading"
@@ -15,34 +15,40 @@ import { BlurFade } from "../components/ui/blur-fade"
  * service area or other facts are claimed — none were supplied.
  */
 
-const DIFFERENTIATORS = [
+const DIFFERENTIATORS: {
+  icon?: LucideIcon
+  title: string
+  text: string
+  expanded: string
+}[] = [
   {
     icon: Handshake,
     title: "One point of contact",
-    text: "Support, networks, websites and security from one team — so when something goes wrong, there is one number to call and no passing the blame between vendors.",
+    text: "Support, networks, websites and security from one team. So when something goes wrong, there is one number to call and no passing the blame between vendors.",
     expanded:
       "One team means one conversation. You don't have to explain the same problem to three different companies, and nobody can tell you the fault belongs to someone else's part of the system.",
   },
   {
     icon: MessagesSquare,
     title: "Plain English, not jargon",
-    text: "We explain what is wrong, what it will take to fix, and what it means for your business — in words you can act on, not a wall of technical terms.",
+    text: "We explain what is wrong, what it will take to fix, and what it means for your business, in words you can act on, not a wall of technical terms.",
     expanded:
       "You should be able to make a decision about your own business without a dictionary. If we can't explain it plainly, we haven't understood it well enough yet.",
   },
   {
-    icon: Store,
+    // No icon: no glyph depicts "built for small businesses" honestly,
+    // and a plain label beats a wrong icon.
     title: "Built for small businesses",
     text: "Practical solutions sized to a small-business budget: the protection and reliability you need, without enterprise complexity or enterprise prices.",
     expanded:
-      "A small business doesn't need an enterprise system — it needs the right protection and reliability, at a size and a cost that make sense. That's what we build for.",
+      "A small business doesn't need an enterprise system. It needs the right protection and reliability, at a size and a cost that make sense. That's what we build for.",
   },
 ]
 
 const WHAT_WERE_NOT = [
   {
     title: "Not a call centre",
-    text: "You talk to the people doing the work — not a queue, a ticket number and a different voice every time.",
+    text: "You talk to the people doing the work. Not a queue, a ticket number and a different voice every time.",
   },
   {
     title: "Not a product shelf",
@@ -56,7 +62,7 @@ const WHAT_WERE_NOT = [
 
 export default function About() {
   useEffect(() => {
-    document.title = "About — Zecsis Tech Solutions"
+    document.title = "About | Zecsis Tech Solutions"
     const meta = document.querySelector('meta[name="description"]')
     if (meta) {
       meta.setAttribute(
@@ -75,12 +81,9 @@ export default function About() {
           className="absolute inset-0 h-full w-full"
         />
         <div className="relative mx-auto max-w-7xl px-6 pt-24 pb-20 sm:pt-28 sm:pb-24">
-          <p className="text-sm font-semibold tracking-widest text-gold-400 uppercase">
-            About Zecsis
-          </p>
-          <h1 className="mt-6 max-w-4xl font-display text-[44px] leading-[0.95] font-semibold tracking-[-0.03em] text-cream-100 sm:text-6xl lg:text-7xl">
+          <h1 className="mt-6 max-w-4xl font-display text-[44px] leading-[0.95] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-6xl lg:text-7xl">
             Technology should{" "}
-            <em className="text-gold-400 italic">help</em> your business — not
+            <em className="text-gold-400 italic">help</em> your business, not
             slow it down.
           </h1>
         </div>
@@ -89,23 +92,22 @@ export default function About() {
       {/* Manifesto — existing About copy, kept */}
       <section aria-label="Our manifesto" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
         <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-5">
             <BlurFade>
               <SectionHeading
                 number="01"
-                eyebrow="Manifesto"
                 title="We look after the technology, you run the business."
                 tone="cream"
                 compact
               />
             </BlurFade>
           </div>
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-7">
             <BlurFade>
-              <p className="max-w-prose text-xl leading-relaxed text-pine-800 sm:text-2xl">
+              <p className="max-w-prose text-xl leading-[1.5] text-pine-800 sm:text-2xl">
                 Most IT companies sell you products. We look after the
-                technology your business runs on — the computers, the
-                network, the website and the security around them — so you
+                technology your business runs on: the computers, the
+                network, the website and the security around them. So you
                 can get on with the work that actually earns money.
               </p>
               <p className="mt-6 max-w-prose text-lg text-pine-700">
@@ -126,7 +128,6 @@ export default function About() {
           <BlurFade>
             <SectionHeading
               number="02"
-              eyebrow="What we're not"
               title="A small team that answers the phone."
               tone="cream"
             />
@@ -149,7 +150,6 @@ export default function About() {
         <BlurFade>
           <SectionHeading
             number="03"
-            eyebrow="Why Zecsis"
             title="Three things we do differently."
             tone="cream"
           />
@@ -162,10 +162,12 @@ export default function About() {
             >
               <div className="md:col-span-4">
                 <BlurFade delay={i * 0.06}>
-                  <span className="inline-flex size-11 items-center justify-center rounded-full border border-gold-500/50 bg-cream-100">
-                    <item.icon className="size-5 text-pine-800" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-4 text-2xl font-semibold">{item.title}</h3>
+                  <h3 className="flex items-center gap-2 text-2xl font-semibold">
+                    {item.icon && (
+                      <item.icon className="size-[18px] shrink-0 text-pine-800" aria-hidden="true" />
+                    )}
+                    {item.title}
+                  </h3>
                 </BlurFade>
               </div>
               <div className="md:col-span-8">
@@ -180,7 +182,7 @@ export default function About() {
       {/* Founder / team — placeholder, nothing invented */}
       <section aria-label="The team" className="mx-auto max-w-7xl px-6 pb-16 sm:pb-24">
         <div className="rounded-2xl border border-dashed border-gold-500/60 bg-cream-50 p-6 sm:p-8">
-          <p className="text-sm font-semibold tracking-widest text-pine-600 uppercase">
+          <p className="text-sm font-semibold text-pine-600">
             The team
           </p>
           <p className="mt-3 max-w-prose text-lg text-pine-700">

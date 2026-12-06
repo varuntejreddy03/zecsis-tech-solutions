@@ -32,7 +32,7 @@ const CHANNELS = [
     title: "Call",
     detail: PHONE_DISPLAY,
     href: PHONE_TEL,
-    note: "Talk to a real engineer — no sales queue.",
+    note: "Talk to a real engineer. No sales queue.",
     label: `Call ${PHONE_DISPLAY}`,
   },
   {
@@ -40,7 +40,7 @@ const CHANNELS = [
     title: "WhatsApp",
     detail: PHONE_DISPLAY,
     href: whatsappUrl(),
-    note: "Message us — we'll reply as soon as we can.",
+    note: "Message us, we reply as soon as we can.",
     label: `WhatsApp ${PHONE_DISPLAY}`,
     external: true,
   },
@@ -49,19 +49,19 @@ const CHANNELS = [
     title: "Email",
     detail: EMAIL,
     href: `mailto:${EMAIL}`,
-    note: "Tell us what you need, in as much detail as you like.",
+    note: "Tell us what you need.",
     label: `Email ${EMAIL}`,
   },
 ]
 
 export default function Contact() {
   useEffect(() => {
-    document.title = "Contact — Zecsis Tech Solutions"
+    document.title = "Contact | Zecsis Tech Solutions"
     const meta = document.querySelector('meta[name="description"]')
     if (meta) {
       meta.setAttribute(
         "content",
-        "Contact Zecsis Tech Solutions: call +91 98765 43210, WhatsApp, or email contact@zecsis.com — a real engineer will answer.",
+        "Contact Zecsis Tech Solutions. Call +91 98765 43210, WhatsApp, or email contact@zecsis.com. A real engineer will answer.",
       )
     }
   }, [])
@@ -80,15 +80,13 @@ export default function Contact() {
           className="absolute inset-0 h-full w-full"
         />
         <div className="relative mx-auto max-w-7xl px-6 pt-24 pb-16 sm:pt-28 sm:pb-20">
-          <p className="text-sm font-semibold tracking-widest text-gold-400 uppercase">
-            Contact
-          </p>
-          <h1 className="mt-6 max-w-3xl font-display text-[44px] leading-[0.95] font-semibold tracking-[-0.03em] text-cream-100 sm:text-6xl lg:text-7xl">
-            Tell us what <em className="text-gold-400 italic">you need.</em>
+          <h1 className="mt-6 max-w-3xl font-display text-[44px] leading-[0.95] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-6xl lg:text-7xl">
+            Tell us what you{" "}
+            <em className="text-gold-400 italic">need.</em>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-pine-100">
-            Call, WhatsApp or email — whichever is easiest. Or fill in the
-            short form below and we&apos;ll call you back.
+            Call, WhatsApp or email, whichever is easiest. Or fill in the
+            short form below.
           </p>
         </div>
       </section>
@@ -98,12 +96,11 @@ export default function Contact() {
         <BlurFade>
           <SectionHeading
             number="01"
-            eyebrow="Reach us directly"
             title="Three ways in. Pick one."
             tone="cream"
           />
         </BlurFade>
-        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+        <ul className="mt-10 grid items-start gap-4 md:grid-cols-3">
           {CHANNELS.map((channel, i) => (
             <li key={channel.title}>
               <BlurFade delay={i * 0.06} className="h-full">
@@ -113,15 +110,13 @@ export default function Contact() {
                     ? { target: "_blank", rel: "noreferrer" }
                     : {})}
                   aria-label={channel.label}
-                  className="flex h-full min-h-11 flex-col rounded-2xl border border-cream-300 bg-cream-50 p-6 transition-colors hover:border-gold-500/60 hover:bg-cream-100 sm:p-8"
+                  className="flex h-full min-h-11 flex-col rounded-2xl bg-cream-50 p-6 shadow-sm ring-1 ring-cream-300 transition-colors hover:bg-cream-100 hover:ring-gold-500/60 sm:p-8"
                 >
-                  <span className="inline-flex size-11 items-center justify-center rounded-full border border-gold-500/50 bg-cream-100">
-                    <channel.icon className="size-5 text-pine-800" aria-hidden="true" />
-                  </span>
-                  <span className="mt-4 text-sm font-semibold tracking-widest text-pine-600 uppercase">
+                  <span className="flex items-center gap-2 text-sm font-semibold text-pine-800">
+                    <channel.icon className="size-[18px] shrink-0 text-pine-800" aria-hidden="true" />
                     {channel.title}
                   </span>
-                  <span className="mt-2 font-display text-2xl leading-tight font-semibold break-words text-pine-900 sm:text-3xl">
+                  <span className="mt-2 font-display text-2xl leading-tight font-semibold break-words tabular-nums text-pine-900 sm:text-3xl">
                     {channel.detail}
                   </span>
                   <span className="mt-2 text-pine-700">{channel.note}</span>
@@ -145,13 +140,12 @@ export default function Contact() {
             <BlurFade>
               <SectionHeading
                 number="02"
-                eyebrow="Or write to us"
                 title="Send a message."
                 tone="cream"
                 compact
               />
               <p className="mt-4 max-w-prose text-lg text-pine-700">
-                Three fields, that&apos;s it. We&apos;ll call you back — a
+                Three fields, that&apos;s it. We&apos;ll call you back. A
                 real engineer, not a sales queue.
               </p>
             </BlurFade>
@@ -165,7 +159,7 @@ export default function Contact() {
       {/* Office address + business hours — placeholder, nothing invented */}
       <section aria-label="Office and hours" className="mx-auto max-w-7xl px-6 pb-16 sm:pb-24">
         <div className="rounded-2xl border border-dashed border-gold-500/60 bg-cream-50 p-6 sm:p-8">
-          <p className="text-sm font-semibold tracking-widest text-pine-600 uppercase">
+          <p className="text-sm font-semibold text-pine-600">
             Visit us
           </p>
           <p className="mt-3 max-w-prose text-lg text-pine-700">
@@ -181,7 +175,6 @@ export default function Contact() {
         <BlurFade>
           <SectionHeading
             number="03"
-            eyebrow="FAQ"
             title="Questions, answered."
             tone="cream"
           />

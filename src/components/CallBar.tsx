@@ -33,7 +33,7 @@ export function CallBar() {
       <a
         href={PHONE_TEL}
         tabIndex={footerVisible ? -1 : undefined}
-        className="flex min-h-12 items-center justify-center gap-2 px-4 py-3 text-base font-semibold text-cream-100"
+        className="flex min-h-12 items-center justify-center gap-2 px-4 py-3 text-[15px] font-semibold whitespace-nowrap tabular-nums text-cream-100"
       >
         <Phone className="size-5" aria-hidden="true" />
         Call {PHONE_DISPLAY}

@@ -22,36 +22,36 @@ declare global {
 
 const ROUTE_META: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "Zecsis Tech Solutions — IT Support, Networking, Web Design & Cybersecurity",
+    title: "Zecsis Tech Solutions | IT Support, Networking, Web Design & Cybersecurity",
     description:
-      "Zecsis Tech Solutions — your trusted IT partner. IT support & AMC, networking, web design and cybersecurity for small businesses. Call +91 98765 43210.",
+      "Zecsis Tech Solutions, your trusted IT partner. IT support & AMC, networking, web design and cybersecurity for small businesses. Call +91 98765 43210.",
   },
   "/about": {
-    title: "About — Zecsis Tech Solutions",
+    title: "About | Zecsis Tech Solutions",
     description:
-      "About Zecsis Tech Solutions — a small IT team offering support, networking, web design and cybersecurity. Your trusted IT partner.",
+      "About Zecsis Tech Solutions: a small IT team offering support, networking, web design and cybersecurity. Your trusted IT partner.",
   },
   "/services": {
-    title: "Services — Zecsis Tech Solutions",
+    title: "Services | Zecsis Tech Solutions",
     description:
       "Five services, one team: IT support & AMC, networking & servers, web design, cybersecurity and freelancing from Zecsis Tech Solutions.",
   },
   "/process": {
-    title: "How We Work — Zecsis Tech Solutions",
+    title: "How we work | Zecsis Tech Solutions",
     description:
-      "How we work at Zecsis Tech Solutions: assess, plan, deploy and support — what happens when you call, step by step.",
+      "How we work at Zecsis Tech Solutions: assess, plan, deploy and support. What happens when you call, step by step.",
   },
   "/contact": {
-    title: "Contact — Zecsis Tech Solutions",
+    title: "Contact | Zecsis Tech Solutions",
     description:
-      "Contact Zecsis Tech Solutions — call +91 98765 43210, WhatsApp or email contact@zecsis.com. Talk to an engineer, not a sales queue.",
+      "Contact Zecsis Tech Solutions: call +91 98765 43210, WhatsApp or email contact@zecsis.com. Talk to an engineer, not a sales queue.",
   },
 }
 
 const NOT_FOUND_META = {
-  title: "Page not found — Zecsis Tech Solutions",
+  title: "Page not found | Zecsis Tech Solutions",
   description:
-    "Page not found — Zecsis Tech Solutions. The page you were looking for does not exist.",
+    "Page not found: Zecsis Tech Solutions. The page you were looking for does not exist.",
 }
 
 /** Sets the document title + meta description for the current route. */
@@ -86,11 +86,11 @@ function NotFound() {
       <p className="text-sm font-semibold tracking-widest text-gold-600 uppercase">
         404
       </p>
-      <h1 className="font-display mt-4 text-4xl font-semibold text-pine-900 sm:text-5xl">
+      <h1 className="font-display mt-4 text-4xl font-semibold text-balance text-pine-900 sm:text-5xl">
         This page isn&rsquo;t here.
       </h1>
       <p className="mx-auto mt-4 max-w-prose text-lg text-pine-700">
-        The page you were looking for doesn&rsquo;t exist — or it moved. The
+        The page you were looking for doesn&rsquo;t exist, or it moved. The
         home page is the best place to start again.
       </p>
       <Link

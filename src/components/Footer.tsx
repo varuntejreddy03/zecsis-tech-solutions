@@ -5,7 +5,7 @@ const NAV_LINKS = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
-  { to: "/process", label: "How We Work" },
+  { to: "/process", label: "How we work" },
   { to: "/contact", label: "Contact" },
 ]
 
@@ -37,7 +37,7 @@ export function Footer() {
         </div>
 
         <nav aria-label="Footer">
-          <h2 className="text-sm font-semibold tracking-widest text-gold-400 uppercase">
+          <h2 className="text-sm font-semibold text-gold-400">
             Explore
           </h2>
           <ul className="mt-3 space-y-1">
@@ -55,15 +55,12 @@ export function Footer() {
         </nav>
 
         <div id="footer-contact">
-          <h2 className="text-sm font-semibold tracking-widest text-gold-400 uppercase">
+          <h2 className="text-sm font-semibold text-gold-400">
             Talk to us
           </h2>
-          <p className="mt-3 text-sm text-cream-200">
-            Call us — a real engineer, not a sales queue.
-          </p>
           <a
             href={PHONE_TEL}
-            className="mt-1 inline-flex min-h-11 items-center rounded px-1 text-lg font-semibold text-cream-100 hover:underline hover:underline-offset-4"
+            className="mt-3 inline-flex min-h-11 items-center rounded px-1 text-lg font-semibold tabular-nums text-cream-100 hover:underline hover:underline-offset-4"
           >
             {PHONE_DISPLAY}
           </a>

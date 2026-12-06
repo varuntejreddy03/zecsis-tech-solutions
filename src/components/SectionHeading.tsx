@@ -7,17 +7,16 @@ import { cn } from "../lib/utils"
  * Immersive Garden's illuminated numerals). The number sits in the
  * left rail on desktop (`.section-rail` / `.section-main`, 12-col
  * grid) and stacks above the heading on mobile. A hairline gold
- * rule closes the block.
+ * rule closes the block. No eyebrow: the gold numeral already marks
+ * the section, and the H2 says the topic.
  *
  * `tone="cream"` for cream pages (pine text), `tone="pine"` for dark
- * pine fields (cream text, gold eyebrow).
+ * pine fields (cream text).
  */
 export type SectionHeadingProps = {
   /** section number, e.g. "01" */
   number: string
-  /** small-caps label above the heading, e.g. "Services" */
-  eyebrow: string
-  /** the heading itself — usually with one `.accent-word` span max */
+  /** the heading itself */
   title: ReactNode
   tone?: "cream" | "pine"
   /**
@@ -32,7 +31,6 @@ export type SectionHeadingProps = {
 
 export function SectionHeading({
   number,
-  eyebrow,
   title,
   tone = "cream",
   compact = false,
@@ -43,7 +41,7 @@ export function SectionHeading({
     <>
       <span
         aria-hidden="true"
-        className={cn("gold-numeral", pine && "text-gold-400")}
+        className={cn("gold-numeral tabular-nums", pine && "text-gold-400")}
       >
         {number}
       </span>
@@ -53,17 +51,9 @@ export function SectionHeading({
 
   const body = (
     <>
-      <p
-        className={cn(
-          "eyebrow",
-          pine ? "text-gold-300" : "text-pine-600",
-        )}
-      >
-        {eyebrow}
-      </p>
       <h2
         className={cn(
-          "type-h2 mt-4",
+          "type-h2",
           pine ? "text-cream-100" : "text-pine-900",
         )}
       >

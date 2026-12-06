@@ -80,7 +80,7 @@ export type ServiceDiagramProps = {
 
 export function ServiceDiagram({ service }: ServiceDiagramProps) {
   const diagram = DIAGRAMS[service]
-  const label = `${service}: what we look after — ${diagram.nodes
+  const label = `${service}: what we look after: ${diagram.nodes
     .map((n) => n.label)
     .join(", ")}`
 
@@ -194,7 +194,7 @@ export function ServiceDiagram({ service }: ServiceDiagramProps) {
       </ul>
 
       <figcaption className="mt-4 text-[13px] text-pine-600">
-        Illustrative diagram — the things {service.toLowerCase()} looks
+        Illustrative diagram: the things {service.toLowerCase()} looks
         after.
       </figcaption>
     </figure>

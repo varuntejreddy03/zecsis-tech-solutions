@@ -6,10 +6,10 @@ import { EMAIL, whatsappUrl } from "../lib/site"
  * ContactForm — shortened form: name + how to reach you + what you
  * need. No backend exists yet (owner decision: form handler), so on
  * submit this validates locally and shows a success state that states
- * what happens next — "We'll call you back — a real engineer, not a
- * sales queue" — and offers a mailto: fallback with the message
- * prefilled, plus WhatsApp. It does NOT claim the message was sent.
- * The button is never worded "Review & send".
+ * what happens next — "We'll call you back" — and offers a mailto:
+ * fallback with the message prefilled, plus WhatsApp. It does NOT
+ * claim the message was sent. The button is never worded
+ * "Review & send".
  */
 type Fields = { name: string; contact: string; message: string }
 type Errors = Partial<Record<keyof Fields, string>>
@@ -26,7 +26,7 @@ function validate(fields: Fields): Errors {
     errors.contact = "Please enter a phone number or email address."
   } else if (contact.includes("@")) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) {
-      errors.contact = "That email address doesn't look right — please check it."
+      errors.contact = "That email address doesn't look right. Please check it."
     }
   } else {
     const digits = contact.replace(/[^0-9]/g, "")
@@ -63,7 +63,7 @@ export function ContactForm() {
   }
 
   const mailtoHref = `mailto:${EMAIL}?subject=${encodeURIComponent(
-    "Website enquiry — Zecsis Tech Solutions",
+    "Website enquiry: Zecsis Tech Solutions",
   )}&body=${encodeURIComponent(
     `Name: ${fields.name}\nContact: ${fields.contact}\n\n${fields.message}`,
   )}`
@@ -72,15 +72,14 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div role="status" className="flex min-h-80 flex-col items-start justify-center rounded-2xl border border-cream-300 bg-cream-50 p-6 sm:p-8">
+      <div role="status" className="flex min-h-80 flex-col items-start justify-center bg-cream-50 p-6 sm:p-8">
         <CheckCircle2 className="size-10 text-pine-600" aria-hidden="true" />
         <h3 className="mt-4 text-2xl font-semibold">
-          Thanks{firstName ? `, ${firstName}` : ""} — we&apos;ll call you back.
+          Thanks{firstName ? `, ${firstName}` : ""}. We&apos;ll call you back.
         </h3>
         <p className="mt-2 text-pine-700">
-          We&apos;ll call you back — a real engineer, not a sales queue.
           We don&apos;t have a form backend yet, so your message hasn&apos;t
-          been sent — tap below and it will open in your email app, already
+          been sent. Tap below and it will open in your email app, already
           filled in, ready to send to{" "}
           <a
             href={`mailto:${EMAIL}`}
@@ -90,7 +89,7 @@ export function ContactForm() {
           </a>
           . Or reach us instantly on WhatsApp instead.
         </p>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-6">
           <a
             href={mailtoHref}
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-pine-800 px-6 py-3 text-base font-semibold text-cream-100 hover:bg-pine-700"
@@ -98,29 +97,31 @@ export function ContactForm() {
             <Mail className="size-5" aria-hidden="true" />
             Send via email
           </a>
+        </div>
+        <div className="mt-4 flex flex-col items-start gap-1">
           <a
             href={whatsappUrl(
               `Hello Zecsis, I'm ${fields.name}. ${fields.message}`,
             )}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 border-pine-800 px-6 py-3 text-base font-semibold text-pine-800 hover:bg-cream-200"
+            className="inline-flex min-h-11 items-center gap-2 px-2 font-semibold text-pine-800 underline underline-offset-4 hover:text-pine-600"
           >
             <MessageCircle className="size-5" aria-hidden="true" />
             Send on WhatsApp
           </a>
+          <button
+            type="button"
+            className="min-h-11 rounded-lg px-2 font-semibold text-pine-800 underline underline-offset-4 hover:text-pine-600"
+            onClick={() => {
+              setFields(EMPTY)
+              setErrors({})
+              setSubmitted(false)
+            }}
+          >
+            Send another message
+          </button>
         </div>
-        <button
-          type="button"
-          className="mt-4 min-h-11 rounded-lg px-2 font-semibold text-pine-800 underline underline-offset-4 hover:text-pine-600"
-          onClick={() => {
-            setFields(EMPTY)
-            setErrors({})
-            setSubmitted(false)
-          }}
-        >
-          Send another message
-        </button>
       </div>
     )
   }
@@ -129,7 +130,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-cream-300 bg-cream-50 p-6 sm:p-8"
+      className="bg-cream-50 p-6 sm:p-8"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
@@ -164,7 +165,7 @@ export function ContactForm() {
             type="text"
             autoComplete="tel"
             inputMode="tel"
-            placeholder="+91 98765 43210 or you@example.com"
+            placeholder="+91 98765 43210"
             value={fields.contact}
             onChange={(e) => set("contact", e.target.value)}
             aria-invalid={Boolean(errors.contact) || undefined}
@@ -187,7 +188,7 @@ export function ContactForm() {
           id="cf-message"
           name="message"
           rows={4}
-          placeholder="Tell us what you need — a problem to fix, a network to set up, a website, or ongoing support."
+          placeholder="Tell us what you need: a problem to fix, a network to set up, a website, or ongoing support."
           value={fields.message}
           onChange={(e) => set("message", e.target.value)}
           aria-invalid={Boolean(errors.message) || undefined}
@@ -208,9 +209,7 @@ export function ContactForm() {
         Send my message
       </button>
       <p className="mt-3 text-sm text-pine-600">
-        We&apos;ll call you back — a real engineer, not a sales queue. No
-        account, no spam — your message opens in your email app, ready to
-        send.
+        Your message opens in your email app, ready to send.
       </p>
     </form>
   )

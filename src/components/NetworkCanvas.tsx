@@ -150,7 +150,7 @@ function LiveNetwork({ variant, className }: NetworkCanvasProps) {
           pointer.y,
           220,
         )
-        glow.addColorStop(0, "rgba(200, 155, 60, 0.10)")
+        glow.addColorStop(0, "rgba(200, 155, 60, 0.05)")
         glow.addColorStop(1, "rgba(200, 155, 60, 0)")
         ctx.fillStyle = glow
         ctx.fillRect(0, 0, w, h)
@@ -336,7 +336,7 @@ const VARIANT_LABELS: Record<NetworkVariant, string> = {
   services: "Live network of five service hubs linked together",
   about: "Live network: one line connecting your business to Zecsis",
   process:
-    "Live network: a path through four steps — Assess, Plan, Deploy, Support",
+    "Live network: a path through four steps: Assess, Plan, Deploy, Support",
   contact:
     "Live network: call, WhatsApp, email and the enquiry form converging on one phone",
 }
@@ -345,7 +345,7 @@ const VARIANT_LABELS: Record<NetworkVariant, string> = {
  * Full-bleed live network background. Below 640px or under
  * `prefers-reduced-motion` this renders the static NetworkSvg
  * instead — same constellation, no animation, no dead box.
- * Designed for dark pine fields (see `.field-pine` in index.css).
+ * Designed for dark pine fields.
  */
 export function NetworkCanvas({ variant, className }: NetworkCanvasProps) {
   const reduced = usePrefersReducedMotion()

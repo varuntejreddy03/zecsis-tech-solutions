@@ -48,7 +48,7 @@ function Chapter({
         <div className="col-span-12 lg:col-span-3">
           <span
             aria-hidden="true"
-            className="gold-numeral"
+            className="gold-numeral tabular-nums"
           >
             {String(index + 1).padStart(2, "0")}
           </span>
@@ -58,16 +58,16 @@ function Chapter({
           <p className="type-lead mt-4 max-w-prose">{step.description}</p>
           <dl className="mt-8 grid gap-6 sm:grid-cols-2">
             <div className="border-t border-gold-500/40 pt-4">
-              <dt className="eyebrow text-pine-600">What you get</dt>
-              <dd className="mt-2 text-[17px] leading-relaxed text-pine-800">
+              <dt className="text-sm font-semibold text-pine-800">What you get</dt>
+              <dd className="mt-2 text-[17px] leading-[1.5] text-pine-800">
                 {step.whatYouGet}
               </dd>
             </div>
             <div className="border-t border-gold-500/40 pt-4">
-              <dt className="eyebrow text-pine-600">
+              <dt className="text-sm font-semibold text-pine-800">
                 What it costs you in time
               </dt>
-              <dd className="mt-2 text-[17px] leading-relaxed text-pine-800">
+              <dd className="mt-2 text-[17px] leading-[1.5] text-pine-800">
                 {step.timeCost}
               </dd>
             </div>

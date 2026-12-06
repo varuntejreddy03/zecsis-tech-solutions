@@ -8,7 +8,7 @@ const LINKS = [
   { to: "/", label: "Home", end: true },
   { to: "/about", label: "About", end: false },
   { to: "/services", label: "Services", end: false },
-  { to: "/process", label: "How We Work", end: false },
+  { to: "/process", label: "How we work", end: false },
   { to: "/contact", label: "Contact", end: false },
 ] as const
 
@@ -43,7 +43,7 @@ export function Nav() {
         <NavLink
           to="/"
           className="flex min-h-11 items-center gap-2"
-          aria-label={`${COMPANY_NAME} — home`}
+          aria-label={`${COMPANY_NAME} home page`}
         >
           <img
             src="/logo.png"
@@ -73,7 +73,7 @@ export function Nav() {
         <div className="flex items-center gap-2">
           <a
             href={PHONE_TEL}
-            className="hidden min-h-11 items-center gap-2 rounded-full bg-pine-800 px-4 py-2 text-sm font-semibold text-cream-100 hover:bg-pine-700 sm:inline-flex"
+            className="hidden min-h-11 items-center gap-2 rounded-full bg-pine-800 px-4 py-2 text-sm font-semibold tabular-nums text-cream-100 hover:bg-pine-700 sm:inline-flex"
           >
             <Phone className="size-4" aria-hidden="true" />
             {PHONE_DISPLAY}
@@ -140,7 +140,7 @@ export function Nav() {
             <div className="px-4 pb-4">
               <a
                 href={PHONE_TEL}
-                className="mt-2 flex min-h-11 items-center justify-center gap-2 rounded-full bg-pine-800 px-4 py-2 text-sm font-semibold text-cream-100"
+                className="mt-2 flex min-h-11 items-center justify-center gap-2 rounded-full bg-pine-800 px-4 py-2 text-sm font-semibold tabular-nums text-cream-100"
               >
                 <Phone className="size-4" aria-hidden="true" />
                 Call {PHONE_DISPLAY}
