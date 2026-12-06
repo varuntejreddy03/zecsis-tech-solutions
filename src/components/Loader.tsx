@@ -25,23 +25,33 @@ export function Loader() {
   })
 
   useEffect(() => {
-    if (phase !== "build") return
+    if (phase === "done") return
     const leaveAt = reduced ? 300 : 1000
     const doneAt = reduced ? 500 : 1200
-    const leave = window.setTimeout(() => setPhase("leaving"), leaveAt)
-    const done = window.setTimeout(() => {
-      try {
-        sessionStorage.setItem(LOADER_SEEN_KEY, "1")
-      } catch {
-        /* sessionStorage unavailable — loader just shows again next visit */
-      }
-      window.dispatchEvent(new Event(LOADER_DONE_EVENT))
-      setPhase("done")
-    }, doneAt)
-    return () => {
-      window.clearTimeout(leave)
-      window.clearTimeout(done)
-    }
+    // One timer per phase: the "build" timer only moves to "leaving",
+    // and the "leaving" timer finishes the job. (Previously a single
+    // effect scheduled both timers and its cleanup — which runs when
+    // the phase changes — cancelled the "done" timer, so the overlay
+    // faded to opacity 0 but never unmounted and kept swallowing
+    // every click on a first visit.)
+    const at = phase === "build" ? leaveAt : doneAt - leaveAt
+    const t = window.setTimeout(
+      () => {
+        if (phase === "build") {
+          setPhase("leaving")
+          return
+        }
+        try {
+          sessionStorage.setItem(LOADER_SEEN_KEY, "1")
+        } catch {
+          /* sessionStorage unavailable — loader just shows again next visit */
+        }
+        window.dispatchEvent(new Event(LOADER_DONE_EVENT))
+        setPhase("done")
+      },
+      at,
+    )
+    return () => window.clearTimeout(t)
   }, [phase, reduced])
 
   if (phase === "done") return null
@@ -49,7 +59,11 @@ export function Loader() {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-cream-100"
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-cream-100${
+        // While fading out the overlay is invisible — it must not
+        // swallow clicks in its final 200ms either.
+        phase === "leaving" ? " pointer-events-none" : ""
+      }`}
       initial={{ opacity: 1 }}
       animate={{ opacity: phase === "leaving" ? 0 : 1 }}
       transition={{ duration: 0.2, ease: "easeOut" }}

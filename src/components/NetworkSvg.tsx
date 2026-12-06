@@ -40,16 +40,16 @@ export type NetworkLayout = {
   nodes: NetworkNode[]
   /** edges as [fromIndex, toIndex] pairs into `nodes` */
   edges: Array<[number, number]>
-  /** dashed orbit ellipse around the hub */
-  orbit?: boolean
 }
 
 export const NETWORK_LAYOUTS: Record<NetworkVariant, NetworkLayout> = {
-  /** Home: all five services around the Z hub, plus constellation fillers. */
+  /** Home: all five services around the Z hub, plus constellation fillers.
+   * The hub sits right of the headline block (x 810) so the badge never
+   * lands on the headline glyphs; the orbit was dropped — it crossed
+   * the whole text zone. */
   home: {
-    orbit: true,
     nodes: [
-      { x: 500, y: 300, label: "One team", kind: "hub", hubIcon: "z" },
+      { x: 810, y: 290, label: "One team", kind: "hub", hubIcon: "z" },
       { x: 170, y: 150, label: "IT Support" },
       { x: 330, y: 90, label: "Networking" },
       { x: 680, y: 90, label: "Web Design" },
@@ -95,11 +95,14 @@ export const NETWORK_LAYOUTS: Record<NetworkVariant, NetworkLayout> = {
       [4, 9],
     ],
   },
-  /** About: a single line connecting two nodes — you, and Zecsis. */
+  /** About: a single line connecting two nodes — you, and Zecsis.
+   * Hub sits right of the headline block (x 860) so the badge never
+   * lands on the headline glyphs — on mobile its ring stays off the
+   * visible slice entirely. */
   about: {
     nodes: [
       { x: 280, y: 310, label: "Your business" },
-      { x: 720, y: 310, label: "Zecsis", kind: "hub", hubIcon: "z" },
+      { x: 860, y: 310, label: "Zecsis", kind: "hub", hubIcon: "z" },
     ],
     edges: [[0, 1]],
   },
@@ -117,10 +120,13 @@ export const NETWORK_LAYOUTS: Record<NetworkVariant, NetworkLayout> = {
       [2, 3],
     ],
   },
-  /** Contact: four channels converging on one phone. */
+  /** Contact: four channels converging on one phone.
+   * Hub sits right of the headline block (x 860) so the phone badge
+   * never lands on the headline glyphs — on mobile its ring stays
+   * off the visible slice entirely. */
   contact: {
     nodes: [
-      { x: 500, y: 310, label: "Talk to us", kind: "hub", hubIcon: "phone" },
+      { x: 860, y: 310, label: "Talk to us", kind: "hub", hubIcon: "phone" },
       { x: 170, y: 130, label: "Call" },
       { x: 830, y: 130, label: "WhatsApp" },
       { x: 170, y: 490, label: "Email" },
@@ -137,7 +143,7 @@ export const NETWORK_LAYOUTS: Record<NetworkVariant, NetworkLayout> = {
 
 const PALETTES = {
   dark: {
-    line: "rgba(200, 155, 60, 0.45)",
+    line: "rgba(200, 155, 60, 0.30)",
     nodeStroke: "#c89b3c",
     nodeFill: "#0e3b2e",
     smallFill: "#c89b3c",
@@ -145,7 +151,6 @@ const PALETTES = {
     hubRing: "#e3c078",
     hubGlyph: "#e3c078",
     label: "rgba(251, 247, 238, 0.8)",
-    orbit: "rgba(127, 179, 157, 0.4)",
   },
   light: {
     line: "rgba(14, 59, 46, 0.25)",
@@ -156,7 +161,6 @@ const PALETTES = {
     hubRing: "#c89b3c",
     hubGlyph: "#a67c2e",
     label: "rgba(14, 59, 46, 0.75)",
-    orbit: "rgba(14, 59, 46, 0.18)",
   },
 } as const
 
@@ -204,18 +208,6 @@ export function NetworkSvg({
       preserveAspectRatio="xMidYMid slice"
       fill="none"
     >
-      {layout.orbit && (
-        <ellipse
-          cx={500}
-          cy={300}
-          rx={310}
-          ry={215}
-          stroke={p.orbit}
-          strokeWidth={1}
-          strokeDasharray="3 6"
-        />
-      )}
-
       {layout.edges.map(([a, b], i) => (
         <line
           key={`e${i}`}

@@ -296,7 +296,7 @@
   }
 
   .site-grid {
-    @apply grid grid-cols-12 gap-8 lg:gap-12;
+    @apply grid grid-cols-12 gap-4 lg:gap-12;
   }
 
   /* Numbered-section left rail (Immersive Garden-style numerals). */

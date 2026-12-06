@@ -37,6 +37,18 @@ const LAYOUT_H = 620
 const POINTER_RADIUS = 150
 const POINTER_PUSH = 14
 
+/**
+ * Scrim behind the hero text: pine, strong on the left where the
+ * headline sits, fading right so the network still shows. This is
+ * what keeps the (dimmed) network from competing with the text at
+ * every width — the headline wraps full-width on mobile, so the
+ * scrim has to hold across the whole hero, not just the left half.
+ * Rendered inside the network wrapper, below the page's `relative`
+ * text container.
+ */
+const HERO_SCRIM_CLASS =
+  "pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,rgba(14,59,46,0.94)_0%,rgba(14,59,46,0.85)_50%,rgba(14,59,46,0.55)_78%,rgba(14,59,46,0.30)_100%)]"
+
 type LiveNode = {
   baseX: number
   baseY: number
@@ -165,33 +177,12 @@ function LiveNetwork({ variant, className }: NetworkCanvasProps) {
         n.y += (targetY - n.y) * 0.08
       }
 
-      // Orbit ellipse (home only).
-      if (layout.orbit) {
-        const hub = nodes[0]
-        ctx.save()
-        ctx.strokeStyle = "rgba(127, 179, 157, 0.35)"
-        ctx.lineWidth = 1
-        ctx.setLineDash([3, 6])
-        ctx.beginPath()
-        ctx.ellipse(
-          hub.x,
-          hub.y,
-          w * 0.31,
-          h * 0.35,
-          0,
-          0,
-          Math.PI * 2,
-        )
-        ctx.stroke()
-        ctx.restore()
-      }
-
       // Edges + travelling gold pulses.
       layout.edges.forEach(([a, b], i) => {
         const na = nodes[a]
         const nb = nodes[b]
         if (!na || !nb) return
-        ctx.strokeStyle = "rgba(200, 155, 60, 0.32)"
+        ctx.strokeStyle = "rgba(200, 155, 60, 0.18)"
         ctx.lineWidth = 1
         ctx.beginPath()
         ctx.moveTo(na.x, na.y)
@@ -203,7 +194,7 @@ function LiveNetwork({ variant, className }: NetworkCanvasProps) {
         const p = pulsesRef.current[i]
         const px = na.x + (nb.x - na.x) * p
         const py = na.y + (nb.y - na.y) * p
-        ctx.fillStyle = "rgba(227, 192, 120, 0.28)"
+        ctx.fillStyle = "rgba(227, 192, 120, 0.18)"
         ctx.beginPath()
         ctx.arc(px, py, 6, 0, Math.PI * 2)
         ctx.fill()
@@ -213,7 +204,9 @@ function LiveNetwork({ variant, className }: NetworkCanvasProps) {
         ctx.fill()
       })
 
-      // Nodes, hub, labels.
+      // Nodes and hub. No labels here — in a hero the node labels are
+      // words sitting on top of the headline words; the network reads
+      // as background art without them.
       layout.nodes.forEach((node, i) => {
         const n = nodes[i]
         if (!n) return
@@ -227,7 +220,7 @@ function LiveNetwork({ variant, className }: NetworkCanvasProps) {
         }
 
         if (node.kind === "hub") {
-          ctx.strokeStyle = "rgba(227, 192, 120, 0.7)"
+          ctx.strokeStyle = "rgba(227, 192, 120, 0.55)"
           ctx.lineWidth = 1
           ctx.setLineDash([2, 5])
           ctx.beginPath()
@@ -276,14 +269,6 @@ function LiveNetwork({ variant, className }: NetworkCanvasProps) {
             ctx.textBaseline = "middle"
             ctx.fillText(node.number, n.x, n.y + 0.5)
           }
-        }
-
-        if (node.label) {
-          ctx.fillStyle = "rgba(251, 247, 238, 0.78)"
-          ctx.font = "600 11px 'Inter Variable', sans-serif"
-          ctx.textAlign = "center"
-          ctx.textBaseline = "top"
-          ctx.fillText(node.label, n.x, n.y + (node.kind === "hub" ? 44 : node.number ? 32 : 20))
         }
       })
     }
@@ -341,6 +326,7 @@ function LiveNetwork({ variant, className }: NetworkCanvasProps) {
         aria-hidden="true"
         className="block h-full w-full"
       />
+      <div aria-hidden="true" className={HERO_SCRIM_CLASS} />
     </div>
   )
 }
@@ -378,11 +364,15 @@ export function NetworkCanvas({ variant, className }: NetworkCanvasProps) {
 
   if (reduced || narrow) {
     return (
-      <NetworkSvg
-        variant={variant}
-        tone="dark"
-        className={cn("absolute inset-0 h-full w-full", className)}
-      />
+      <div className={cn("absolute inset-0 overflow-hidden", className)}>
+        <NetworkSvg
+          variant={variant}
+          tone="dark"
+          showLabels={false}
+          className="absolute inset-0 h-full w-full"
+        />
+        <div aria-hidden="true" className={HERO_SCRIM_CLASS} />
+      </div>
     )
   }
 

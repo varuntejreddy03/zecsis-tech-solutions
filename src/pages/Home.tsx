@@ -221,6 +221,7 @@ export default function Home() {
                 eyebrow="Why Zecsis"
                 title="Technology should help your business — not slow it down."
                 tone="cream"
+                compact
               />
               <p className="mt-6 max-w-prose text-lg text-pine-700">
                 Most IT companies sell you products. We look after the

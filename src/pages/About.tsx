@@ -96,6 +96,7 @@ export default function About() {
                 eyebrow="Manifesto"
                 title="We look after the technology, you run the business."
                 tone="cream"
+                compact
               />
             </BlurFade>
           </div>

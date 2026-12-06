@@ -183,12 +183,16 @@ export function ProcessChapters({ steps }: ProcessChaptersProps) {
 
   if (!pinned) {
     // Stacked chapters — mobile and reduced-motion. Numbers stay large.
+    // Plain divs here: the parent section already supplies
+    // max-w-7xl px-6, and `site-container` would double the padding
+    // (48px inset) and, with the grid gaps, push the chapters 10px
+    // past the viewport at 390px.
     return (
       <div>
-        <div className="site-container">
+        <div>
           <NodePath steps={steps} active={-1} />
         </div>
-        <div className="site-container mt-12 space-y-20 sm:mt-16 sm:space-y-24">
+        <div className="mt-12 space-y-20 sm:mt-16 sm:space-y-24">
           {steps.map((step, i) => (
             <Chapter key={step.title} step={step} index={i} />
           ))}

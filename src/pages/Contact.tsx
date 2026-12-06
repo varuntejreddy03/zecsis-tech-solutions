@@ -148,6 +148,7 @@ export default function Contact() {
                 eyebrow="Or write to us"
                 title="Send a message."
                 tone="cream"
+                compact
               />
               <p className="mt-4 max-w-prose text-lg text-pine-700">
                 Three fields, that&apos;s it. We&apos;ll call you back — a
