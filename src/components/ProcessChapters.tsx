@@ -5,20 +5,14 @@ import { usePrefersReducedMotion } from "../lib/use-prefers-reduced-motion"
 import { cn } from "../lib/utils"
 
 /**
- * W3 — ProcessChapters: the four process chapters (redesign §4).
- * The one place GSAP earns its weight: on desktop (≥1024px) the
- * section pins and scrubs through the chapters — each chapter fades
- * in as the previous fades out, while the node path across the top
- * lights step by step (Assess → Plan → Deploy → Support).
+ * ProcessChapters: the four process chapters.
+ * On desktop (≥1024px) with motion allowed, the section pins cleanly
+ * beneath the sticky nav and transitions sequentially between chapters
+ * (outgoing fades out before incoming enters so text never overlaps),
+ * while the step bar tracks progress.
  *
- * On mobile (<1024px) and under `prefers-reduced-motion`: stacked
- * chapters, numbers stay large, NO pinning, NO scrubbing — the
- * content is identical, only the choreography is removed.
- *
- * W1 integration note: ScrollTrigger reads native scroll position.
- * If Lenis is active, wire `lenis.on("scroll", ScrollTrigger.update)`
- * in App and call `ScrollTrigger.refresh()` after route changes,
- * or pin positions will go stale.
+ * On mobile (<1024px) and under `prefers-reduced-motion`, chapters
+ * stack cleanly with zero pinning or scrubbing.
  */
 
 export type ProcessStep = {
@@ -45,21 +39,20 @@ function Chapter({
   return (
     <article className={cn("w-full", className)}>
       <div className="site-grid items-start">
-        <div className="col-span-12 lg:col-span-3">
-          <span
-            aria-hidden="true"
-            className="gold-numeral tabular-nums"
-          >
+        <div className="section-rail">
+          <span aria-hidden="true" className="gold-numeral tabular-nums">
             {String(index + 1).padStart(2, "0")}
           </span>
         </div>
-        <div className="col-span-12 lg:col-span-9">
+        <div className="section-main">
           <h3 className="type-h2 text-pine-900">{step.title}</h3>
           <p className="type-lead mt-4 max-w-prose">{step.description}</p>
           <dl className="mt-8 grid gap-6 sm:grid-cols-2">
             <div className="border-t border-gold-500/40 pt-4">
-              <dt className="text-sm font-semibold text-pine-800">What you get</dt>
-              <dd className="mt-2 text-[17px] leading-[1.5] text-pine-800">
+              <dt className="text-sm font-semibold text-pine-800">
+                What you get
+              </dt>
+              <dd className="mt-2 text-[17px] leading-[1.5] text-pine-700">
                 {step.whatYouGet}
               </dd>
             </div>
@@ -67,7 +60,7 @@ function Chapter({
               <dt className="text-sm font-semibold text-pine-800">
                 What it costs you in time
               </dt>
-              <dd className="mt-2 text-[17px] leading-[1.5] text-pine-800">
+              <dd className="mt-2 text-[17px] leading-[1.5] text-pine-700">
                 {step.timeCost}
               </dd>
             </div>
@@ -78,7 +71,7 @@ function Chapter({
   )
 }
 
-/** The node path: four numbered nodes joined by a gold line. */
+/** The node path: four numbered nodes with step names joined by a gold line. */
 function NodePath({
   steps,
   active,
@@ -88,32 +81,38 @@ function NodePath({
   active: number
 }) {
   return (
-    <ol
-      aria-label="Process steps"
-      className="flex items-center gap-0"
-    >
+    <ol aria-label="Process steps" className="flex items-center gap-0">
       {steps.map((step, i) => (
         <li key={step.title} className="flex flex-1 items-center last:flex-none">
-          <span
-            aria-current={i === active ? "step" : undefined}
-            className={cn(
-              "flex size-11 shrink-0 items-center justify-center rounded-full border font-display text-lg font-semibold transition-colors duration-300",
-              i === active
-                ? "border-gold-500 bg-gold-500 text-pine-950"
-                : i < active
-                  ? "border-gold-500/70 bg-gold-100 text-pine-800"
-                  : "border-gold-500/50 bg-cream-50 text-pine-700",
-            )}
-          >
-            {i + 1}
-          </span>
-          <span className="sr-only">{step.title}</span>
+          <div className="flex items-center gap-2.5">
+            <span
+              aria-current={i === active ? "step" : undefined}
+              className={cn(
+                "flex size-10 shrink-0 items-center justify-center rounded-full border font-display text-base font-semibold tabular-nums transition-colors duration-300",
+                i === active
+                  ? "border-gold-500 bg-gold-500 text-pine-950"
+                  : i < active
+                    ? "border-gold-500/70 bg-gold-100 text-pine-800"
+                    : "border-gold-500/45 bg-cream-50 text-pine-700",
+              )}
+            >
+              {i + 1}
+            </span>
+            <span
+              className={cn(
+                "hidden text-sm font-semibold transition-colors duration-300 sm:inline",
+                i === active ? "text-pine-900" : "text-pine-600",
+              )}
+            >
+              {step.title}
+            </span>
+          </div>
           {i < steps.length - 1 && (
             <span
               aria-hidden="true"
               className={cn(
-                "h-px flex-1 transition-colors duration-300",
-                i < active ? "bg-gold-500" : "bg-gold-500/40",
+                "mx-3 h-px flex-1 transition-colors duration-300",
+                i < active ? "bg-gold-500" : "bg-gold-500/35",
               )}
             />
           )}
@@ -131,7 +130,7 @@ export function ProcessChapters({ steps }: ProcessChaptersProps) {
       window.matchMedia("(min-width: 1024px)").matches,
   )
   const [active, setActive] = useState(0)
-  const sectionRef = useRef<HTMLElement | null>(null)
+  const sectionRef = useRef<HTMLDivElement | null>(null)
   const panelRefs = useRef<Array<HTMLDivElement | null>>([])
 
   useEffect(() => {
@@ -151,48 +150,48 @@ export function ProcessChapters({ steps }: ProcessChaptersProps) {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top top",
-          end: `+=${(steps.length - 1) * 100}%`,
-          scrub: 0.6,
+          start: "top 80px",
+          end: `+=${(steps.length - 1) * 75}%`,
+          scrub: 0.4,
           pin: true,
           anticipatePin: 1,
+          onUpdate: (self) => {
+            const idx = Math.min(
+              steps.length - 1,
+              Math.max(0, Math.round(self.progress * (steps.length - 1))),
+            )
+            setActive(idx)
+          },
         },
       })
       for (let i = 1; i < steps.length; i++) {
+        // Sequential handoff: outgoing clears before incoming enters,
+        // leaving a wide full-opacity plateau for each chapter.
+        const segStart = i - 1
         tl.to(
           panelRefs.current[i - 1],
-          { opacity: 0, y: -30, duration: 1, ease: "none" },
-          i - 1,
+          { opacity: 0, y: -16, duration: 0.22, ease: "power1.in" },
+          segStart,
         )
         tl.fromTo(
           panelRefs.current[i],
-          { opacity: 0, y: 40 },
-          { opacity: 1, y: 0, duration: 1, ease: "none" },
-          i - 1,
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.26, ease: "power2.out" },
+          segStart + 0.26,
         )
-        // Light the next node as the playhead crosses the boundary.
-        // Fires in both directions under scrub.
-        tl.call(() => setActive(i), undefined, i)
+        tl.to({}, { duration: 0.48 }, segStart + 0.52)
       }
     }, sectionRef)
     return () => ctx.revert()
-    // steps.length only: the array identity may change per render,
-    // the choreography depends on its length alone.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pinned, steps.length])
 
   if (!pinned) {
-    // Stacked chapters — mobile and reduced-motion. Numbers stay large.
-    // Plain divs here: the parent section already supplies
-    // max-w-7xl px-6, and `site-container` would double the padding
-    // (48px inset) and, with the grid gaps, push the chapters 10px
-    // past the viewport at 390px.
     return (
       <div>
         <div>
           <NodePath steps={steps} active={-1} />
         </div>
-        <div className="mt-12 space-y-20 sm:mt-16 sm:space-y-24">
+        <div className="mt-10 space-y-16 sm:mt-14 sm:space-y-20">
           {steps.map((step, i) => (
             <Chapter key={step.title} step={step} index={i} />
           ))}
@@ -202,25 +201,26 @@ export function ProcessChapters({ steps }: ProcessChaptersProps) {
   }
 
   return (
-    <section ref={sectionRef} aria-label="How we work">
-      <div className="flex h-svh flex-col justify-center overflow-hidden">
-        <div className="site-container">
-          <NodePath steps={steps} active={active} />
-        </div>
-        <div className="site-container relative mt-12 sm:mt-16">
+    <div ref={sectionRef} className="pt-4">
+      <div className="flex min-h-[440px] flex-col justify-start">
+        <NodePath steps={steps} active={active} />
+        <div className="relative mt-12 min-h-[300px]">
           {steps.map((step, i) => (
             <div
               key={step.title}
               ref={(el) => {
                 panelRefs.current[i] = el
               }}
-              className={cn(i > 0 && "absolute inset-0 opacity-0")}
+              className={cn(
+                "w-full",
+                i > 0 && "pointer-events-none absolute inset-x-0 top-0 opacity-0",
+              )}
             >
               <Chapter step={step} index={i} />
             </div>
           ))}
         </div>
       </div>
-    </section>
+    </div>
   )
 }

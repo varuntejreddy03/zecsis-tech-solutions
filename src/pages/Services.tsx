@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import {
   ArrowUpRight,
@@ -66,6 +66,24 @@ function SystemStatusPanel() {
 
 export default function Services() {
   const [activeAnchor, setActiveAnchor] = useState(SERVICE_DETAILS[0].anchor)
+  const chipListRef = useRef<HTMLUListElement | null>(null)
+
+  useEffect(() => {
+    const list = chipListRef.current
+    if (!list) return
+    const activeChip = list.querySelector<HTMLElement>(
+      `a[href="#${activeAnchor}"]`,
+    )
+    if (!activeChip) return
+    const targetLeft =
+      activeChip.offsetLeft - list.clientWidth / 2 + activeChip.clientWidth / 2
+    list.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    })
+  }, [activeAnchor])
 
   useEffect(() => {
     document.title = "Services | Zecsis Tech Solutions"
@@ -110,6 +128,10 @@ export default function Services() {
             Five services. One{" "}
             <em className="text-gold-400 italic">team.</em>
           </h1>
+          <p className="mt-6 max-w-xl text-lg text-pine-100">
+            Use one service on its own, or hand us the whole lot. Either way,
+            you deal with one team.
+          </p>
         </div>
       </section>
 
@@ -118,7 +140,10 @@ export default function Services() {
         aria-label="Services"
         className="sticky top-16 z-30 border-b border-gold-500/40 bg-cream-100/95 backdrop-blur"
       >
-        <ul className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-6 py-3">
+        <ul
+          ref={chipListRef}
+          className="no-scrollbar mx-auto flex max-w-7xl gap-2 overflow-x-auto px-6 py-3"
+        >
           {SERVICE_DETAILS.map((service) => {
             const active = service.anchor === activeAnchor
             return (
@@ -154,19 +179,15 @@ export default function Services() {
               className="scroll-mt-32 border-b border-gold-500/40 py-16 sm:py-24"
             >
               <BlurFade>
-                <p className="text-sm font-semibold text-pine-800">
-                  {service.name}
-                </p>
-                <div className="mt-4">
-                  <SectionHeading
-                    number={String(i + 1).padStart(2, "0")}
-                    title={service.headline}
-                    tone="cream"
-                  />
-                </div>
+                <SectionHeading
+                  number={String(i + 1).padStart(2, "0")}
+                  railLabel={service.name}
+                  title={service.headline}
+                  tone="cream"
+                />
               </BlurFade>
 
-              <div className="mt-8 grid gap-10 lg:grid-cols-12">
+              <div className="mt-10 grid gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-7">
                   <BlurFade>
                     <h3 className="text-sm font-semibold text-pine-800">
@@ -176,45 +197,45 @@ export default function Services() {
                       {service.description}
                     </p>
 
-                    <h3 className="mt-10 text-sm font-semibold text-pine-800">
+                    <h3 className="mt-8 text-sm font-semibold text-pine-800">
                       What&apos;s included
                     </h3>
-                    <ul className="mt-3 space-y-2">
+                    <ul className="mt-3 space-y-2.5">
                       {service.included.map((item) => (
-                        <li key={item} className="flex items-start gap-2 text-pine-700">
+                        <li key={item} className="flex items-start gap-2.5 text-pine-700">
                           <Check className="mt-0.5 size-5 shrink-0 text-pine-600" aria-hidden="true" />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
+
+                    <dl className="mt-8 grid gap-6 border-t border-gold-500/40 pt-6 sm:grid-cols-2">
+                      <div>
+                        <dt className="flex items-center gap-2 text-sm font-semibold text-pine-800">
+                          <Icon className="size-[18px] shrink-0 text-pine-800" aria-hidden="true" />
+                          Who it&apos;s for
+                        </dt>
+                        <dd className="mt-2 text-pine-700">{service.whoFor}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-sm font-semibold text-pine-800">
+                          What happens first
+                        </dt>
+                        <dd className="mt-2 text-pine-700">{service.firstStep}</dd>
+                      </div>
+                    </dl>
                   </BlurFade>
                 </div>
 
                 <div className="lg:col-span-5">
-                  <BlurFade delay={0.06}>
-                    <div className="rounded-2xl bg-cream-50 p-6 shadow-sm ring-1 ring-cream-300">
-                      <h3 className="flex items-center gap-2 text-sm font-semibold text-pine-800">
-                        <Icon className="size-[18px] shrink-0 text-pine-800" aria-hidden="true" />
-                        Who it&apos;s for
-                      </h3>
-                      <p className="mt-2 text-pine-700">{service.whoFor}</p>
-                      <h3 className="mt-6 text-sm font-semibold text-pine-800">
-                        What happens first
-                      </h3>
-                      <p className="mt-2 text-pine-700">{service.firstStep}</p>
-                    </div>
-                    <div className="mt-10">
+                  <BlurFade delay={0.06} className="space-y-6">
+                    <div className="rounded-2xl bg-cream-50 p-6 shadow-sm ring-1 ring-cream-300 sm:p-8">
                       <ServiceDiagram service={service.name} />
                     </div>
+                    {isFirst && <SystemStatusPanel />}
                   </BlurFade>
                 </div>
               </div>
-
-              {isFirst && (
-                <div className="mt-10">
-                  <SystemStatusPanel />
-                </div>
-              )}
 
               <p className="mt-8">
                 <Link

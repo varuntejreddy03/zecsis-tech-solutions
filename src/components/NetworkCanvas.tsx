@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react"
 import {
   NETWORK_LAYOUTS,
-  NetworkSvg,
   type NetworkVariant,
-} from "./NetworkSvg"
+} from "../lib/network-layouts"
+import { NetworkSvg } from "./NetworkSvg"
 import { usePrefersReducedMotion } from "../lib/use-prefers-reduced-motion"
 import { cn } from "../lib/utils"
 
@@ -46,8 +46,13 @@ const POINTER_PUSH = 14
  * Rendered inside the network wrapper, below the page's `relative`
  * text container.
  */
+/**
+ * Scrim behind the hero text: strong on the left where the headline sits,
+ * opening cleanly on the right on desktop so the network constellation
+ * reads clearly without ever competing with the copy.
+ */
 const HERO_SCRIM_CLASS =
-  "pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,rgba(14,59,46,0.94)_0%,rgba(14,59,46,0.85)_50%,rgba(14,59,46,0.55)_78%,rgba(14,59,46,0.30)_100%)]"
+  "pointer-events-none absolute inset-0 bg-[rgba(14,59,46,0.82)] sm:bg-[linear-gradient(96deg,rgba(14,59,46,0.96)_0%,rgba(14,59,46,0.88)_44%,rgba(14,59,46,0.42)_68%,rgba(14,59,46,0.08)_100%)]"
 
 type LiveNode = {
   baseX: number
@@ -182,8 +187,8 @@ function LiveNetwork({ variant, className }: NetworkCanvasProps) {
         const na = nodes[a]
         const nb = nodes[b]
         if (!na || !nb) return
-        ctx.strokeStyle = "rgba(200, 155, 60, 0.18)"
-        ctx.lineWidth = 1
+        ctx.strokeStyle = "rgba(200, 155, 60, 0.28)"
+        ctx.lineWidth = 1.2
         ctx.beginPath()
         ctx.moveTo(na.x, na.y)
         ctx.lineTo(nb.x, nb.y)
@@ -194,19 +199,18 @@ function LiveNetwork({ variant, className }: NetworkCanvasProps) {
         const p = pulsesRef.current[i]
         const px = na.x + (nb.x - na.x) * p
         const py = na.y + (nb.y - na.y) * p
-        ctx.fillStyle = "rgba(227, 192, 120, 0.18)"
+        ctx.fillStyle = "rgba(227, 192, 120, 0.24)"
         ctx.beginPath()
         ctx.arc(px, py, 6, 0, Math.PI * 2)
         ctx.fill()
         ctx.fillStyle = "#e3c078"
         ctx.beginPath()
-        ctx.arc(px, py, 2.2, 0, Math.PI * 2)
+        ctx.arc(px, py, 2.4, 0, Math.PI * 2)
         ctx.fill()
       })
 
-      // Nodes and hub. No labels here — in a hero the node labels are
-      // words sitting on top of the headline words; the network reads
-      // as background art without them.
+      // Nodes and hub. No labels here — keeping the constellation pure
+      // line art with subtle orbital geometry on the right of the hero.
       layout.nodes.forEach((node, i) => {
         const n = nodes[i]
         if (!n) return
@@ -220,18 +224,23 @@ function LiveNetwork({ variant, className }: NetworkCanvasProps) {
         }
 
         if (node.kind === "hub") {
-          ctx.strokeStyle = "rgba(227, 192, 120, 0.55)"
+          ctx.strokeStyle = "rgba(227, 192, 120, 0.24)"
           ctx.lineWidth = 1
+          ctx.setLineDash([2, 6])
+          ctx.beginPath()
+          ctx.arc(n.x, n.y, 58, 0, Math.PI * 2)
+          ctx.stroke()
+          ctx.strokeStyle = "rgba(227, 192, 120, 0.55)"
           ctx.setLineDash([2, 5])
           ctx.beginPath()
-          ctx.arc(n.x, n.y, 34, 0, Math.PI * 2)
+          ctx.arc(n.x, n.y, 38, 0, Math.PI * 2)
           ctx.stroke()
           ctx.setLineDash([])
           ctx.fillStyle = "#0e3b2e"
           ctx.strokeStyle = "#e3c078"
-          ctx.lineWidth = 1.5
+          ctx.lineWidth = 1.75
           ctx.beginPath()
-          ctx.arc(n.x, n.y, 26, 0, Math.PI * 2)
+          ctx.arc(n.x, n.y, 28, 0, Math.PI * 2)
           ctx.fill()
           ctx.stroke()
           if (node.hubIcon === "phone") {

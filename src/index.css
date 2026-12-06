@@ -298,4 +298,13 @@
   .rule-gold {
     @apply border-t border-gold-500/40;
   }
+
+  /* Hide horizontal scrollbars on touch-scrollable chip rails. */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }

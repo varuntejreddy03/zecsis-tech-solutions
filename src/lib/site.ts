@@ -11,6 +11,8 @@ export const SITE_DISPLAY = "www.zecsis.com"
 export const COMPANY_NAME = "Zecsis Tech Solutions"
 export const COMPANY_LEGAL = "ZECSIS TECH SOLUTIONS PLTD"
 export const TAGLINE = "Your Trusted IT Partner"
+export const CONTACT_FORM_ENDPOINT =
+  (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined)?.trim() ?? ""
 
 export const SERVICES = [
   "IT Support & AMC",

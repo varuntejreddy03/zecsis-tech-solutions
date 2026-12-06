@@ -194,8 +194,7 @@ export function ServiceDiagram({ service }: ServiceDiagramProps) {
       </ul>
 
       <figcaption className="mt-4 text-[13px] text-pine-600">
-        Illustrative diagram: the things {service.toLowerCase()} looks
-        after.
+        Illustrative diagram: what {service} covers.
       </figcaption>
     </figure>
   )

@@ -14,7 +14,6 @@ import {
   PHONE_DISPLAY,
   PHONE_TEL,
   SERVICE_DETAILS,
-  whatsappUrl,
 } from "../lib/site"
 import { BlurFade } from "../components/ui/blur-fade"
 
@@ -117,28 +116,20 @@ export default function Home() {
             that answers the phone. So you can get on with the work that
             actually earns money.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
             <a
               href={PHONE_TEL}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-3 text-base font-semibold tabular-nums text-pine-950 hover:bg-gold-400"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-3 text-base font-semibold tabular-nums text-pine-950 hover:bg-gold-400 sm:w-auto"
             >
               Call {PHONE_DISPLAY}
             </a>
             <Link
               to="/services"
-              className="inline-flex min-h-11 items-center justify-center gap-2 px-6 py-3 text-base font-semibold text-cream-100 underline underline-offset-4 hover:text-gold-400"
+              className="inline-flex min-h-11 items-center justify-center gap-2 px-2 py-3 text-base font-semibold text-cream-100 underline underline-offset-4 hover:text-gold-400"
             >
               See what we do
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
-            <a
-              href={whatsappUrl()}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold text-cream-100 underline underline-offset-4 hover:text-gold-400"
-            >
-              WhatsApp us
-            </a>
           </div>
         </div>
       </section>
@@ -146,7 +137,7 @@ export default function Home() {
       {/* Trust strip — marquee of the 5 services */}
       <Marquee />
 
-      {/* Services overview — 5 rows, not cards */}
+      {/* Services overview — 5 rows aligned under the 10-col main axis */}
       <section aria-label="Services overview" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
         <BlurFade>
           <SectionHeading
@@ -155,34 +146,38 @@ export default function Home() {
             tone="cream"
           />
         </BlurFade>
-        <ul className="mt-10 border-t border-gold-500/40">
-          {SERVICE_DETAILS.map((service, i) => (
-            <li key={service.anchor} className="border-b border-gold-500/40">
-              <Link
-                to={`/services#${service.anchor}`}
-                className="group flex min-h-11 flex-col gap-1 py-5 sm:flex-row sm:items-center sm:gap-8"
-              >
-                <span className="w-10 shrink-0 font-display text-xl tabular-nums text-gold-600" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-display text-2xl font-semibold text-pine-900 group-hover:underline group-hover:underline-offset-4 sm:text-3xl">
-                    {service.name}
-                  </span>
-                  <span className="mt-1 block text-pine-700">{service.outcome}.</span>
-                </span>
-                <ArrowRight
-                  className="size-5 shrink-0 text-pine-600 transition-transform group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="site-grid mt-10">
+          <div className="section-main">
+            <ul className="border-t border-gold-500/40">
+              {SERVICE_DETAILS.map((service, i) => (
+                <li key={service.anchor} className="border-b border-gold-500/40">
+                  <Link
+                    to={`/services#${service.anchor}`}
+                    className="group flex min-h-11 flex-col gap-1 py-5 sm:flex-row sm:items-center sm:gap-8"
+                  >
+                    <span className="w-10 shrink-0 font-display text-xl tabular-nums text-gold-600" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-display text-2xl font-semibold text-pine-900 group-hover:underline group-hover:underline-offset-4 sm:text-3xl">
+                        {service.name}
+                      </span>
+                      <span className="mt-1 block text-pine-700">{service.outcome}.</span>
+                    </span>
+                    <ArrowRight
+                      className="size-5 shrink-0 text-pine-600 transition-transform group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
 
-      {/* Process teaser — 4 steps, one line each */}
-      <section aria-label="How we work" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
+      {/* Process teaser — 4 steps aligned to the 10-col main axis */}
+      <section aria-label="How we work" className="mx-auto max-w-7xl px-6 pb-16 sm:pb-24">
         <BlurFade>
           <SectionHeading
             number="02"
@@ -190,51 +185,60 @@ export default function Home() {
             tone="cream"
           />
         </BlurFade>
-        <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {PROCESS_STEPS.map((step, i) => (
-            <li key={step.name} className="border-t border-gold-500/40 pt-4">
-              <BlurFade delay={i * 0.06}>
-                <span className="font-display block text-4xl font-semibold tabular-nums text-gold-500" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3 text-xl font-semibold">{step.name}</h3>
-                <p className="mt-2 text-pine-700">{step.text}</p>
-              </BlurFade>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-8">
-          <Link
-            to="/process"
-            className="inline-flex min-h-11 items-center gap-1 font-semibold text-pine-800 hover:underline hover:underline-offset-4"
-          >
-            How working together actually works
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
-        </p>
+        <div className="site-grid mt-10">
+          <div className="section-main">
+            <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {PROCESS_STEPS.map((step, i) => (
+                <li key={step.name} className="border-t border-gold-500/40 pt-4">
+                  <BlurFade delay={i * 0.06}>
+                    <span className="font-display block text-4xl font-semibold tabular-nums text-gold-500" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="mt-3 text-xl font-semibold">{step.name}</h3>
+                    <p className="mt-2 text-pine-700">{step.text}</p>
+                  </BlurFade>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-8">
+              <Link
+                to="/process"
+                className="inline-flex min-h-11 items-center gap-1 font-semibold text-pine-800 hover:underline hover:underline-offset-4"
+              >
+                How working together actually works
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </p>
+          </div>
+        </div>
       </section>
 
-      {/* FAQ teaser — 3 questions */}
+      {/* FAQ teaser — 12-col split so desktop has zero empty right band */}
       <section aria-label="Frequently asked questions" className="mx-auto max-w-7xl px-6 pb-16 sm:pb-24">
-        <BlurFade>
-          <SectionHeading
-            number="03"
-            title="Questions, answered."
-            tone="cream"
-          />
-        </BlurFade>
-        <div className="mt-10 max-w-3xl">
-          <Faq items={FAQ_HOME} />
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <BlurFade>
+              <SectionHeading
+                number="03"
+                title="Questions, answered."
+                tone="cream"
+                compact
+              />
+              <p className="mt-6">
+                <Link
+                  to="/contact"
+                  className="inline-flex min-h-11 items-center gap-1 font-semibold text-pine-800 hover:underline hover:underline-offset-4"
+                >
+                  See all questions on the Contact page
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </p>
+            </BlurFade>
+          </div>
+          <div className="lg:col-span-8">
+            <Faq items={FAQ_HOME} />
+          </div>
         </div>
-        <p className="mt-8">
-          <Link
-            to="/contact"
-            className="inline-flex min-h-11 items-center gap-1 font-semibold text-pine-800 hover:underline hover:underline-offset-4"
-          >
-            See all questions on the Contact page
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
-        </p>
       </section>
 
       <CtaBand />

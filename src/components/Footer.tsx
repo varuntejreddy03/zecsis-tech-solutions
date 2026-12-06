@@ -1,5 +1,12 @@
 import { Link } from "react-router-dom"
-import { COMPANY_LEGAL, PHONE_DISPLAY, PHONE_TEL, TAGLINE } from "../lib/site"
+import {
+  COMPANY_LEGAL,
+  EMAIL,
+  PHONE_DISPLAY,
+  PHONE_TEL,
+  TAGLINE,
+  whatsappUrl,
+} from "../lib/site"
 
 const NAV_LINKS = [
   { to: "/", label: "Home" },
@@ -10,11 +17,8 @@ const NAV_LINKS = [
 ]
 
 /**
- * Footer — logo + legal name, nav links, and the phone number only.
- * The old footer duplicated the Contact section almost verbatim
- * (email, site URL, address + hours placeholders) — that block is cut.
- * The phone link below is the footer's contact block (`#footer-contact`):
- * CallBar hides itself while this is on screen.
+ * Footer — logo + legal name, nav links, and direct contact links.
+ * `#footer-contact` triggers CallBar to hide on mobile when visible.
  */
 export function Footer() {
   return (
@@ -58,12 +62,34 @@ export function Footer() {
           <h2 className="text-sm font-semibold text-gold-400">
             Talk to us
           </h2>
-          <a
-            href={PHONE_TEL}
-            className="mt-3 inline-flex min-h-11 items-center rounded px-1 text-lg font-semibold tabular-nums text-cream-100 hover:underline hover:underline-offset-4"
-          >
-            {PHONE_DISPLAY}
-          </a>
+          <ul className="mt-3 space-y-1">
+            <li>
+              <a
+                href={PHONE_TEL}
+                className="inline-flex min-h-11 items-center rounded px-1 text-lg font-semibold tabular-nums text-cream-100 hover:underline hover:underline-offset-4"
+              >
+                {PHONE_DISPLAY}
+              </a>
+            </li>
+            <li>
+              <a
+                href={`mailto:${EMAIL}`}
+                className="inline-flex min-h-11 items-center rounded px-1 text-cream-200 hover:text-cream-100 hover:underline hover:underline-offset-4"
+              >
+                {EMAIL}
+              </a>
+            </li>
+            <li>
+              <a
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-11 items-center rounded px-1 text-cream-200 hover:text-cream-100 hover:underline hover:underline-offset-4"
+              >
+                WhatsApp us
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
 

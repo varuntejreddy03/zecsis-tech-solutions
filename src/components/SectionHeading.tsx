@@ -3,28 +3,23 @@ import { BlurFade } from "./ui/blur-fade"
 import { cn } from "../lib/utils"
 
 /**
- * W3 — SectionHeading: numbered section heading (redesign §4, after
- * Immersive Garden's illuminated numerals). The number sits in the
+ * SectionHeading: numbered section heading. The number sits in the
  * left rail on desktop (`.section-rail` / `.section-main`, 12-col
- * grid) and stacks above the heading on mobile. A hairline gold
- * rule closes the block. No eyebrow: the gold numeral already marks
- * the section, and the H2 says the topic.
- *
- * `tone="cream"` for cream pages (pine text), `tone="pine"` for dark
- * pine fields (cream text).
+ * grid) and stacks above the heading on mobile. Optional `railLabel`
+ * sits quietly under the numeral in the rail (never as an eyebrow
+ * above the H2). A hairline gold rule closes the block.
  */
 export type SectionHeadingProps = {
   /** section number, e.g. "01" */
   number: string
   /** the heading itself */
   title: ReactNode
+  /** optional label placed under the numeral in the left rail */
+  railLabel?: string
   tone?: "cream" | "pine"
   /**
    * Stacked layout: numeral above the heading, no 12-col grid.
-   * Use when the heading sits inside a narrow column (4–5 cols):
-   * the grid's fixed gaps exceed a ~400px container, its tracks
-   * collapse to zero, and the heading overflows into the next
-   * column (seen on About 01 / Home 02 at desktop width).
+   * Use when the heading sits inside a narrow column (4–5 cols).
    */
   compact?: boolean
 }
@@ -32,13 +27,14 @@ export type SectionHeadingProps = {
 export function SectionHeading({
   number,
   title,
+  railLabel,
   tone = "cream",
   compact = false,
 }: SectionHeadingProps) {
   const pine = tone === "pine"
 
   const numeral = (
-    <>
+    <div className="flex flex-col gap-1.5">
       <span
         aria-hidden="true"
         className={cn("gold-numeral tabular-nums", pine && "text-gold-400")}
@@ -46,7 +42,17 @@ export function SectionHeading({
         {number}
       </span>
       <span className="sr-only">Section {number}</span>
-    </>
+      {railLabel && (
+        <span
+          className={cn(
+            "text-sm font-semibold",
+            pine ? "text-cream-200" : "text-pine-800",
+          )}
+        >
+          {railLabel}
+        </span>
+      )}
+    </div>
   )
 
   const body = (

@@ -158,29 +158,34 @@ export default function Contact() {
 
       {/* Office address + business hours — placeholder, nothing invented */}
       <section aria-label="Office and hours" className="mx-auto max-w-7xl px-6 pb-16 sm:pb-24">
-        <div className="rounded-2xl border border-dashed border-gold-500/60 bg-cream-50 p-6 sm:p-8">
-          <p className="text-sm font-semibold text-pine-600">
+        <div className="rounded-2xl bg-cream-50 p-6 shadow-sm ring-1 ring-cream-300 sm:p-8">
+          <p className="text-sm font-semibold text-pine-800">
             Visit us
           </p>
           <p className="mt-3 max-w-prose text-lg text-pine-700">
-            Office address: [PLACEHOLDER — needs owner input]
+            Office address: [PLACEHOLDER: needs owner input]
             <br />
-            Business hours: [PLACEHOLDER — needs owner input]
+            Business hours: [PLACEHOLDER: needs owner input]
           </p>
         </div>
       </section>
 
-      {/* Full FAQ — 6 questions */}
+      {/* Full FAQ — 6 questions in 12-col split matching section 02 */}
       <section aria-label="Frequently asked questions" className="mx-auto max-w-7xl px-6 pb-16 sm:pb-24">
-        <BlurFade>
-          <SectionHeading
-            number="03"
-            title="Questions, answered."
-            tone="cream"
-          />
-        </BlurFade>
-        <div className="mt-10 max-w-3xl">
-          <Faq items={FAQ_ALL} />
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <BlurFade>
+              <SectionHeading
+                number="03"
+                title="Questions, answered."
+                tone="cream"
+                compact
+              />
+            </BlurFade>
+          </div>
+          <div className="lg:col-span-8">
+            <Faq items={FAQ_ALL} />
+          </div>
         </div>
       </section>
 

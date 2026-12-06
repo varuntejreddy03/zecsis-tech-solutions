@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { Handshake, MessagesSquare, type LucideIcon } from "lucide-react"
+import { Building2, Handshake, MessagesSquare, type LucideIcon } from "lucide-react"
 import { CtaBand } from "../components/CtaBand"
 import { NetworkCanvas } from "../components/NetworkCanvas"
 import { SectionHeading } from "../components/SectionHeading"
@@ -36,8 +36,7 @@ const DIFFERENTIATORS: {
       "You should be able to make a decision about your own business without a dictionary. If we can't explain it plainly, we haven't understood it well enough yet.",
   },
   {
-    // No icon: no glyph depicts "built for small businesses" honestly,
-    // and a plain label beats a wrong icon.
+    icon: Building2,
     title: "Built for small businesses",
     text: "Practical solutions sized to a small-business budget: the protection and reliability you need, without enterprise complexity or enterprise prices.",
     expanded:
@@ -132,16 +131,18 @@ export default function About() {
               tone="cream"
             />
           </BlurFade>
-          <ul className="mt-10 grid gap-6 md:grid-cols-3">
-            {WHAT_WERE_NOT.map((item, i) => (
-              <li key={item.title} className="border-t border-gold-500/40 pt-6">
-                <BlurFade delay={i * 0.06}>
-                  <h3 className="text-2xl font-semibold">{item.title}</h3>
-                  <p className="mt-2 text-pine-700">{item.text}</p>
-                </BlurFade>
-              </li>
-            ))}
-          </ul>
+          <div className="site-grid mt-10">
+            <ul className="section-main grid gap-6 md:grid-cols-3">
+              {WHAT_WERE_NOT.map((item, i) => (
+                <li key={item.title} className="border-t border-gold-500/40 pt-6">
+                  <BlurFade delay={i * 0.06}>
+                    <h3 className="text-2xl font-semibold">{item.title}</h3>
+                    <p className="mt-2 text-pine-700">{item.text}</p>
+                  </BlurFade>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -181,14 +182,14 @@ export default function About() {
 
       {/* Founder / team — placeholder, nothing invented */}
       <section aria-label="The team" className="mx-auto max-w-7xl px-6 pb-16 sm:pb-24">
-        <div className="rounded-2xl border border-dashed border-gold-500/60 bg-cream-50 p-6 sm:p-8">
-          <p className="text-sm font-semibold text-pine-600">
+        <div className="rounded-2xl bg-cream-50 p-6 shadow-sm ring-1 ring-cream-300 sm:p-8">
+          <p className="text-sm font-semibold text-pine-800">
             The team
           </p>
           <p className="mt-3 max-w-prose text-lg text-pine-700">
-            [PLACEHOLDER — needs owner input] — founder and team details
-            to be supplied by the owner. No names, photos or biographies
-            have been invented here.
+            [PLACEHOLDER: needs owner input] Founder and team details to
+            be supplied by the owner. No names, photos or biographies have
+            been invented here.
           </p>
         </div>
       </section>

@@ -78,7 +78,7 @@ export function UrgencyStrip() {
       <div className="mx-auto flex max-w-7xl flex-col items-start gap-4 px-6 py-8 sm:flex-row sm:items-center sm:justify-between">
         <p className="font-display text-2xl font-semibold text-balance text-cream-100 sm:text-3xl">
           Systems down?{" "}
-          <span className="text-gold-400">Call {PHONE_DISPLAY}.</span>
+          <span className="tabular-nums text-cream-200">Call {PHONE_DISPLAY}.</span>
         </p>
         <a
           href={PHONE_TEL}
@@ -146,24 +146,28 @@ export default function Process() {
               title="What happens when you call."
               tone="cream"
             />
-            <p className="mt-4 max-w-prose text-lg text-pine-700">
-              No forms to fill in first, no sales script. Just a
-              conversation with a real engineer.
-            </p>
           </BlurFade>
-          <ol className="mt-10 grid gap-6 md:grid-cols-3">
-            {WHEN_YOU_CALL.map((step, i) => (
-              <li key={step.title} className="border-t border-gold-500/40 pt-6">
-                <BlurFade delay={i * 0.06}>
-                  <span className="font-display block text-4xl font-semibold tabular-nums text-gold-500" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-3 text-xl font-semibold">{step.title}</h3>
-                  <p className="mt-2 text-pine-700">{step.text}</p>
-                </BlurFade>
-              </li>
-            ))}
-          </ol>
+          <div className="site-grid mt-10">
+            <div className="section-main">
+              <p className="max-w-prose text-lg text-pine-700">
+                No forms to fill in first, no sales script. Just a
+                conversation with a real engineer.
+              </p>
+              <ol className="mt-10 grid gap-6 md:grid-cols-3">
+                {WHEN_YOU_CALL.map((step, i) => (
+                  <li key={step.title} className="border-t border-gold-500/40 pt-6">
+                    <BlurFade delay={i * 0.06}>
+                      <span className="font-display block text-4xl font-semibold tabular-nums text-gold-500" aria-hidden="true">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="mt-3 text-xl font-semibold">{step.title}</h3>
+                      <p className="mt-2 text-pine-700">{step.text}</p>
+                    </BlurFade>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -171,15 +175,20 @@ export default function Process() {
 
       {/* FAQ about working together */}
       <section aria-label="Questions about working together" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
-        <BlurFade>
-          <SectionHeading
-            number="03"
-            title="Working together, answered."
-            tone="cream"
-          />
-        </BlurFade>
-        <div className="mt-10 max-w-3xl">
-          <Faq items={FAQ_PROCESS} />
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <BlurFade>
+              <SectionHeading
+                number="03"
+                title="Working together, answered."
+                tone="cream"
+                compact
+              />
+            </BlurFade>
+          </div>
+          <div className="lg:col-span-8">
+            <Faq items={FAQ_PROCESS} />
+          </div>
         </div>
       </section>
 

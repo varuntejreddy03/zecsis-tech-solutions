@@ -1,156 +1,26 @@
+import {
+  NETWORK_LAYOUTS,
+  type NetworkVariant,
+} from "../lib/network-layouts"
+
 /**
- * W3 — NetworkSvg: the Z-globe redrawn as reusable static SVG
- * node-constellation line art (redesign §4 "Imagery without photos").
+ * NetworkSvg: the Z-globe redrawn as reusable static SVG
+ * node-constellation line art ("Imagery without photos").
  *
- * This is also the single source of truth for the network layouts:
- * `NETWORK_LAYOUTS` (one layout per page variant) is imported by
- * NetworkCanvas so the live canvas and the static fallback draw the
- * exact same constellation. All coordinates live in a 1000 × 620
- * space; the SVG scales with `preserveAspectRatio="xMidYMid slice"`.
- *
- * Tinting: `tone="dark"` (gold lines, cream labels — for pine fields)
- * or `tone="light"` (pine lines — for cream pages). `className` can
- * also drive colour via `text-*` utilities if a page needs a custom
- * tint, but `tone` is the intended API.
+ * Uses `NETWORK_LAYOUTS` from `src/lib/network-layouts.ts` so the live
+ * canvas and the static fallback draw the exact same constellation.
  */
-
-export type NetworkVariant =
-  | "home"
-  | "services"
-  | "about"
-  | "process"
-  | "contact"
-
-export type NetworkNode = {
-  /** x in the 1000-wide layout space */
-  x: number
-  /** y in the 620-tall layout space */
-  y: number
-  /** label drawn under the node (when showLabels) */
-  label?: string
-  /** number drawn inside the node (process steps) */
-  number?: string
-  /** hub = large Z/phone node; node = standard; small = filler dot */
-  kind?: "hub" | "node" | "small"
-  /** hub icon — only meaningful on kind: "hub" */
-  hubIcon?: "z" | "phone"
-}
-
-export type NetworkLayout = {
-  nodes: NetworkNode[]
-  /** edges as [fromIndex, toIndex] pairs into `nodes` */
-  edges: Array<[number, number]>
-}
-
-export const NETWORK_LAYOUTS: Record<NetworkVariant, NetworkLayout> = {
-  /** Home: all five services around the Z hub, plus constellation fillers.
-   * The hub sits right of the headline block (x 810) so the badge never
-   * lands on the headline glyphs; the orbit was dropped — it crossed
-   * the whole text zone. */
-  home: {
-    nodes: [
-      { x: 810, y: 290, label: "One team", kind: "hub", hubIcon: "z" },
-      { x: 170, y: 150, label: "IT Support" },
-      { x: 330, y: 90, label: "Networking" },
-      { x: 680, y: 90, label: "Web Design" },
-      { x: 840, y: 160, label: "Cybersecurity" },
-      { x: 500, y: 530, label: "Freelancing" },
-      { x: 110, y: 420, kind: "small" },
-      { x: 890, y: 430, kind: "small" },
-    ],
-    edges: [
-      [0, 1],
-      [0, 2],
-      [0, 3],
-      [0, 4],
-      [0, 5],
-      [1, 6],
-      [4, 7],
-      [2, 3],
-    ],
-  },
-  /** Services: one hub per service, chained, each with a satellite. */
-  services: {
-    nodes: [
-      { x: 130, y: 250, label: "IT Support" },
-      { x: 315, y: 190, label: "Networking" },
-      { x: 500, y: 270, label: "Web Design" },
-      { x: 685, y: 190, label: "Cybersecurity" },
-      { x: 870, y: 250, label: "Freelancing" },
-      { x: 130, y: 430, kind: "small" },
-      { x: 315, y: 380, kind: "small" },
-      { x: 500, y: 450, kind: "small" },
-      { x: 685, y: 380, kind: "small" },
-      { x: 870, y: 430, kind: "small" },
-    ],
-    edges: [
-      [0, 1],
-      [1, 2],
-      [2, 3],
-      [3, 4],
-      [0, 5],
-      [1, 6],
-      [2, 7],
-      [3, 8],
-      [4, 9],
-    ],
-  },
-  /** About: a single line connecting two nodes — you, and Zecsis.
-   * Hub sits right of the headline block (x 860) so the badge never
-   * lands on the headline glyphs — on mobile its ring stays off the
-   * visible slice entirely. */
-  about: {
-    nodes: [
-      { x: 280, y: 310, label: "Your business" },
-      { x: 860, y: 310, label: "Zecsis", kind: "hub", hubIcon: "z" },
-    ],
-    edges: [[0, 1]],
-  },
-  /** Process: a path through four numbered nodes. */
-  process: {
-    nodes: [
-      { x: 140, y: 430, label: "Assess", number: "1" },
-      { x: 380, y: 210, label: "Plan", number: "2" },
-      { x: 620, y: 430, label: "Deploy", number: "3" },
-      { x: 860, y: 210, label: "Support", number: "4" },
-    ],
-    edges: [
-      [0, 1],
-      [1, 2],
-      [2, 3],
-    ],
-  },
-  /** Contact: four channels converging on one phone.
-   * Hub sits right of the headline block (x 860) so the phone badge
-   * never lands on the headline glyphs — on mobile its ring stays
-   * off the visible slice entirely. */
-  contact: {
-    nodes: [
-      { x: 860, y: 310, label: "Talk to us", kind: "hub", hubIcon: "phone" },
-      { x: 170, y: 130, label: "Call" },
-      { x: 830, y: 130, label: "WhatsApp" },
-      { x: 170, y: 490, label: "Email" },
-      { x: 830, y: 490, label: "Enquiry form" },
-    ],
-    edges: [
-      [0, 1],
-      [0, 2],
-      [0, 3],
-      [0, 4],
-    ],
-  },
-}
 
 const PALETTES = {
   dark: {
-    line: "rgba(200, 155, 60, 0.30)",
+    line: "rgba(200, 155, 60, 0.34)",
     nodeStroke: "#c89b3c",
     nodeFill: "#0e3b2e",
     smallFill: "#c89b3c",
     hubFill: "#0e3b2e",
     hubRing: "#e3c078",
     hubGlyph: "#e3c078",
-    label: "rgba(251, 247, 238, 0.8)",
+    label: "rgba(251, 247, 238, 0.85)",
   },
   light: {
     line: "rgba(14, 59, 46, 0.25)",
@@ -227,11 +97,20 @@ export function NetworkSvg({
               <circle
                 cx={node.x}
                 cy={node.y}
-                r={34}
+                r={52}
+                stroke={p.hubRing}
+                strokeWidth={1}
+                strokeDasharray="2 6"
+                opacity={0.45}
+              />
+              <circle
+                cx={node.x}
+                cy={node.y}
+                r={36}
                 stroke={p.hubRing}
                 strokeWidth={1}
                 strokeDasharray="2 5"
-                opacity={0.7}
+                opacity={0.75}
               />
               <circle
                 cx={node.x}
@@ -248,10 +127,24 @@ export function NetworkSvg({
                   strokeLinecap="round"
                   fill="none"
                 >
-                  {/* Stylised handset: thick arc + ear/mouth pieces. */}
-                  <path d="M -11 3 A 15 15 0 0 1 12 -3" transform={`translate(${node.x} ${node.y})`} />
-                  <circle cx={node.x - 11} cy={node.y + 3} r={3.5} fill={p.hubGlyph} stroke="none" />
-                  <circle cx={node.x + 12} cy={node.y - 3} r={3.5} fill={p.hubGlyph} stroke="none" />
+                  <path
+                    d="M -11 3 A 15 15 0 0 1 12 -3"
+                    transform={`translate(${node.x} ${node.y})`}
+                  />
+                  <circle
+                    cx={node.x - 11}
+                    cy={node.y + 3}
+                    r={3.5}
+                    fill={p.hubGlyph}
+                    stroke="none"
+                  />
+                  <circle
+                    cx={node.x + 12}
+                    cy={node.y - 3}
+                    r={3.5}
+                    fill={p.hubGlyph}
+                    stroke="none"
+                  />
                 </g>
               ) : (
                 <text

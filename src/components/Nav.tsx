@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
 import { NavLink, useLocation } from "react-router-dom"
 import { Menu, Phone, X } from "lucide-react"
@@ -27,12 +27,9 @@ const linkClassName = ({ isActive }: { isActive: boolean }) =>
  * staggered links. It closes on link tap and on any route change.
  */
 export function Nav() {
-  const [open, setOpen] = useState(false)
+  const [openForPath, setOpenForPath] = useState<string | null>(null)
   const { pathname } = useLocation()
-
-  useEffect(() => {
-    setOpen(false)
-  }, [pathname])
+  const open = openForPath === pathname
 
   return (
     <header className="sticky top-0 z-40 border-b border-cream-300 bg-cream-100/90 backdrop-blur">
@@ -84,7 +81,9 @@ export function Nav() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((v) => !v)}
+            onClick={() =>
+              setOpenForPath((prev) => (prev === pathname ? null : pathname))
+            }
           >
             {open ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
           </button>
@@ -130,7 +129,7 @@ export function Nav() {
                         isActive ? "text-pine-900 underline underline-offset-4 decoration-gold-500 decoration-2" : ""
                       }`
                     }
-                    onClick={() => setOpen(false)}
+                    onClick={() => setOpenForPath(null)}
                   >
                     {link.label}
                   </NavLink>
