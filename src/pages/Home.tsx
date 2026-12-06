@@ -31,7 +31,7 @@ const PROCESS_STEPS = [
 function HeroHeadline({ reduced }: { reduced: boolean }) {
   if (reduced) {
     return (
-      <h1 className="max-w-3xl font-display text-[44px] leading-[1.0] font-normal tracking-[-0.035em] text-balance text-cream-100 sm:text-6xl lg:text-[76px]">
+      <h1 className="max-w-3xl font-display text-[40px] leading-[1.04] font-normal tracking-[-0.035em] text-balance text-cream-100 sm:text-[54px] lg:text-[64px]">
         Your IT, looked after. So your business just{" "}
         <em className="font-semibold text-gold-400 italic">works.</em>
       </h1>
@@ -40,7 +40,7 @@ function HeroHeadline({ reduced }: { reduced: boolean }) {
   return (
     <h1
       aria-label="Your IT, looked after. So your business just works."
-      className="max-w-3xl font-display text-[44px] leading-[1.0] font-normal tracking-[-0.035em] text-balance text-cream-100 sm:text-6xl lg:text-[76px]"
+      className="max-w-3xl font-display text-[40px] leading-[1.04] font-normal tracking-[-0.035em] text-balance text-cream-100 sm:text-[54px] lg:text-[64px]"
     >
       {HEADLINE_WORDS.map((word, i) => (
         <motion.span
@@ -120,13 +120,13 @@ export default function Home() {
               className="absolute inset-0 h-full w-full"
             />
           </motion.div>
-          <div className="relative mx-auto max-w-7xl px-6 pt-32 pb-24 sm:pt-44 sm:pb-32">
+          <div className="relative mx-auto max-w-7xl px-6 pt-28 pb-20 sm:pt-36 sm:pb-24">
             <HeroHeadline reduced={reduced} />
             <motion.p
               initial={reduced ? false : { opacity: 0, y: 14, filter: "blur(4px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               transition={{ delay: 0.52, duration: 0.55, ease: APPLE_EASE }}
-              className="mt-6 max-w-xl text-lg text-pine-100 sm:text-xl"
+              className="mt-5 max-w-xl text-base leading-relaxed text-pine-100 sm:text-lg"
             >
               IT support, networks, websites and security from one small team
               that answers the phone. So you can get on with the work that
@@ -164,7 +164,7 @@ export default function Home() {
       </div>
 
       {/* Section 01 — Apple-style Bento showcase on cream */}
-      <section aria-label="Built to just work" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
+      <section aria-label="Built to just work" className="mx-auto max-w-7xl px-6 py-14 sm:py-20">
         <BlurFade>
           <SectionHeading
             number="01"
@@ -172,13 +172,13 @@ export default function Home() {
             tone="cream"
           />
         </BlurFade>
-        <div className="mt-12">
+        <div className="mt-8 sm:mt-10">
           <HomeBento />
         </div>
       </section>
 
       {/* Section 02 — Interactive Services explorer with live diagram switching */}
-      <section aria-label="Services overview" className="mx-auto max-w-7xl px-6 pb-16 sm:pb-24">
+      <section aria-label="Services overview" className="mx-auto max-w-7xl px-6 pb-14 sm:pb-20">
         <BlurFade>
           <SectionHeading
             number="02"
@@ -186,18 +186,18 @@ export default function Home() {
             tone="cream"
           />
         </BlurFade>
-        <div className="mt-12">
+        <div className="mt-8 sm:mt-10">
           <ServicesShowcase />
         </div>
       </section>
 
       {/* Dark pine editorial split + 4-step process row */}
       <section aria-label="How we work" className="bg-pine-900">
-        <div className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-6 py-14 sm:py-20">
           <BlurFade>
             <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
               <div className="lg:col-span-5">
-                <h2 className="font-display text-3xl leading-[1.08] font-normal tracking-[-0.03em] text-balance text-cream-100 sm:text-5xl">
+                <h2 className="font-display text-3xl leading-[1.08] font-normal tracking-[-0.025em] text-balance text-cream-100 sm:text-4xl">
                   Simple,{" "}
                   <span className="font-semibold text-gold-400">
                     start to finish.
@@ -205,7 +205,7 @@ export default function Home() {
                 </h2>
               </div>
               <div className="lg:col-span-7">
-                <p className="max-w-prose text-lg text-pine-100">
+                <p className="max-w-prose text-base leading-relaxed text-pine-100 sm:text-lg">
                   Four steps, agreed with you before any work starts. So you
                   always know what happens next, without jargon or surprises.
                 </p>
@@ -224,12 +224,12 @@ export default function Home() {
             </div>
           </BlurFade>
 
-          <ol className="mt-14 grid gap-8 border-t border-gold-500/25 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-12 grid gap-8 border-t border-gold-500/25 pt-10 sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS_STEPS.map((step, i) => (
               <li key={step.name}>
                 <BlurFade delay={i * 0.07}>
                   <span
-                    className="font-display block text-3xl font-semibold tabular-nums text-gold-400"
+                    className="font-display block text-2xl font-semibold tabular-nums text-gold-400 sm:text-3xl"
                     aria-hidden="true"
                   >
                     {String(i + 1).padStart(2, "0")}
@@ -237,7 +237,7 @@ export default function Home() {
                   <h3 className="mt-3 font-display text-xl font-semibold text-cream-100">
                     {step.name}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-pine-100">
+                  <p className="mt-2 text-[15px] leading-relaxed text-pine-100">
                     {step.text}
                   </p>
                 </BlurFade>
@@ -248,7 +248,7 @@ export default function Home() {
       </section>
 
       {/* Section 03 — FAQ teaser with pill button */}
-      <section aria-label="Frequently asked questions" className="mx-auto max-w-7xl px-6 pt-16 sm:pt-24">
+      <section aria-label="Frequently asked questions" className="mx-auto max-w-7xl px-6 pt-14 sm:pt-20">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <BlurFade>

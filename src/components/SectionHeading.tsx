@@ -59,13 +59,13 @@ export function SectionHeading({
     <>
       <h2
         className={cn(
-          "type-h2",
+          compact ? "type-h2-compact" : "type-h2",
           pine ? "text-cream-100" : "text-pine-900",
         )}
       >
         {title}
       </h2>
-      <div aria-hidden="true" className="rule-gold mt-8" />
+      <div aria-hidden="true" className="rule-gold mt-5 sm:mt-6" />
     </>
   )
 

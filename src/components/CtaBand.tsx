@@ -9,7 +9,7 @@ import { BlurFade } from "./ui/blur-fade"
  */
 export function CtaBand() {
   return (
-    <section aria-label="Get in touch" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
+    <section aria-label="Get in touch" className="mx-auto max-w-7xl px-6 py-14 sm:py-20">
       <BlurFade>
         <div className="relative overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#0a2e24_0%,#0e3b2e_60%,#1a4d3f_100%)] px-6 py-14 text-center ring-1 ring-gold-500/35 sm:px-12 sm:py-16">
           <p className="text-base font-medium text-pine-100">

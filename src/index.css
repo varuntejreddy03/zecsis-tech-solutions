@@ -43,15 +43,15 @@
   --color-gold-600: #a67c2e;
   --color-gold-700: #866222;
 
-  /* Type — self-hosted variable fonts, font-display: swap */
-  --font-display: "Instrument Sans Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Type — self-hosted variable font Allo with optical sizing */
+  --font-display: "Allo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Allo", ui-sans-serif, system-ui, sans-serif;
 }
 
 /* shadcn theme mappings (Tailwind v4 inline theme) */
 @theme inline {
-  --font-heading: "Instrument Sans Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Allo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Allo", ui-sans-serif, system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -191,9 +191,9 @@
 
   body {
     @apply bg-cream-100 font-sans text-pine-700 antialiased;
-    /* W3 redesign §4: body Inter 17px, pine-700. */
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.5;
+    font-variation-settings: "ROND" 20;
     text-rendering: optimizeLegibility;
     text-wrap: pretty;
   }
@@ -214,7 +214,7 @@
   h2,
   h3 {
     @apply font-display text-pine-900;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
   }
 }
 
@@ -271,24 +271,34 @@
   /* Section headings. */
   .type-h2 {
     font-family: var(--font-display);
-    font-size: clamp(2.25rem, 3.2vw + 1rem, 3.35rem); /* 36–54px */
-    line-height: 1.06;
-    letter-spacing: -0.03em;
+    font-size: clamp(1.875rem, 2.5vw + 0.75rem, 2.75rem); /* 30–44px */
+    line-height: 1.08;
+    letter-spacing: -0.025em;
     font-weight: 600;
     text-wrap: balance;
   }
 
-  /* Lead paragraph: Inter 17–18px, pine-700. */
+  /* Compact heading for 4–5 col sidebars so titles never wrap into tall bricks. */
+  .type-h2-compact {
+    font-family: var(--font-display);
+    font-size: clamp(1.625rem, 1.6vw + 0.65rem, 2.125rem); /* 26–34px */
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  /* Lead paragraph: 16–18px, pine-700. */
   .type-lead {
-    font-size: clamp(1.0625rem, 0.5vw + 0.875rem, 1.125rem);
+    font-size: clamp(1rem, 0.35vw + 0.9rem, 1.125rem);
     line-height: 1.5;
     color: var(--color-pine-700);
   }
 
-  /* Large gold section numeral (01–05) for the left rail. */
+  /* Gold section numeral (01–05) for the left rail. */
   .gold-numeral {
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 4vw, 3.75rem);
+    font-size: clamp(1.75rem, 2.5vw, 2.5rem);
     line-height: 1;
     font-weight: 600;
     color: var(--color-gold-500);

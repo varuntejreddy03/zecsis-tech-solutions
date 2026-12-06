@@ -71,7 +71,7 @@ export default function Contact() {
           variant="contact"
           className="absolute inset-0 h-full w-full"
         />
-        <div className="relative mx-auto max-w-7xl px-6 pt-32 pb-16 sm:pt-36 sm:pb-24">
+        <div className="relative mx-auto max-w-7xl px-6 pt-28 pb-16 sm:pt-36 sm:pb-20">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
               <nav aria-label="Breadcrumb" className="text-sm text-pine-200">
@@ -81,11 +81,11 @@ export default function Contact() {
                 <span aria-hidden="true" className="mx-2 text-pine-400">/</span>
                 <span className="text-cream-100">Contact</span>
               </nav>
-              <h1 className="mt-5 font-display text-[44px] leading-[0.95] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-6xl">
+              <h1 className="mt-5 font-display text-[38px] leading-[1.05] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-5xl lg:text-[56px]">
                 Tell us what you{" "}
                 <em className="text-gold-400 italic">need.</em>
               </h1>
-              <p className="mt-5 max-w-md text-lg text-pine-100">
+              <p className="mt-5 max-w-md text-base leading-relaxed text-pine-100 sm:text-lg">
                 Call, WhatsApp or email, whichever is easiest. Or send a short
                 note right here and we&apos;ll call you back.
               </p>
@@ -124,7 +124,7 @@ export default function Contact() {
       </section>
 
       {/* Direct channels — three cards */}
-      <section aria-label="Direct contact channels" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
+      <section aria-label="Direct contact channels" className="mx-auto max-w-7xl px-6 py-14 sm:py-20">
         <BlurFade>
           <SectionHeading
             number="01"
@@ -132,7 +132,7 @@ export default function Contact() {
             tone="cream"
           />
         </BlurFade>
-        <ul className="mt-10 grid items-start gap-4 md:grid-cols-3">
+        <ul className="mt-8 grid items-start gap-4 sm:mt-10 md:grid-cols-3">
           {CHANNELS.map((channel, i) => (
             <li key={channel.title}>
               <BlurFade delay={i * 0.06} className="h-full">
@@ -142,22 +142,22 @@ export default function Contact() {
                     ? { target: "_blank", rel: "noreferrer" }
                     : {})}
                   aria-label={channel.label}
-                  className="flex h-full min-h-11 flex-col rounded-2xl bg-cream-50 p-6 shadow-sm ring-1 ring-cream-300 transition-colors hover:bg-cream-100 hover:ring-gold-500/60 sm:p-8"
+                  className="flex h-full min-h-11 flex-col rounded-2xl bg-cream-50 p-6 shadow-sm ring-1 ring-cream-300 transition-colors hover:bg-cream-100 hover:ring-gold-500/60 sm:p-7"
                 >
                   <span className="flex items-center gap-2 text-sm font-semibold text-pine-800">
                     <channel.icon className="size-[18px] shrink-0 text-pine-800" aria-hidden="true" />
                     {channel.title}
                   </span>
-                  <span className="mt-2 font-display text-2xl leading-tight font-semibold break-words tabular-nums text-pine-900 sm:text-3xl">
+                  <span className="mt-2 font-display text-xl leading-tight font-semibold break-words tabular-nums text-pine-900 sm:text-2xl">
                     {channel.detail}
                   </span>
-                  <span className="mt-2 text-pine-700">{channel.note}</span>
+                  <span className="mt-1.5 text-[15px] text-pine-700">{channel.note}</span>
                 </a>
               </BlurFade>
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-pine-700">
+        <p className="mt-5 text-[15px] text-pine-700">
           Website:{" "}
           <a href={SITE_URL} className="font-semibold text-pine-800 underline underline-offset-4">
             {SITE_DISPLAY}
@@ -165,22 +165,33 @@ export default function Contact() {
         </p>
       </section>
 
-      {/* Office address + business hours — placeholder, nothing invented */}
-      <section aria-label="Office and hours" className="mx-auto max-w-7xl px-6 pb-16 sm:pb-24">
-        <div className="rounded-2xl bg-cream-50 p-6 shadow-sm ring-1 ring-cream-300 sm:p-8">
-          <p className="text-sm font-semibold text-pine-800">
-            Visit us
-          </p>
-          <p className="mt-3 max-w-prose text-lg text-pine-700">
-            Office address: [PLACEHOLDER: needs owner input]
-            <br />
-            Business hours: [PLACEHOLDER: needs owner input]
-          </p>
+      {/* Office address + business hours placeholder paired with studio visual */}
+      <section aria-label="Office and hours" className="mx-auto max-w-7xl px-6 pb-14 sm:pb-20">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
+          <div className="flex flex-col justify-center rounded-2xl bg-cream-50 p-6 shadow-sm ring-1 ring-cream-300 sm:p-8 lg:col-span-7">
+            <p className="text-sm font-semibold text-pine-800">
+              Visit us
+            </p>
+            <p className="mt-3 max-w-prose text-base leading-relaxed text-pine-700">
+              Office address: [PLACEHOLDER: needs owner input]
+              <br />
+              Business hours: [PLACEHOLDER: needs owner input]
+            </p>
+          </div>
+          <div className="overflow-hidden rounded-2xl shadow-sm ring-1 ring-cream-300 lg:col-span-5">
+            <img
+              src="/images/about-craft.webp"
+              alt="Emerald architectural pillars joined by a brushed gold bridge"
+              width={1100}
+              height={825}
+              className="aspect-[16/9] h-full w-full object-cover"
+            />
+          </div>
         </div>
       </section>
 
       {/* Full FAQ — 6 questions in 12-col split */}
-      <section aria-label="Frequently asked questions" className="mx-auto max-w-7xl px-6 pb-16 sm:pb-24">
+      <section aria-label="Frequently asked questions" className="mx-auto max-w-7xl px-6 pb-14 sm:pb-20">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <BlurFade>

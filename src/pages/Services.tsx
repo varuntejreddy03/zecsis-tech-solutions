@@ -117,39 +117,54 @@ export default function Services() {
 
   return (
     <>
-      {/* Index hero — deep pine with breadcrumb and live network */}
+      {/* Index hero — deep pine split with studio infrastructure artwork */}
       <section aria-label="Services" className="relative overflow-hidden bg-pine-900">
         <NetworkCanvas
           variant="services"
           className="absolute inset-0 h-full w-full"
         />
-        <div className="relative mx-auto max-w-7xl px-6 pt-32 pb-16 sm:pt-36 sm:pb-20">
-          <nav aria-label="Breadcrumb" className="text-sm text-pine-200">
-            <Link to="/" className="hover:text-cream-100 hover:underline underline-offset-4">
-              Home
-            </Link>
-            <span aria-hidden="true" className="mx-2 text-pine-400">/</span>
-            <span className="text-cream-100">Services</span>
-          </nav>
-          <h1 className="mt-5 max-w-3xl font-display text-[44px] leading-[0.95] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-6xl lg:text-7xl">
-            Five services. One{" "}
-            <em className="text-gold-400 italic">team.</em>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-pine-100">
-            Use one service on its own, or hand us the whole lot. Either way,
-            you deal with one team.
-          </p>
+        <div className="relative mx-auto max-w-7xl px-6 pt-28 pb-14 sm:pt-36 sm:pb-20">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <nav aria-label="Breadcrumb" className="text-sm text-pine-200">
+                <Link to="/" className="hover:text-cream-100 hover:underline underline-offset-4">
+                  Home
+                </Link>
+                <span aria-hidden="true" className="mx-2 text-pine-400">/</span>
+                <span className="text-cream-100">Services</span>
+              </nav>
+              <h1 className="mt-5 max-w-3xl font-display text-[38px] leading-[1.05] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-5xl lg:text-[56px]">
+                Five services. One{" "}
+                <em className="text-gold-400 italic">team.</em>
+              </h1>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-pine-100 sm:text-lg">
+                Use one service on its own, or hand us the whole lot. Either way,
+                you deal with one team.
+              </p>
+            </div>
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-2xl shadow-lg ring-1 ring-gold-500/30">
+                <img
+                  src="/images/services-shield.webp"
+                  alt="Emerald modular infrastructure blocks and brushed gold security prism"
+                  width={1100}
+                  height={825}
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Sticky sub-nav — docks cleanly under the floating header pill */}
+      {/* Sticky sub-nav — top-0 with pt-[86px] covers scrolled content behind the floating header pill */}
       <nav
         aria-label="Services"
-        className="sticky top-[84px] z-30 border-b border-gold-500/40 bg-cream-100/95 backdrop-blur sm:top-[88px]"
+        className="sticky top-0 z-30 border-b border-gold-500/40 bg-cream-100/95 pt-[84px] backdrop-blur-md sm:pt-[90px]"
       >
         <ul
           ref={chipListRef}
-          className="no-scrollbar mx-auto flex max-w-7xl gap-2 overflow-x-auto px-6 py-3"
+          className="no-scrollbar mx-auto flex max-w-7xl gap-2 overflow-x-auto px-6 py-2.5"
         >
           {SERVICE_DETAILS.map((service) => {
             const active = service.anchor === activeAnchor
@@ -183,7 +198,7 @@ export default function Services() {
               key={service.anchor}
               id={service.anchor}
               aria-label={service.name}
-              className="scroll-mt-44 border-b border-gold-500/40 py-16 sm:py-24"
+              className="scroll-mt-36 border-b border-gold-500/40 py-12 sm:py-16"
             >
               <BlurFade>
                 <SectionHeading
@@ -194,49 +209,49 @@ export default function Services() {
                 />
               </BlurFade>
 
-              <div className="mt-10 grid gap-10 lg:grid-cols-12">
+              <div className="mt-8 grid gap-8 lg:grid-cols-12">
                 <div className="lg:col-span-7">
                   <BlurFade>
                     <h3 className="text-sm font-semibold text-pine-800">
                       What it is
                     </h3>
-                    <p className="mt-3 max-w-prose text-lg text-pine-700">
+                    <p className="mt-2.5 max-w-prose text-base leading-relaxed text-pine-700">
                       {service.description}
                     </p>
 
-                    <h3 className="mt-8 text-sm font-semibold text-pine-800">
+                    <h3 className="mt-7 text-sm font-semibold text-pine-800">
                       What&apos;s included
                     </h3>
-                    <ul className="mt-3 space-y-2.5">
+                    <ul className="mt-2.5 space-y-2">
                       {service.included.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5 text-pine-700">
-                          <Check className="mt-0.5 size-5 shrink-0 text-pine-600" aria-hidden="true" />
+                        <li key={item} className="flex items-start gap-2.5 text-[15px] text-pine-700">
+                          <Check className="mt-0.5 size-4 shrink-0 text-pine-600" aria-hidden="true" />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
 
-                    <dl className="mt-8 grid gap-6 border-t border-gold-500/40 pt-6 sm:grid-cols-2">
+                    <dl className="mt-7 grid gap-6 border-t border-gold-500/40 pt-5 sm:grid-cols-2">
                       <div>
                         <dt className="flex items-center gap-2 text-sm font-semibold text-pine-800">
                           <Icon className="size-[18px] shrink-0 text-pine-800" aria-hidden="true" />
                           Who it&apos;s for
                         </dt>
-                        <dd className="mt-2 text-pine-700">{service.whoFor}</dd>
+                        <dd className="mt-2 text-[15px] text-pine-700">{service.whoFor}</dd>
                       </div>
                       <div>
                         <dt className="text-sm font-semibold text-pine-800">
                           What happens first
                         </dt>
-                        <dd className="mt-2 text-pine-700">{service.firstStep}</dd>
+                        <dd className="mt-2 text-[15px] text-pine-700">{service.firstStep}</dd>
                       </div>
                     </dl>
                   </BlurFade>
                 </div>
 
                 <div className="lg:col-span-5">
-                  <BlurFade delay={0.06} className="space-y-6">
-                    <div className="rounded-2xl bg-cream-50 p-6 shadow-sm ring-1 ring-cream-300 sm:p-8">
+                  <BlurFade delay={0.06} className="space-y-5">
+                    <div className="rounded-2xl bg-cream-50 p-6 shadow-sm ring-1 ring-cream-300">
                       <ServiceDiagram service={service.name} />
                     </div>
                     {isFirst && <SystemStatusPanel />}

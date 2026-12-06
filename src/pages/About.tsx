@@ -67,7 +67,7 @@ export default function About() {
     <>
       {/* 50/50 split hero on deep pine */}
       <section aria-label="What we believe" className="bg-pine-900">
-        <div className="mx-auto max-w-7xl px-6 pt-32 pb-16 sm:pt-36 sm:pb-24">
+        <div className="mx-auto max-w-7xl px-6 pt-28 pb-16 sm:pt-36 sm:pb-20">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <nav aria-label="Breadcrumb" className="text-sm text-pine-200">
@@ -77,12 +77,12 @@ export default function About() {
                 <span aria-hidden="true" className="mx-2 text-pine-400">/</span>
                 <span className="text-cream-100">About</span>
               </nav>
-              <h1 className="mt-5 font-display text-[42px] leading-[0.95] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-6xl">
+              <h1 className="mt-5 font-display text-[38px] leading-[1.05] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-5xl lg:text-[56px]">
                 Technology should{" "}
                 <em className="text-gold-400 italic">help</em> your business, not
                 slow it down.
               </h1>
-              <p className="mt-6 max-w-xl text-lg text-pine-100">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-pine-100 sm:text-lg">
                 One small team looking after your computers, network, website and
                 security, explained in plain English.
               </p>
@@ -120,9 +120,9 @@ export default function About() {
         </div>
       </section>
 
-      {/* Manifesto */}
-      <section aria-label="Our manifesto" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
-        <div className="grid gap-10 lg:grid-cols-12">
+      {/* Manifesto with studio architectural bridge visual */}
+      <section aria-label="Our manifesto" className="mx-auto max-w-7xl px-6 py-14 sm:py-20">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
             <BlurFade>
               <SectionHeading
@@ -135,19 +135,28 @@ export default function About() {
           </div>
           <div className="lg:col-span-7">
             <BlurFade>
-              <p className="max-w-prose text-xl leading-[1.5] text-pine-800 sm:text-2xl">
+              <p className="max-w-prose text-lg leading-[1.55] text-pine-800 sm:text-xl">
                 Most IT companies sell you products. We look after the
                 technology your business runs on: the computers, the
                 network, the website and the security around them. So you
                 can get on with the work that actually earns money.
               </p>
-              <p className="mt-6 max-w-prose text-lg text-pine-700">
+              <p className="mt-5 max-w-prose text-base text-pine-700">
                 That is the whole idea behind Zecsis Tech Solutions: one
                 team for the lot, in plain English, sized for a small
                 business. No passing the blame between vendors, no jargon
                 to hide behind, no enterprise complexity you didn&apos;t
                 ask for.
               </p>
+              <div className="mt-8 overflow-hidden rounded-2xl shadow-sm ring-1 ring-cream-300">
+                <img
+                  src="/images/about-craft.webp"
+                  alt="Emerald architectural pillars joined by a brushed gold bridge"
+                  width={1100}
+                  height={825}
+                  className="aspect-[16/9] w-full object-cover"
+                />
+              </div>
             </BlurFade>
           </div>
         </div>
@@ -155,7 +164,7 @@ export default function About() {
 
       {/* What we're not */}
       <section aria-label="What we're not" className="border-y border-gold-500/40 bg-cream-50">
-        <div className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-6 py-14 sm:py-20">
           <BlurFade>
             <SectionHeading
               number="02"
@@ -163,13 +172,13 @@ export default function About() {
               tone="cream"
             />
           </BlurFade>
-          <div className="site-grid mt-10">
+          <div className="site-grid mt-8 sm:mt-10">
             <ul className="section-main grid gap-6 md:grid-cols-3">
               {WHAT_WERE_NOT.map((item, i) => (
-                <li key={item.title} className="border-t border-gold-500/40 pt-6">
+                <li key={item.title} className="border-t border-gold-500/40 pt-5">
                   <BlurFade delay={i * 0.06}>
-                    <h3 className="text-2xl font-semibold">{item.title}</h3>
-                    <p className="mt-2 text-pine-700">{item.text}</p>
+                    <h3 className="text-xl font-semibold">{item.title}</h3>
+                    <p className="mt-2 text-[15px] text-pine-700">{item.text}</p>
                   </BlurFade>
                 </li>
               ))}
@@ -179,7 +188,7 @@ export default function About() {
       </section>
 
       {/* 3 differentiators, expanded */}
-      <section aria-label="Why Zecsis" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
+      <section aria-label="Why Zecsis" className="mx-auto max-w-7xl px-6 py-14 sm:py-20">
         <BlurFade>
           <SectionHeading
             number="03"
@@ -187,23 +196,23 @@ export default function About() {
             tone="cream"
           />
         </BlurFade>
-        <ul className="mt-10 space-y-10">
+        <ul className="mt-8 space-y-8 sm:mt-10">
           {DIFFERENTIATORS.map((item, i) => (
             <li
               key={item.title}
-              className="grid gap-4 border-t border-gold-500/40 pt-8 md:grid-cols-12"
+              className="grid gap-4 border-t border-gold-500/40 pt-7 md:grid-cols-12"
             >
               <div className="md:col-span-4">
                 <BlurFade delay={i * 0.06}>
-                  <h3 className="flex items-center gap-2 text-2xl font-semibold">
+                  <h3 className="flex items-center gap-2 text-xl font-semibold">
                     <item.icon className="size-[18px] shrink-0 text-pine-800" aria-hidden="true" />
                     {item.title}
                   </h3>
                 </BlurFade>
               </div>
               <div className="md:col-span-8">
-                <p className="max-w-prose text-lg text-pine-700">{item.text}</p>
-                <p className="mt-3 max-w-prose text-pine-700">{item.expanded}</p>
+                <p className="max-w-prose text-base text-pine-800">{item.text}</p>
+                <p className="mt-2.5 max-w-prose text-[15px] text-pine-700">{item.expanded}</p>
               </div>
             </li>
           ))}
@@ -211,12 +220,12 @@ export default function About() {
       </section>
 
       {/* Founder / team — placeholder, nothing invented */}
-      <section aria-label="The team" className="mx-auto max-w-7xl px-6 pb-16 sm:pb-24">
+      <section aria-label="The team" className="mx-auto max-w-7xl px-6">
         <div className="rounded-2xl bg-cream-50 p-6 shadow-sm ring-1 ring-cream-300 sm:p-8">
           <p className="text-sm font-semibold text-pine-800">
             The team
           </p>
-          <p className="mt-3 max-w-prose text-lg text-pine-700">
+          <p className="mt-2.5 max-w-prose text-base text-pine-700">
             [PLACEHOLDER: needs owner input] Founder and team details to
             be supplied by the owner. No names, photos or biographies have
             been invented here.

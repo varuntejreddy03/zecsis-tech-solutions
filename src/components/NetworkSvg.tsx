@@ -152,7 +152,7 @@ export function NetworkSvg({
                   y={node.y}
                   textAnchor="middle"
                   dominantBaseline="central"
-                  fontFamily="'Instrument Sans Variable', ui-sans-serif, sans-serif"
+                  fontFamily="'Allo', ui-sans-serif, sans-serif"
                   fontWeight={600}
                   fontSize={28}
                   fill={p.hubGlyph}
@@ -206,7 +206,7 @@ export function NetworkSvg({
                 y={node.y}
                 textAnchor="middle"
                 dominantBaseline="central"
-                fontFamily="'Instrument Sans Variable', ui-sans-serif, sans-serif"
+                fontFamily="'Allo', ui-sans-serif, sans-serif"
                 fontWeight={600}
                 fontSize={17}
                 fill={p.hubGlyph}

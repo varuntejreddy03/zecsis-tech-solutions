@@ -319,7 +319,7 @@ function LiveNetwork({
             ctx.fill()
           } else {
             ctx.fillStyle = "#e3c078"
-            ctx.font = "600 26px 'Instrument Sans Variable', ui-sans-serif, sans-serif"
+            ctx.font = "600 26px 'Allo', ui-sans-serif, sans-serif"
             ctx.textAlign = "center"
             ctx.textBaseline = "middle"
             ctx.fillText("Z", n.x, n.y + 1)
@@ -335,7 +335,7 @@ function LiveNetwork({
           ctx.stroke()
           if (node.number) {
             ctx.fillStyle = "#e3c078"
-            ctx.font = "600 15px 'Instrument Sans Variable', ui-sans-serif, sans-serif"
+            ctx.font = "600 15px 'Allo', ui-sans-serif, sans-serif"
             ctx.textAlign = "center"
             ctx.textBaseline = "middle"
             ctx.fillText(node.number, n.x, n.y + 0.5)

@@ -45,14 +45,14 @@ function Chapter({
           </span>
         </div>
         <div className="section-main">
-          <h3 className="type-h2 text-pine-900">{step.title}</h3>
-          <p className="type-lead mt-4 max-w-prose">{step.description}</p>
-          <dl className="mt-8 grid gap-6 sm:grid-cols-2">
+          <h3 className="type-h2-compact text-pine-900">{step.title}</h3>
+          <p className="type-lead mt-3 max-w-prose">{step.description}</p>
+          <dl className="mt-6 grid gap-6 sm:grid-cols-2">
             <div className="border-t border-gold-500/40 pt-4">
               <dt className="text-sm font-semibold text-pine-800">
                 What you get
               </dt>
-              <dd className="mt-2 text-[17px] leading-[1.5] text-pine-700">
+              <dd className="mt-1.5 text-[15px] leading-[1.5] text-pine-700">
                 {step.whatYouGet}
               </dd>
             </div>
@@ -60,7 +60,7 @@ function Chapter({
               <dt className="text-sm font-semibold text-pine-800">
                 What it costs you in time
               </dt>
-              <dd className="mt-2 text-[17px] leading-[1.5] text-pine-700">
+              <dd className="mt-1.5 text-[15px] leading-[1.5] text-pine-700">
                 {step.timeCost}
               </dd>
             </div>
@@ -158,7 +158,7 @@ export function ProcessChapters({ steps }: ProcessChaptersProps) {
           onUpdate: (self) => {
             const idx = Math.min(
               steps.length - 1,
-              Math.max(0, Math.round(self.progress * (steps.length - 1))),
+              Math.max(0, Math.floor(self.progress * (steps.length - 1) + 0.65)),
             )
             setActive(idx)
           },
@@ -201,10 +201,10 @@ export function ProcessChapters({ steps }: ProcessChaptersProps) {
   }
 
   return (
-    <div ref={sectionRef} className="pt-4">
-      <div className="flex min-h-[440px] flex-col justify-start">
+    <div ref={sectionRef} className="pt-2">
+      <div className="flex min-h-[340px] flex-col justify-start">
         <NodePath steps={steps} active={active} />
-        <div className="relative mt-12 min-h-[300px]">
+        <div className="relative mt-8 min-h-[250px]">
           {steps.map((step, i) => (
             <div
               key={step.title}
