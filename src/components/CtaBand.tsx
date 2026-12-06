@@ -3,32 +3,37 @@ import { PHONE_DISPLAY, PHONE_TEL, whatsappUrl } from "../lib/site"
 import { BlurFade } from "./ui/blur-fade"
 
 /**
- * CtaBand — the shared closing CTA block, reused on Home, About,
- * Services and Process. "Talk to an engineer, not a sales queue."
- * (Replaces the old single-page Cta.tsx, which W1's routing removes;
- * this version is self-contained so any page can drop it in.)
+ * CtaBand — architectural full-bleed pine closing CTA band, reused across
+ * Home, About, Services and Process. Uses the signature pill button with
+ * an inner circular icon badge.
  */
 export function CtaBand() {
   return (
     <section aria-label="Get in touch" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
       <BlurFade>
-        <div className="relative overflow-hidden rounded-2xl border border-gold-500/50 bg-pine-800 px-6 py-12 text-center sm:px-12">
-          <h2 className="font-display relative mx-auto max-w-2xl text-3xl font-semibold text-balance text-cream-100 sm:text-5xl">
-            Talk to an engineer, not a sales queue.
+        <div className="relative overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#0a2e24_0%,#0e3b2e_60%,#1a4d3f_100%)] px-6 py-14 text-center ring-1 ring-gold-500/35 sm:px-12 sm:py-16">
+          <p className="text-base font-medium text-pine-100">
+            Looking for plain-English IT help?
+          </p>
+          <h2 className="font-display relative mx-auto mt-3 max-w-2xl text-3xl font-semibold text-balance text-cream-100 sm:text-5xl">
+            Talk to an engineer,{" "}
+            <span className="font-normal text-gold-400">not a sales queue.</span>
           </h2>
-          <div className="relative mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="relative mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a
               href={PHONE_TEL}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-3 text-base font-semibold tabular-nums text-pine-950 hover:bg-gold-400"
+              className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-gold-500 py-1.5 pr-6 pl-2 text-base font-semibold tabular-nums text-pine-950 transition-colors hover:bg-gold-400"
             >
-              <Phone className="size-5" aria-hidden="true" />
+              <span className="flex size-8 items-center justify-center rounded-full bg-pine-950 text-gold-400 transition-transform duration-200 group-hover:scale-105">
+                <Phone className="size-4" aria-hidden="true" />
+              </span>
               Call {PHONE_DISPLAY}
             </a>
             <a
               href={whatsappUrl()}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 px-6 py-3 text-base font-semibold text-cream-100 underline underline-offset-4 hover:text-gold-400"
+              className="inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2 text-base font-semibold text-cream-100 underline underline-offset-4 hover:text-gold-400"
             >
               <MessageCircle className="size-5" aria-hidden="true" />
               WhatsApp us

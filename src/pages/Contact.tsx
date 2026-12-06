@@ -1,4 +1,5 @@
 import { useEffect } from "react"
+import { Link } from "react-router-dom"
 import { Mail, MessageCircle, Phone } from "lucide-react"
 import { ContactForm } from "../components/ContactForm"
 import { Faq } from "../components/Faq"
@@ -16,15 +17,6 @@ import {
   SITE_URL,
   whatsappUrl,
 } from "../lib/site"
-
-/*
- * Contact `/contact` — direct channels FIRST (Call / WhatsApp /
- * Email as three large cards, phone number at display size),
- * shortened form (ContactForm), address + hours placeholder, full
- * FAQ (6 questions), urgency strip. LocalBusiness JSON-LD here (and
- * on Home) — name, phone, email, URL; no address until the owner
- * supplies it.
- */
 
 const CHANNELS = [
   {
@@ -73,25 +65,65 @@ export default function Contact() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(LOCAL_BUSINESS_JSON_LD) }}
       />
 
-      {/* Hero — shorter network band */}
-      <section aria-label="Contact" className="relative overflow-hidden bg-pine-800">
+      {/* Split hero: direct info + live network on left, form right above the fold */}
+      <section aria-label="Contact" className="relative overflow-hidden bg-pine-900">
         <NetworkCanvas
           variant="contact"
           className="absolute inset-0 h-full w-full"
         />
-        <div className="relative mx-auto max-w-7xl px-6 pt-24 pb-16 sm:pt-28 sm:pb-20">
-          <h1 className="mt-6 max-w-3xl font-display text-[44px] leading-[0.95] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-6xl lg:text-7xl">
-            Tell us what you{" "}
-            <em className="text-gold-400 italic">need.</em>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-pine-100">
-            Call, WhatsApp or email, whichever is easiest. Or fill in the
-            short form below.
-          </p>
+        <div className="relative mx-auto max-w-7xl px-6 pt-32 pb-16 sm:pt-36 sm:pb-24">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <nav aria-label="Breadcrumb" className="text-sm text-pine-200">
+                <Link to="/" className="hover:text-cream-100 hover:underline underline-offset-4">
+                  Home
+                </Link>
+                <span aria-hidden="true" className="mx-2 text-pine-400">/</span>
+                <span className="text-cream-100">Contact</span>
+              </nav>
+              <h1 className="mt-5 font-display text-[44px] leading-[0.95] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-6xl">
+                Tell us what you{" "}
+                <em className="text-gold-400 italic">need.</em>
+              </h1>
+              <p className="mt-5 max-w-md text-lg text-pine-100">
+                Call, WhatsApp or email, whichever is easiest. Or send a short
+                note right here and we&apos;ll call you back.
+              </p>
+
+              <dl className="mt-8 space-y-4 border-t border-gold-500/25 pt-6 text-sm">
+                <div>
+                  <dt className="text-pine-200">Phone</dt>
+                  <dd className="mt-0.5">
+                    <a
+                      href={PHONE_TEL}
+                      className="font-display text-2xl font-semibold tabular-nums text-cream-100 hover:text-gold-400"
+                    >
+                      {PHONE_DISPLAY}
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-pine-200">Email</dt>
+                  <dd className="mt-0.5">
+                    <a
+                      href={`mailto:${EMAIL}`}
+                      className="text-base font-medium text-cream-100 underline underline-offset-4 hover:text-gold-400"
+                    >
+                      {EMAIL}
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="lg:col-span-7">
+              <ContactForm />
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Direct channels first — three large cards, phone at display size */}
+      {/* Direct channels — three cards */}
       <section aria-label="Direct contact channels" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
         <BlurFade>
           <SectionHeading
@@ -133,29 +165,6 @@ export default function Contact() {
         </p>
       </section>
 
-      {/* Shortened form */}
-      <section aria-label="Send us a message" className="mx-auto max-w-7xl px-6 pb-16 sm:pb-24">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <BlurFade>
-              <SectionHeading
-                number="02"
-                title="Send a message."
-                tone="cream"
-                compact
-              />
-              <p className="mt-4 max-w-prose text-lg text-pine-700">
-                Three fields, that&apos;s it. We&apos;ll call you back. A
-                real engineer, not a sales queue.
-              </p>
-            </BlurFade>
-          </div>
-          <div className="lg:col-span-8">
-            <ContactForm />
-          </div>
-        </div>
-      </section>
-
       {/* Office address + business hours — placeholder, nothing invented */}
       <section aria-label="Office and hours" className="mx-auto max-w-7xl px-6 pb-16 sm:pb-24">
         <div className="rounded-2xl bg-cream-50 p-6 shadow-sm ring-1 ring-cream-300 sm:p-8">
@@ -170,13 +179,13 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* Full FAQ — 6 questions in 12-col split matching section 02 */}
+      {/* Full FAQ — 6 questions in 12-col split */}
       <section aria-label="Frequently asked questions" className="mx-auto max-w-7xl px-6 pb-16 sm:pb-24">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <BlurFade>
               <SectionHeading
-                number="03"
+                number="02"
                 title="Questions, answered."
                 tone="cream"
                 compact

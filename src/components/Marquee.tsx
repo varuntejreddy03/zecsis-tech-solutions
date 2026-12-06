@@ -15,7 +15,7 @@ export function Marquee() {
     return (
       <section
         aria-label="Services at a glance"
-        className="overflow-hidden border-y border-pine-800 bg-pine-800 py-3"
+        className="overflow-hidden border-y border-gold-500/20 bg-pine-900 py-3"
       >
         <p className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 px-4 text-sm font-semibold tracking-widest whitespace-nowrap text-cream-100 uppercase">
           {SERVICES.map((service) => (
@@ -34,7 +34,7 @@ export function Marquee() {
   return (
     <section
       aria-label="Services at a glance"
-      className="overflow-hidden border-y border-pine-800 bg-pine-800"
+      className="overflow-hidden border-y border-gold-500/20 bg-pine-900"
     >
       <MarqueeUI pauseOnHover repeat={4} className="[--duration:45s] [--gap:2rem]">
         <span className="flex items-center gap-8 text-sm font-semibold tracking-widest whitespace-nowrap text-cream-100 uppercase">

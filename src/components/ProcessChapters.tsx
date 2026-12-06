@@ -150,7 +150,7 @@ export function ProcessChapters({ steps }: ProcessChaptersProps) {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 80px",
+          start: "top 96px",
           end: `+=${(steps.length - 1) * 75}%`,
           scrub: 0.4,
           pin: true,

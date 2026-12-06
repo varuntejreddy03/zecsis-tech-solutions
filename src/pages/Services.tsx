@@ -117,14 +117,21 @@ export default function Services() {
 
   return (
     <>
-      {/* Index hero — shorter network band */}
-      <section aria-label="Services" className="relative overflow-hidden bg-pine-800">
+      {/* Index hero — deep pine with breadcrumb and live network */}
+      <section aria-label="Services" className="relative overflow-hidden bg-pine-900">
         <NetworkCanvas
           variant="services"
           className="absolute inset-0 h-full w-full"
         />
-        <div className="relative mx-auto max-w-7xl px-6 pt-24 pb-16 sm:pt-28 sm:pb-20">
-          <h1 className="mt-6 max-w-3xl font-display text-[44px] leading-[0.95] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-6xl lg:text-7xl">
+        <div className="relative mx-auto max-w-7xl px-6 pt-32 pb-16 sm:pt-36 sm:pb-20">
+          <nav aria-label="Breadcrumb" className="text-sm text-pine-200">
+            <Link to="/" className="hover:text-cream-100 hover:underline underline-offset-4">
+              Home
+            </Link>
+            <span aria-hidden="true" className="mx-2 text-pine-400">/</span>
+            <span className="text-cream-100">Services</span>
+          </nav>
+          <h1 className="mt-5 max-w-3xl font-display text-[44px] leading-[0.95] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-6xl lg:text-7xl">
             Five services. One{" "}
             <em className="text-gold-400 italic">team.</em>
           </h1>
@@ -135,10 +142,10 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Sticky sub-nav — horizontal scroll chips on mobile */}
+      {/* Sticky sub-nav — docks cleanly under the floating header pill */}
       <nav
         aria-label="Services"
-        className="sticky top-16 z-30 border-b border-gold-500/40 bg-cream-100/95 backdrop-blur"
+        className="sticky top-[84px] z-30 border-b border-gold-500/40 bg-cream-100/95 backdrop-blur sm:top-[88px]"
       >
         <ul
           ref={chipListRef}
@@ -176,7 +183,7 @@ export default function Services() {
               key={service.anchor}
               id={service.anchor}
               aria-label={service.name}
-              className="scroll-mt-32 border-b border-gold-500/40 py-16 sm:py-24"
+              className="scroll-mt-44 border-b border-gold-500/40 py-16 sm:py-24"
             >
               <BlurFade>
                 <SectionHeading

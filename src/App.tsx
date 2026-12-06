@@ -82,7 +82,7 @@ function ScrollTriggerRefresh() {
 
 function NotFound() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-24 text-center sm:px-6">
+    <section className="mx-auto max-w-7xl px-4 pt-36 pb-24 text-center sm:px-6">
       <p className="text-sm font-semibold tracking-widest text-gold-600 uppercase">
         404
       </p>
@@ -190,7 +190,8 @@ function App() {
       const el = document.querySelector(href)
       if (!el) return
       e.preventDefault()
-      lenis.scrollTo(el as HTMLElement, { offset: -64, duration: 1.2 })
+      const offset = window.location.pathname === "/services" ? -156 : -96
+      lenis.scrollTo(el as HTMLElement, { offset, duration: 1.2 })
     }
     document.addEventListener("click", onClick)
     return () => {

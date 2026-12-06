@@ -1,4 +1,5 @@
 import { useEffect } from "react"
+import { Link } from "react-router-dom"
 import { Phone } from "lucide-react"
 import { CtaBand } from "../components/CtaBand"
 import { Faq } from "../components/Faq"
@@ -106,14 +107,21 @@ export default function Process() {
 
   return (
     <>
-      {/* Hero — shorter network band */}
-      <section aria-label="How we work" className="relative overflow-hidden bg-pine-800">
+      {/* Hero — deep pine with breadcrumb and 4-node network */}
+      <section aria-label="How we work" className="relative overflow-hidden bg-pine-900">
         <NetworkCanvas
           variant="process"
           className="absolute inset-0 h-full w-full"
         />
-        <div className="relative mx-auto max-w-7xl px-6 pt-24 pb-16 sm:pt-28 sm:pb-20">
-          <h1 className="mt-6 max-w-3xl font-display text-[44px] leading-[0.95] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-6xl lg:text-7xl">
+        <div className="relative mx-auto max-w-7xl px-6 pt-32 pb-16 sm:pt-36 sm:pb-20">
+          <nav aria-label="Breadcrumb" className="text-sm text-pine-200">
+            <Link to="/" className="hover:text-cream-100 hover:underline underline-offset-4">
+              Home
+            </Link>
+            <span aria-hidden="true" className="mx-2 text-pine-400">/</span>
+            <span className="text-cream-100">How we work</span>
+          </nav>
+          <h1 className="mt-5 max-w-3xl font-display text-[44px] leading-[0.95] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-6xl lg:text-7xl">
             Simple, <em className="text-gold-400 italic">start</em> to finish.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-pine-100">

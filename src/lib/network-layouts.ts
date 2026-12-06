@@ -86,20 +86,22 @@ export const NETWORK_LAYOUTS: Record<NetworkVariant, NetworkLayout> = {
       [7, 4],
     ],
   },
-  /** About: a clear link connecting your business to Zecsis on the right. */
+  /** About: Zecsis hub centered in the dedicated split-hero frame, linking your business and team. */
   about: {
     nodes: [
-      { x: 585, y: 310, label: "Your business" },
-      { x: 845, y: 310, label: "Zecsis", kind: "hub", hubIcon: "z" },
-      { x: 715, y: 165, kind: "small" },
-      { x: 715, y: 455, kind: "small" },
+      { x: 500, y: 310, label: "Zecsis", kind: "hub", hubIcon: "z" },
+      { x: 205, y: 310, label: "Your business" },
+      { x: 795, y: 310, label: "One team" },
+      { x: 500, y: 120, kind: "small" },
+      { x: 500, y: 500, kind: "small" },
     ],
     edges: [
-      [0, 1],
+      [1, 0],
       [0, 2],
-      [2, 1],
-      [0, 3],
-      [3, 1],
+      [1, 3],
+      [3, 2],
+      [1, 4],
+      [4, 2],
     ],
   },
   /** Process: a path through four numbered nodes. */

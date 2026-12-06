@@ -1,22 +1,14 @@
 import { useEffect } from "react"
-import { Building2, Handshake, MessagesSquare, type LucideIcon } from "lucide-react"
+import { Link } from "react-router-dom"
+import { ArrowRight, Building2, Handshake, MessagesSquare, Phone, type LucideIcon } from "lucide-react"
 import { CtaBand } from "../components/CtaBand"
 import { NetworkCanvas } from "../components/NetworkCanvas"
 import { SectionHeading } from "../components/SectionHeading"
 import { BlurFade } from "../components/ui/blur-fade"
-
-/*
- * About `/about` — belief hero (one huge sentence, one gold word),
- * manifesto paragraph (existing About copy, kept), "What we're not"
- * (small team vs. big MSP — no invented claims), the 3
- * differentiators expanded, a clearly-marked founder/team
- * placeholder, CTA.
- * PROPOSED COPY — owner to confirm. No years, clients, team size,
- * service area or other facts are claimed — none were supplied.
- */
+import { PHONE_DISPLAY, PHONE_TEL } from "../lib/site"
 
 const DIFFERENTIATORS: {
-  icon?: LucideIcon
+  icon: LucideIcon
   title: string
   text: string
   expanded: string
@@ -73,22 +65,60 @@ export default function About() {
 
   return (
     <>
-      {/* Belief hero — shorter network band, one huge sentence */}
-      <section aria-label="What we believe" className="relative overflow-hidden bg-pine-800">
-        <NetworkCanvas
-          variant="about"
-          className="absolute inset-0 h-full w-full"
-        />
-        <div className="relative mx-auto max-w-7xl px-6 pt-24 pb-20 sm:pt-28 sm:pb-24">
-          <h1 className="mt-6 max-w-4xl font-display text-[44px] leading-[0.95] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-6xl lg:text-7xl">
-            Technology should{" "}
-            <em className="text-gold-400 italic">help</em> your business, not
-            slow it down.
-          </h1>
+      {/* 50/50 split hero on deep pine */}
+      <section aria-label="What we believe" className="bg-pine-900">
+        <div className="mx-auto max-w-7xl px-6 pt-32 pb-16 sm:pt-36 sm:pb-24">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <nav aria-label="Breadcrumb" className="text-sm text-pine-200">
+                <Link to="/" className="hover:text-cream-100 hover:underline underline-offset-4">
+                  Home
+                </Link>
+                <span aria-hidden="true" className="mx-2 text-pine-400">/</span>
+                <span className="text-cream-100">About</span>
+              </nav>
+              <h1 className="mt-5 font-display text-[42px] leading-[0.95] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-6xl">
+                Technology should{" "}
+                <em className="text-gold-400 italic">help</em> your business, not
+                slow it down.
+              </h1>
+              <p className="mt-6 max-w-xl text-lg text-pine-100">
+                One small team looking after your computers, network, website and
+                security, explained in plain English.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <a
+                  href={PHONE_TEL}
+                  className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-gold-500 py-1.5 pr-6 pl-2 text-base font-semibold tabular-nums text-pine-950 transition-colors hover:bg-gold-400"
+                >
+                  <span className="flex size-8 items-center justify-center rounded-full bg-pine-950 text-gold-400 transition-transform duration-200 group-hover:scale-105">
+                    <Phone className="size-4" aria-hidden="true" />
+                  </span>
+                  Call {PHONE_DISPLAY}
+                </a>
+                <Link
+                  to="/services"
+                  className="inline-flex min-h-11 items-center gap-1.5 px-2 text-base font-semibold text-cream-100 underline underline-offset-4 hover:text-gold-400"
+                >
+                  See our services
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <div className="relative h-64 overflow-hidden rounded-2xl bg-pine-800 shadow-lg ring-1 ring-gold-500/30 sm:h-80">
+                <NetworkCanvas
+                  variant="about"
+                  scrim={false}
+                  className="absolute inset-0 h-full w-full"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Manifesto — existing About copy, kept */}
+      {/* Manifesto */}
       <section aria-label="Our manifesto" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -164,9 +194,7 @@ export default function About() {
               <div className="md:col-span-4">
                 <BlurFade delay={i * 0.06}>
                   <h3 className="flex items-center gap-2 text-2xl font-semibold">
-                    {item.icon && (
-                      <item.icon className="size-[18px] shrink-0 text-pine-800" aria-hidden="true" />
-                    )}
+                    <item.icon className="size-[18px] shrink-0 text-pine-800" aria-hidden="true" />
                     {item.title}
                   </h3>
                 </BlurFade>
