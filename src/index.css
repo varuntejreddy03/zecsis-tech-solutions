@@ -202,7 +202,10 @@
   }
 
   body {
-    @apply bg-cream-100 font-sans text-pine-800 antialiased;
+    @apply bg-cream-100 font-sans text-pine-700 antialiased;
+    /* W3 redesign §4: body Inter 17px, pine-700. */
+    font-size: 17px;
+    line-height: 1.65;
     text-rendering: optimizeLegibility;
   }
 
@@ -275,4 +278,116 @@
 .btn-shimmer:hover::after,
 .btn-shimmer:focus-visible::after {
   transform: translateX(120%);
+}
+
+/*
+ * W3 — Redesign §4 "The network, unboxed" visual system.
+ * Layout: 12-col grid, max-w-7xl container (up from 6xl). Type scale:
+ * display Fraunces 44px mobile / 64–96px desktop, tracking −0.03em,
+ * leading 0.95; H2 40–56px; body Inter 17–18px pine-700 (see body
+ * rule above). Gold is a field/rule/numeral signal (~15% visual
+ * weight) — never body text. All pre-existing tokens and class names
+ * above are untouched; these classes are additive.
+ */
+@layer components {
+  /* Page container: 12-col grid, generous gutters. */
+  .site-container {
+    @apply mx-auto w-full max-w-7xl px-6;
+  }
+
+  .site-grid {
+    @apply grid grid-cols-12 gap-8 lg:gap-12;
+  }
+
+  /* Numbered-section left rail (Immersive Garden-style numerals). */
+  .section-rail {
+    @apply col-span-12 lg:col-span-2;
+  }
+
+  .section-main {
+    @apply col-span-12 lg:col-span-10;
+  }
+
+  /* Display type — heroes, belief sentences. */
+  .type-display {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 7vw, 6rem); /* 44px → 64–96px */
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+  }
+
+  /* Section headings. */
+  .type-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 3.5vw + 1rem, 3.5rem); /* 40–56px */
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+
+  /* Lead paragraph: Inter 17–18px, pine-700. */
+  .type-lead {
+    font-size: clamp(1.0625rem, 0.5vw + 0.875rem, 1.125rem);
+    line-height: 1.65;
+    color: var(--color-pine-700);
+  }
+
+  /* Small-caps eyebrow label above headings. */
+  .eyebrow {
+    @apply text-[11px] font-semibold tracking-[0.22em] uppercase;
+  }
+
+  /* Large gold section numeral (01–05) for the left rail. */
+  .gold-numeral {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 4vw, 3.75rem);
+    line-height: 1;
+    font-weight: 600;
+    color: var(--color-gold-500);
+  }
+
+  /* Hairline gold divider between sections. */
+  .rule-gold {
+    @apply border-t border-gold-500/40;
+  }
+
+  /* Gold node-line divider: hairline rule with a gold diamond node
+     at its centre — the network motif as a section break. */
+  .rule-nodes {
+    position: relative;
+    height: 1px;
+    background-color: rgb(200 155 60 / 0.4);
+  }
+
+  .rule-nodes::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: var(--color-gold-500);
+  }
+
+  /* Full-bleed dark pine field (hero / closing section) with a faint
+     gold glow at the top — the "stage" the live network sits on. */
+  .field-pine {
+    background:
+      radial-gradient(
+        70% 60% at 50% 0%,
+        rgb(200 155 60 / 0.16),
+        transparent 70%
+      ),
+      var(--color-pine-900);
+    color: var(--color-cream-100);
+  }
+
+  /* The one italic gold accent word per page, maximum. */
+  .accent-word {
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--color-gold-400);
+  }
 }

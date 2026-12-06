@@ -1,34 +1,50 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
+import { NavLink, useLocation } from "react-router-dom"
 import { Menu, Phone, X } from "lucide-react"
 import { COMPANY_NAME, PHONE_DISPLAY, PHONE_TEL } from "../lib/site"
 
 const LINKS = [
-  { href: "#services", label: "Services" },
-  { href: "#process", label: "Process" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#contact", label: "Contact" },
-]
+  { to: "/", label: "Home", end: true },
+  { to: "/about", label: "About", end: false },
+  { to: "/services", label: "Services", end: false },
+  { to: "/process", label: "How We Work", end: false },
+  { to: "/contact", label: "Contact", end: false },
+] as const
+
+const linkClassName = ({ isActive }: { isActive: boolean }) =>
+  `rounded px-1 py-2 hover:text-pine-600 hover:underline hover:underline-offset-4 ${
+    isActive ? "text-pine-900 underline underline-offset-4 decoration-gold-500 decoration-2" : ""
+  }`
 
 /**
- * Nav — sticky site navigation: logo, Services, Process, FAQ, Contact
- * + call button.
+ * Nav — sticky site navigation over real routes: logo, Home, About,
+ * Services, How We Work, Contact + call button. Active route is
+ * underlined in gold (NavLink `isActive`); the Home link matches
+ * exactly so it is not active on every page.
  *
  * W3: mobile menu is a Motion panel — height/opacity open-close with
- * staggered links. Aria attributes and link-close-on-tap are unchanged;
- * anchor smooth-scrolling is handled by Lenis (App.tsx), which the
- * links below use like any other `#` anchor.
+ * staggered links. It closes on link tap and on any route change.
  */
 export function Nav() {
   const [open, setOpen] = useState(false)
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    setOpen(false)
+  }, [pathname])
 
   return (
     <header className="sticky top-0 z-40 border-b border-cream-300 bg-cream-100/90 backdrop-blur">
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6"
+        className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6"
       >
-        <a href="#top" className="flex min-h-11 items-center gap-2" aria-label={`${COMPANY_NAME} — back to top`}>
+        <NavLink
+          to="/"
+          className="flex min-h-11 items-center gap-2"
+          aria-label={`${COMPANY_NAME} — home`}
+        >
           <img
             src="/logo.png"
             alt=""
@@ -39,17 +55,18 @@ export function Nav() {
           <span className="font-display text-lg font-semibold text-pine-900">
             Zecsis
           </span>
-        </a>
+        </NavLink>
 
         <div className="hidden items-center gap-6 text-sm font-medium text-pine-800 md:flex">
           {LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="rounded px-1 py-2 hover:text-pine-600 hover:underline hover:underline-offset-4"
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.end}
+              className={linkClassName}
             >
               {link.label}
-            </a>
+            </NavLink>
           ))}
         </div>
 
@@ -95,7 +112,7 @@ export function Nav() {
             >
               {LINKS.map((link) => (
                 <motion.li
-                  key={link.href}
+                  key={link.to}
                   variants={{
                     hidden: { opacity: 0, x: -12 },
                     show: {
@@ -105,13 +122,18 @@ export function Nav() {
                     },
                   }}
                 >
-                  <a
-                    href={link.href}
-                    className="flex min-h-11 items-center rounded-lg px-2 text-base font-medium text-pine-800 hover:bg-cream-200"
+                  <NavLink
+                    to={link.to}
+                    end={link.end}
+                    className={({ isActive }) =>
+                      `flex min-h-11 items-center rounded-lg px-2 text-base font-medium text-pine-800 hover:bg-cream-200 ${
+                        isActive ? "text-pine-900 underline underline-offset-4 decoration-gold-500 decoration-2" : ""
+                      }`
+                    }
                     onClick={() => setOpen(false)}
                   >
                     {link.label}
-                  </a>
+                  </NavLink>
                 </motion.li>
               ))}
             </motion.ul>

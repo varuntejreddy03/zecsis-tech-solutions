@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.zecsis.com/sitemap.xml
+Sitemap: https://zecsis-tech-solutions.vercel.app/sitemap.xml
