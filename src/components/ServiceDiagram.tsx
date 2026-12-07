@@ -42,7 +42,7 @@ const DIAGRAMS: Record<ServiceName, Diagram> = {
       { label: "Remote access", x: 450, y: 285 },
     ],
   },
-  "Web Design": {
+  "Web Design & Development": {
     hub: "Your website",
     nodes: [
       { label: "Homepage", x: 95, y: 85 },
@@ -62,7 +62,7 @@ const DIAGRAMS: Record<ServiceName, Diagram> = {
       { label: "Staff awareness", x: 450, y: 285 },
     ],
   },
-  Freelancing: {
+  "Freelancing & IT Consulting": {
     hub: "Your project",
     nodes: [
       { label: "Design", x: 95, y: 85 },

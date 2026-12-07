@@ -1,6 +1,6 @@
 import { useEffect } from "react"
 import { Link } from "react-router-dom"
-import { ArrowRight, Building2, Handshake, MessagesSquare, Phone, type LucideIcon } from "lucide-react"
+import { ArrowRight, Building2, Check, Handshake, MessagesSquare, Phone, type LucideIcon } from "lucide-react"
 import { CtaBand } from "../components/CtaBand"
 import { NetworkCanvas } from "../components/NetworkCanvas"
 import { SectionHeading } from "../components/SectionHeading"
@@ -54,6 +54,25 @@ const WHAT_WERE_NOT = [
     title: "Not a big MSP",
     text: "A big provider has departments; we have a small team that knows your setup. The trade-off is honest: you get people who answer the phone, not a portal.",
   },
+]
+
+/** From the owner's About document (Dec 2026). */
+const CORE_VALUES = [
+  "Customer satisfaction",
+  "Trust and transparency",
+  "Quality service",
+  "Innovation and technology",
+  "Professional support",
+  "Continuous improvement",
+]
+
+/** From the owner's About document (Dec 2026). */
+const WHY_CHOOSE = [
+  "One partner for multiple IT requirements.",
+  "Practical and cost-effective solutions.",
+  "Professional technical assistance.",
+  "Business-focused IT services.",
+  "Long-term maintenance and support.",
 ]
 
 export default function About() {
@@ -220,6 +239,104 @@ export default function About() {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* Mission and vision — from the owner's About document */}
+      <section aria-label="Our mission and vision" className="mx-auto max-w-7xl px-6 py-14 sm:py-20">
+        <BlurFade>
+          <SectionHeading
+            number="04"
+            title="Our mission and vision."
+            tone="cream"
+          />
+        </BlurFade>
+        <div className="mt-8 grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <BlurFade>
+              <p className="max-w-prose text-lg leading-[1.55] text-pine-800 sm:text-xl">
+                ZECSIS TECH SOLUTIONS is a technology service company
+                committed to delivering reliable, innovative and
+                cost-effective IT solutions for businesses, organizations
+                and individuals.
+              </p>
+              <p className="mt-5 max-w-prose text-base text-pine-700">
+                We focus on providing professional technical support,
+                modern networking infrastructure, cybersecurity solutions
+                and customized web development.
+              </p>
+            </BlurFade>
+          </div>
+          <div className="space-y-8 lg:col-span-5">
+            <BlurFade>
+              <h3 className="text-xl font-semibold">Our mission</h3>
+              <p className="mt-2 text-[15px] text-pine-700">
+                To provide dependable, affordable and professional
+                technology solutions that improve business productivity,
+                security and efficiency.
+              </p>
+            </BlurFade>
+            <BlurFade>
+              <h3 className="text-xl font-semibold">Our vision</h3>
+              <p className="mt-2 text-[15px] text-pine-700">
+                To become a trusted IT solutions provider in Andhra
+                Pradesh, recognized for technical excellence, customer
+                satisfaction and long-term business partnerships.
+              </p>
+            </BlurFade>
+          </div>
+        </div>
+      </section>
+
+      {/* Core values — from the owner's About document */}
+      <section aria-label="Our core values" className="border-y border-gold-500/40 bg-cream-50">
+        <div className="mx-auto max-w-7xl px-6 py-14 sm:py-20">
+          <BlurFade>
+            <SectionHeading
+              number="05"
+              title="What we stand by."
+              tone="cream"
+            />
+          </BlurFade>
+          <div className="site-grid mt-8 sm:mt-10">
+            <ul className="section-main grid gap-6 md:grid-cols-3">
+              {CORE_VALUES.map((value, i) => (
+                <li key={value} className="border-t border-gold-500/40 pt-5">
+                  <BlurFade delay={i * 0.06}>
+                    <h3 className="text-xl font-semibold">{value}</h3>
+                  </BlurFade>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Why choose Zecsis — from the owner's About document */}
+      <section aria-label="Why choose Zecsis" className="mx-auto max-w-7xl px-6 py-14 sm:py-20">
+        <BlurFade>
+          <SectionHeading
+            number="06"
+            title="Why choose Zecsis Tech Solutions?"
+            tone="cream"
+          />
+        </BlurFade>
+        <ul className="mt-8 space-y-4 sm:mt-10">
+          {WHY_CHOOSE.map((point, i) => (
+            <li key={point} className="border-t border-gold-500/40 pt-4">
+              <BlurFade delay={i * 0.06}>
+                <p className="flex items-start gap-3 text-base text-pine-800">
+                  <Check className="mt-0.5 size-5 shrink-0 text-gold-600" aria-hidden="true" />
+                  {point}
+                </p>
+              </BlurFade>
+            </li>
+          ))}
+        </ul>
+        <BlurFade>
+          <p className="mt-10 text-center font-display text-xl font-semibold text-pine-900 sm:text-2xl">
+            Connecting businesses. Securing technology. Building the future.
+          </p>
+        </BlurFade>
       </section>
 
       {/* Founder / team — placeholder, nothing invented */}

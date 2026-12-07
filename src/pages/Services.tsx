@@ -61,7 +61,7 @@ export default function Services() {
     if (meta) {
       meta.setAttribute(
         "content",
-        "Five services, one team: IT Support & AMC, Networking & Servers, Web Design, Cybersecurity and Freelancing from Zecsis Tech Solutions.",
+        "Five services, one team: IT Support & AMC, Networking & Servers, Web Design & Development, Cybersecurity and Freelancing & IT Consulting from Zecsis Tech Solutions.",
       )
     }
   }, [])

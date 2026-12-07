@@ -39,7 +39,7 @@ export const SERVICE_THEMES: Record<ServiceName, ServiceTheme> = {
     badgeClass: "bg-teal-50 text-teal-900 ring-1 ring-teal-200",
     accentDotClass: "bg-teal-500",
   },
-  "Web Design": {
+  "Web Design & Development": {
     icon: Palette,
     image: "/images/real-webdesign.webp",
     imageAlt:
@@ -57,7 +57,7 @@ export const SERVICE_THEMES: Record<ServiceName, ServiceTheme> = {
     badgeClass: "bg-blue-50 text-blue-900 ring-1 ring-blue-200",
     accentDotClass: "bg-blue-500",
   },
-  Freelancing: {
+  "Freelancing & IT Consulting": {
     icon: Briefcase,
     image: "/images/real-freelancing.webp",
     imageAlt:

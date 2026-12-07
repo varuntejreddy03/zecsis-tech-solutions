@@ -11,7 +11,7 @@ export const SITE_DISPLAY = "www.zecsis.com"
 export const FACEBOOK_URL = "https://www.facebook.com/zecsistechsolutions"
 export const INSTAGRAM_URL = "https://www.instagram.com/zecsis.tech"
 export const COMPANY_NAME = "Zecsis Tech Solutions"
-export const COMPANY_LEGAL = "ZECSIS TECH SOLUTIONS PLTD"
+export const COMPANY_LEGAL = "ZECSIS TECH SOLUTIONS PRIVATE LIMITED"
 export const TAGLINE = "Your Trusted IT Partner"
 export const CONTACT_FORM_ENDPOINT =
   (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined)?.trim() ?? ""
@@ -19,9 +19,9 @@ export const CONTACT_FORM_ENDPOINT =
 export const SERVICES = [
   "IT Support & AMC",
   "Networking & Servers",
-  "Web Design",
+  "Web Design & Development",
   "Cybersecurity",
-  "Freelancing",
+  "Freelancing & IT Consulting",
 ] as const
 
 export type ServiceName = (typeof SERVICES)[number]
@@ -34,10 +34,11 @@ export function whatsappUrl(message?: string): string {
 
 /**
  * W2 (redesign) — expanded service detail data for the Services page.
- * PROPOSED COPY — owner to confirm. Drafted from BRIEF.md §4 (benefit-led
- * headlines, bullets) and expanded with "who it's for" + "what happens
- * first" in the same plain-English voice. No prices, timelines,
- * guarantees, clients or stats are claimed — none were supplied.
+ * Service names and "included" lists are owner-supplied, from the owner's
+ * service document (Dec 2026). Headlines, descriptions, "who it's for"
+ * and "what happens first" are drafted copy in the same plain-English
+ * voice. No prices, timelines, guarantees, clients or stats are claimed
+ * — none were supplied.
  */
 export type ServiceDetail = {
   anchor: string
@@ -58,11 +59,10 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     description:
       "Ongoing support and annual maintenance contracts that keep your office running day to day: the computers, the network and the small problems, dealt with before they become the big ones.",
     included: [
-      "Annual maintenance contracts for offices",
-      "Remote + on-site support",
-      "One point of contact for all your IT",
-      "Help when something stops working: computers, printers, email and the everyday tools your team relies on",
-      "Regular checks so small issues are caught early",
+      "Desktop and laptop service",
+      "Windows installation and troubleshooting",
+      "Printer and server support",
+      "Annual Maintenance Contracts (AMC)",
     ],
     whoFor:
       "Small offices that depend on their computers every day but don't have, and don't want, a full-time IT person on staff.",
@@ -77,9 +77,10 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     description:
       "Office networks and servers designed, installed and maintained properly. So Wi-Fi works in every room, files are where they should be, and nobody's day is lost to a dead connection.",
     included: [
-      "Office LAN/Wi-Fi design and setup",
-      "Server installation and maintenance",
-      "Structured cabling and secure remote access",
+      "LAN and Wi-Fi installation",
+      "Router and switch configuration",
+      "Windows Server and Active Directory",
+      "Firewall and VPN configuration",
     ],
     whoFor:
       "Offices setting up a new space, outgrowing a home-style router setup, or tired of Wi-Fi dead spots and a server nobody quite trusts.",
@@ -89,14 +90,15 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
   },
   {
     anchor: "web-design",
-    name: "Web Design",
+    name: "Web Design & Development",
     headline: "Websites that look premium and bring in enquiries.",
     description:
       "Modern business websites that load fast, look the part, and turn visitors into calls. Built for the phone in your customer's hand first, then the desktop.",
     included: [
-      "Modern, mobile-first business websites",
-      "Fast loading and Google-friendly",
-      "Content and launch handled for you",
+      "Business websites",
+      "E-commerce websites",
+      "Domain and hosting",
+      "Website maintenance",
     ],
     whoFor:
       "Businesses with no website yet, or one that looks dated and brings in nothing, and who want the website handled for them, not another project to manage.",
@@ -111,9 +113,10 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     description:
       "Sensible security basics that protect your business without enterprise complexity: the protections that actually matter for a small team, set up properly and kept up to date.",
     included: [
-      "Firewall, antivirus and endpoint protection",
-      "Data backup and recovery planning",
-      "Staff awareness basics (phishing, passwords)",
+      "Security assessments",
+      "Endpoint protection",
+      "Firewall security",
+      "Backup and recovery",
     ],
     whoFor:
       "Small businesses that hold customer details, invoices or important files and want to know they're protected, without buying enterprise tools they don't need.",
@@ -123,14 +126,15 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
   },
   {
     anchor: "freelancing",
-    name: "Freelancing",
+    name: "Freelancing & IT Consulting",
     headline: "Senior hands on your project, without the agency price.",
     description:
       "Flexible, project-based help from the person actually doing the work: design, development and automation, agreed directly with you.",
     included: [
-      "Flexible project-based engagement",
-      "Design, development and automation work",
-      "Direct communication with the person doing the work",
+      "Remote IT support",
+      "Software and IT consulting",
+      "Website projects",
+      "Technical outsourcing",
     ],
     whoFor:
       "Anyone with a defined project: a website, a tool, an automation, who wants it done well by one experienced person, not handed down a chain of account managers.",
@@ -145,7 +149,7 @@ export type FaqItem = { q: string; a: string }
 export const FAQ_ALL: FaqItem[] = [
   {
     q: "What services does Zecsis offer?",
-    a: "Five services: IT Support & AMC, Networking & Servers, Web Design, Cybersecurity, and Freelancing (design, development and automation work). You can use one service on its own or hand us the whole lot. Either way, you deal with the same team.",
+    a: "Five services: IT Support & AMC, Networking & Servers, Web Design & Development, Cybersecurity, and Freelancing & IT Consulting (design, development and automation work). You can use one service on its own or hand us the whole lot. Either way, you deal with the same team.",
   },
   {
     q: "What is an AMC, and what does it cover?",
