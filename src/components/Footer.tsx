@@ -3,6 +3,8 @@ import { Phone } from "lucide-react"
 import {
   COMPANY_LEGAL,
   EMAIL,
+  FACEBOOK_URL,
+  INSTAGRAM_URL,
   PHONE_DISPLAY,
   PHONE_TEL,
   SERVICE_DETAILS,
@@ -139,6 +141,26 @@ export function Footer() {
                   className="inline-flex min-h-10 items-center text-sm text-cream-200 hover:text-cream-100 hover:underline hover:underline-offset-4"
                 >
                   {SITE_DISPLAY}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={FACEBOOK_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-10 items-center text-sm text-cream-200 hover:text-cream-100 hover:underline hover:underline-offset-4"
+                >
+                  Facebook
+                </a>
+              </li>
+              <li>
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-10 items-center text-sm text-cream-200 hover:text-cream-100 hover:underline hover:underline-offset-4"
+                >
+                  Instagram
                 </a>
               </li>
             </ul>
