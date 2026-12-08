@@ -24,7 +24,7 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
   "/": {
     title: "Zecsis Tech Solutions | IT Support, Networking, Web Design & Cybersecurity",
     description:
-      "Zecsis Tech Solutions, your trusted IT partner. IT support & AMC, networking, web design and cybersecurity for small businesses. Call +91 98765 43210.",
+      "Zecsis Tech Solutions, your trusted IT partner. IT support & AMC, networking, web design and cybersecurity for small businesses. Call +91 89775 69555.",
   },
   "/about": {
     title: "About | Zecsis Tech Solutions",
@@ -44,7 +44,7 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
   "/contact": {
     title: "Contact | Zecsis Tech Solutions",
     description:
-      "Contact Zecsis Tech Solutions: call +91 98765 43210, WhatsApp or email contact@zecsis.com. Talk to an engineer, not a sales queue.",
+      "Contact Zecsis Tech Solutions: call +91 89775 69555, WhatsApp or email contact@zecsis.com. Talk to an engineer, not a sales queue.",
   },
 }
 

@@ -57,7 +57,7 @@ export default function Contact() {
     if (meta) {
       meta.setAttribute(
         "content",
-        "Contact Zecsis Tech Solutions. Call +91 98765 43210, WhatsApp, or email contact@zecsis.com. A real engineer will answer.",
+        "Contact Zecsis Tech Solutions. Call +91 89775 69555, WhatsApp, or email contact@zecsis.com. A real engineer will answer.",
       )
     }
   }, [])
