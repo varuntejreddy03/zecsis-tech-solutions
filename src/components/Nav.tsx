@@ -66,13 +66,15 @@ export function Nav() {
             className="flex min-h-11 items-center gap-2.5 pl-1"
             aria-label={`${COMPANY_NAME} home page`}
           >
-            <img
-              src="/logo.png"
-              alt=""
-              width={40}
-              height={38}
-              className="h-9 w-auto"
-            />
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-pine-800 ring-1 ring-gold-500/60">
+              <img
+                src="/logo.png"
+                alt=""
+                width={40}
+                height={38}
+                className="h-9 w-auto"
+              />
+            </span>
             <span className="font-display text-lg font-semibold tracking-tight text-pine-900">
               Zecsis
             </span>

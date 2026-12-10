@@ -69,7 +69,9 @@ export function Loader() {
       transition={{ duration: 0.2, ease: "easeOut" }}
     >
       {reduced ? (
-        <img src="/logo.png" alt="" width={96} height={91} className="h-24 w-auto" />
+        <span className="flex size-28 items-center justify-center rounded-full bg-pine-800 ring-1 ring-gold-500/60">
+          <img src="/logo.png" alt="" width={96} height={91} className="h-24 w-auto" />
+        </span>
       ) : (
         <>
           {/* Z-globe mark, drawn stroke by stroke (echoes the logo). */}
