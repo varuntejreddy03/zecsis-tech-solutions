@@ -75,9 +75,13 @@ export function Nav() {
                 className="h-9 w-auto"
               />
             </span>
-            <span className="font-display text-lg font-semibold tracking-tight text-pine-900">
-              Zecsis
-            </span>
+            <img
+              src="/wordmark.png"
+              alt=""
+              width={94}
+              height={36}
+              className="h-9 w-auto"
+            />
           </NavLink>
 
           <div className="hidden items-center gap-1 md:flex">
