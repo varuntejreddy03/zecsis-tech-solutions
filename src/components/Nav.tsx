@@ -66,21 +66,12 @@ export function Nav() {
             className="flex min-h-11 items-center gap-2.5 pl-1"
             aria-label={`${COMPANY_NAME} home page`}
           >
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-pine-800 ring-1 ring-gold-500/60">
-              <img
-                src="/logo.png"
-                alt=""
-                width={40}
-                height={38}
-                className="h-9 w-auto"
-              />
-            </span>
             <img
               src="/wordmark.png"
               alt=""
-              width={94}
-              height={36}
-              className="h-9 w-auto"
+              width={115}
+              height={44}
+              className="h-11 w-auto"
             />
           </NavLink>
 
