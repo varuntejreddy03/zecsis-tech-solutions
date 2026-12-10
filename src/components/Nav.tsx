@@ -20,7 +20,7 @@ const LINKS = [
 
 const linkClassName = ({ isActive }: { isActive: boolean }) =>
   cn(
-    "inline-flex min-h-10 items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium transition-colors hover:text-pine-950",
+    "inline-flex min-h-10 items-center gap-1 rounded-full px-3 py-1.5 text-base font-medium transition-colors hover:text-pine-950",
     isActive
       ? "bg-cream-200/80 text-pine-950 underline decoration-gold-500 decoration-2 underline-offset-4"
       : "text-pine-800",

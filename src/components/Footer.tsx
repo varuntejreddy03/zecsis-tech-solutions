@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom"
 import { Phone } from "lucide-react"
 import {
+  ADDRESS,
+  BUSINESS_HOURS,
   COMPANY_LEGAL,
   EMAIL,
   FACEBOOK_URL,
@@ -186,6 +188,9 @@ export function Footer() {
         <div className="border-t border-pine-800 pt-6">
           <p className="text-sm text-cream-200">
             © 2026 Zecsis Tech Solutions. {TAGLINE}.
+          </p>
+          <p className="mt-2 text-sm text-cream-200">
+            {ADDRESS} · Open {BUSINESS_HOURS}
           </p>
         </div>
       </div>

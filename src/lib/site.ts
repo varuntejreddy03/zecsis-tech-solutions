@@ -13,6 +13,8 @@ export const INSTAGRAM_URL = "https://www.instagram.com/zecsis.tech"
 export const COMPANY_NAME = "Zecsis Tech Solutions"
 export const COMPANY_LEGAL = "ZECSIS TECH SOLUTIONS PRIVATE LIMITED"
 export const TAGLINE = "Your Trusted IT Partner"
+export const ADDRESS = "Near Kothapet Shivalayam Temple, Guntur - 522001"
+export const BUSINESS_HOURS = "9:00 AM – 7:00 PM"
 export const CONTACT_FORM_ENDPOINT =
   (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined)?.trim() ?? ""
 
@@ -201,5 +203,12 @@ export const LOCAL_BUSINESS_JSON_LD = {
   telephone: PHONE_DISPLAY,
   email: EMAIL,
   url: SITE_URL,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Near Kothapet Shivalayam Temple",
+    addressLocality: "Guntur",
+    postalCode: "522001",
+    addressCountry: "IN",
+  },
 }
 

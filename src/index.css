@@ -187,11 +187,14 @@
        scroll would double-smooth / fight it; without Lenis (reduced
        motion) anchors jump instantly, which is the correct behaviour. */
     scroll-behavior: auto;
+    /* Owner asked for bigger letters (Dec 2026): 1rem = 18px, so all
+       rem-sized text and spacing scale up together. */
+    font-size: 18px;
   }
 
   body {
     @apply bg-cream-100 font-sans text-pine-700 antialiased;
-    font-size: 16px;
+    font-size: 18px;
     line-height: 1.5;
     font-optical-sizing: auto;
     text-rendering: optimizeLegibility;

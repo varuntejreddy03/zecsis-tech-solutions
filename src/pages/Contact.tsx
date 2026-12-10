@@ -9,6 +9,8 @@ import { ShowcaseImage } from "../components/ShowcaseImage"
 import { UrgencyStrip } from "./Process"
 import { BlurFade } from "../components/ui/blur-fade"
 import {
+  ADDRESS,
+  BUSINESS_HOURS,
   EMAIL,
   FAQ_ALL,
   LOCAL_BUSINESS_JSON_LD,
@@ -169,7 +171,7 @@ export default function Contact() {
         </p>
       </section>
 
-      {/* Office address + business hours placeholder paired with studio visual */}
+      {/* Office address + business hours paired with studio visual */}
       <section aria-label="Office and hours" className="mx-auto max-w-7xl px-6 pb-14 sm:pb-20">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
           <div className="flex flex-col justify-center rounded-2xl bg-cream-50 p-6 shadow-sm ring-1 ring-cream-300 sm:p-8 lg:col-span-7">
@@ -177,9 +179,9 @@ export default function Contact() {
               Visit us
             </p>
             <p className="mt-3 max-w-prose text-base leading-relaxed text-pine-700">
-              Office address: [PLACEHOLDER: needs owner input]
+              Office address: {ADDRESS}
               <br />
-              Business hours: [PLACEHOLDER: needs owner input]
+              Business hours: {BUSINESS_HOURS}
             </p>
           </div>
           <div className="lg:col-span-5">
