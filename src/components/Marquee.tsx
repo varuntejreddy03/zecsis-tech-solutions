@@ -3,7 +3,7 @@ import { usePrefersReducedMotion } from "../lib/use-prefers-reduced-motion"
 import { Marquee as MarqueeUI } from "./ui/marquee"
 
 /**
- * Marquee strip — the five service names scrolling under the hero.
+ * Marquee strip — the four service names scrolling under the hero.
  * Magic UI marquee (vendored): calm 45s loop, pauses on hover.
  * Under prefers-reduced-motion the strip renders as a static,
  * centred, wrapping row — no animation at all.

@@ -34,7 +34,7 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
   "/services": {
     title: "Services | Zecsis Tech Solutions",
     description:
-      "Five services, one team: IT support & AMC, networking & servers, web design, cybersecurity and freelancing from Zecsis Tech Solutions.",
+      "Four services, one team: IT support & AMC, networking & servers, web design and cybersecurity from Zecsis Tech Solutions.",
   },
   "/process": {
     title: "How we work | Zecsis Tech Solutions",

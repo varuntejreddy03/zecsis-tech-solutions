@@ -1,5 +1,4 @@
 import {
-  Briefcase,
   LifeBuoy,
   Network,
   Palette,
@@ -56,14 +55,5 @@ export const SERVICE_THEMES: Record<ServiceName, ServiceTheme> = {
     iconClass: "text-blue-700",
     badgeClass: "bg-blue-50 text-blue-900 ring-1 ring-blue-200",
     accentDotClass: "bg-blue-500",
-  },
-  "Freelancing & IT Consulting": {
-    icon: Briefcase,
-    image: "/images/real-freelancing.webp",
-    imageAlt:
-      "Sunlit independent engineer desk with laptop, mechanical keyboard, notebook, and plant",
-    iconClass: "text-violet-700",
-    badgeClass: "bg-violet-50 text-violet-900 ring-1 ring-violet-200",
-    accentDotClass: "bg-violet-500",
   },
 }

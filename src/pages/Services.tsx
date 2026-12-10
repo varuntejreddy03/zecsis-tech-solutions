@@ -61,7 +61,7 @@ export default function Services() {
     if (meta) {
       meta.setAttribute(
         "content",
-        "Five services, one team: IT Support & AMC, Networking & Servers, Web Design & Development, Cybersecurity and Freelancing & IT Consulting from Zecsis Tech Solutions.",
+        "Four services, one team: IT Support & AMC, Networking & Servers, Web Design & Development and Cybersecurity from Zecsis Tech Solutions.",
       )
     }
   }, [])
@@ -102,7 +102,7 @@ export default function Services() {
                 <span className="text-cream-100">Services</span>
               </nav>
               <h1 className="mt-5 max-w-3xl font-display text-[38px] leading-[1.05] font-semibold tracking-[-0.03em] text-balance text-cream-100 sm:text-5xl lg:text-[56px]">
-                Five services. One{" "}
+                Four services. One{" "}
                 <span className="text-gold-400">team.</span>
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-pine-100 sm:text-lg">
@@ -126,7 +126,7 @@ export default function Services() {
                   <span className="flex size-8 items-center justify-center rounded-full bg-cream-100/20 text-cream-100 transition-transform duration-200 group-hover:translate-y-0.5">
                     <ArrowDown className="size-4" aria-hidden="true" />
                   </span>
-                  Compare all five
+                  Compare all four
                 </a>
               </div>
             </div>
@@ -182,7 +182,7 @@ export default function Services() {
         </ul>
       </nav>
 
-      {/* Five alternating service product chapters */}
+      {/* Four alternating service product chapters */}
       {SERVICE_DETAILS.map((service, i) => {
         const theme = SERVICE_THEMES[service.name]
         const Icon = theme.icon

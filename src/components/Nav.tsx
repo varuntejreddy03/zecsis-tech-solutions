@@ -169,7 +169,7 @@ export function Nav() {
               <div className="flex flex-col justify-between bg-pine-800 p-6 text-cream-100 md:col-span-4">
                 <div>
                   <p className="font-display text-2xl font-semibold text-cream-100">
-                    Five services.
+                    Four services.
                     <br />
                     <span className="text-gold-400">One team.</span>
                   </p>
@@ -183,7 +183,7 @@ export function Nav() {
                   onClick={() => setServicesOpen(false)}
                   className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-400 hover:underline hover:underline-offset-4"
                 >
-                  All five services
+                  All four services
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
               </div>

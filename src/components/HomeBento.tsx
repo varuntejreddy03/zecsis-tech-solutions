@@ -94,13 +94,13 @@ export function HomeBento() {
               <span className="flex size-7 items-center justify-center rounded-full bg-pine-950 text-gold-400 transition-transform duration-200 group-hover:translate-x-0.5">
                 <ArrowRight className="size-3.5" aria-hidden="true" />
               </span>
-              Explore all five services
+              Explore all four services
             </Link>
           </div>
         </article>
       </BlurFade>
 
-      {/* Card 2 (5 cols, cream-50): Plain English before work starts */}
+      {/* Card 2 (5 cols, cream-50): Know the plan before work starts */}
       <BlurFade className="lg:col-span-5" delay={0.08}>
         <article className="flex h-full flex-col justify-between rounded-3xl bg-cream-50 p-6 shadow-sm ring-1 ring-cream-300 sm:p-8">
           <div>
@@ -109,10 +109,7 @@ export function HomeBento() {
               alt="Web design studio desk with geometric interface layouts in daylight"
               aspectClass="aspect-[16/10]"
             />
-            <h3 className="mt-5 font-display text-xl font-semibold tracking-tight text-pine-900 sm:text-2xl">
-              Plain English, before work starts.
-            </h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-pine-700">
+            <p className="mt-5 text-[15px] leading-relaxed text-pine-700">
               You know what needs doing, in what order, and what it involves
               before anything begins.
             </p>

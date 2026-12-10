@@ -23,7 +23,6 @@ export const SERVICES = [
   "Networking & Servers",
   "Web Design & Development",
   "Cybersecurity",
-  "Freelancing & IT Consulting",
 ] as const
 
 export type ServiceName = (typeof SERVICES)[number]
@@ -59,15 +58,17 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     name: "IT Support & AMC",
     headline: "Your systems, looked after before they break.",
     description:
-      "Ongoing support and annual maintenance contracts that keep your office running day to day: the computers, the network and the small problems, dealt with before they become the big ones.",
+      "Ongoing support and annual maintenance contracts that keep your office running day to day: the computers, the network and the small problems, dealt with before they become the big ones. Project work is part of it too: design, development and automation, agreed directly with the person doing the work.",
     included: [
       "Desktop and laptop service",
       "Windows installation and troubleshooting",
       "Printer and server support",
       "Annual Maintenance Contracts (AMC)",
+      "Remote IT support",
+      "Project work: design, development and automation",
     ],
     whoFor:
-      "Small offices that depend on their computers every day but don't have, and don't want, a full-time IT person on staff.",
+      "Small offices that depend on their computers every day but don't have, and don't want, a full-time IT person on staff. Also for anyone with a defined project — a website, a tool, an automation — who wants it done well by one experienced person, directly.",
     firstStep:
       "Call us and tell us what keeps going wrong. We'll look at what you have now and agree what an AMC would cover for your office, before any work starts.",
     outcome: "Fewer breakdowns, one number to call",
@@ -126,24 +127,6 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       "We look at what you have now: your computers, your backups, how your team works, and tell you plainly where the gaps are and what to fix first.",
     outcome: "Protection sized to your budget",
   },
-  {
-    anchor: "freelancing",
-    name: "Freelancing & IT Consulting",
-    headline: "Senior hands on your project, without the agency price.",
-    description:
-      "Flexible, project-based help from the person actually doing the work: design, development and automation, agreed directly with you.",
-    included: [
-      "Remote IT support",
-      "Software and IT consulting",
-      "Website projects",
-      "Technical outsourcing",
-    ],
-    whoFor:
-      "Anyone with a defined project: a website, a tool, an automation, who wants it done well by one experienced person, not handed down a chain of account managers.",
-    firstStep:
-      "Tell us what you need built or fixed. We'll talk it through, agree the scope with you directly, and tell you plainly what it involves before starting.",
-    outcome: "One experienced person, direct",
-  },
 ]
 
 export type FaqItem = { q: string; a: string }
@@ -151,7 +134,7 @@ export type FaqItem = { q: string; a: string }
 export const FAQ_ALL: FaqItem[] = [
   {
     q: "What services does Zecsis offer?",
-    a: "Five services: IT Support & AMC, Networking & Servers, Web Design & Development, Cybersecurity, and Freelancing & IT Consulting (design, development and automation work). You can use one service on its own or hand us the whole lot. Either way, you deal with the same team.",
+    a: "Four services: IT Support & AMC, Networking & Servers, Web Design & Development, and Cybersecurity. IT Support & AMC also covers project work — design, development and automation. You can use one service on its own or hand us the whole lot. Either way, you deal with the same team.",
   },
   {
     q: "What is an AMC, and what does it cover?",
@@ -168,10 +151,6 @@ export const FAQ_ALL: FaqItem[] = [
   {
     q: "What does cybersecurity for a small business involve?",
     a: "The practical basics: firewall, antivirus and endpoint protection on your computers, data backup and recovery planning so a failure doesn't become a disaster, and staff awareness basics: spotting phishing emails and using strong passwords.",
-  },
-  {
-    q: "How does a freelancing engagement work?",
-    a: "It's flexible and project-based: you tell us what you need, design, development or automation work, and we agree the scope with you directly. You communicate with the person doing the work, not through layers of account managers.",
   },
 ]
 

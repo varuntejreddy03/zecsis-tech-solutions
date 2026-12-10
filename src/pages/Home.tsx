@@ -118,7 +118,7 @@ export default function Home() {
     if (meta) {
       meta.setAttribute(
         "content",
-        "Zecsis Tech Solutions, your trusted IT partner. IT support & AMC, networking & servers, web design, cybersecurity and freelancing for small businesses.",
+        "Zecsis Tech Solutions, your trusted IT partner. IT support & AMC, networking & servers, web design and cybersecurity for small businesses.",
       )
     }
   }, [])
@@ -224,7 +224,7 @@ export default function Home() {
                           transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
                         />
                       )}
-                      Five services, one team
+                      Four services, one team
                     </span>
                     <span className="font-medium text-gold-400">
                       Your Trusted IT Partner
@@ -258,7 +258,7 @@ export default function Home() {
         <BlurFade>
           <SectionHeading
             number="02"
-            title="Five services. One team."
+            title="Four services. One team."
             tone="cream"
           />
         </BlurFade>

@@ -46,8 +46,8 @@ export type NetworkSvgProps = {
 }
 
 const VARIANT_LABELS: Record<NetworkVariant, string> = {
-  home: "Network of the five Zecsis services connected to one team",
-  services: "Five service hubs linked in one network",
+  home: "Network of the four Zecsis services connected to one team",
+  services: "Four service hubs linked in one network",
   about: "One line connecting your business to Zecsis",
   process: "A path through four steps: Assess, Plan, Deploy, Support",
   contact: "Call, WhatsApp, email and the enquiry form converging on one phone",

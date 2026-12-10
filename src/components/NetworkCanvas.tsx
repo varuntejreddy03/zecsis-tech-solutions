@@ -413,8 +413,8 @@ function LiveNetwork({
 }
 
 const VARIANT_LABELS: Record<NetworkVariant, string> = {
-  home: "Live 3D particle network of the five Zecsis services connected to one team",
-  services: "Live network of five service hubs linked together",
+  home: "Live 3D particle network of the four Zecsis services connected to one team",
+  services: "Live network of four service hubs linked together",
   about: "Live network: one line connecting your business to Zecsis",
   process:
     "Live network: a path through four steps: Assess, Plan, Deploy, Support",

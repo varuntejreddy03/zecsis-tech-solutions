@@ -62,16 +62,6 @@ const DIAGRAMS: Record<ServiceName, Diagram> = {
       { label: "Staff awareness", x: 450, y: 285 },
     ],
   },
-  "Freelancing & IT Consulting": {
-    hub: "Your project",
-    nodes: [
-      { label: "Design", x: 95, y: 85 },
-      { label: "Development", x: 280, y: 60 },
-      { label: "Automation", x: 465, y: 85 },
-      { label: "Launch", x: 110, y: 285 },
-      { label: "Support", x: 450, y: 285 },
-    ],
-  },
 }
 
 export type ServiceDiagramProps = {
@@ -132,27 +122,32 @@ export function ServiceDiagram({ service }: ServiceDiagramProps) {
           </g>
         ))}
 
-        {/* Hub — the thing the service looks after, as one. */}
+        {/* Hub — the Zecsis logo emblem, as one. */}
+        <defs>
+          <clipPath
+            id={`hub-logo-${service.replace(/[^a-z0-9]/gi, "-").toLowerCase()}`}
+          >
+            <circle cx={280} cy={180} r={44} />
+          </clipPath>
+        </defs>
+        <image
+          href="/logo.png"
+          x={236}
+          y={136}
+          width={88}
+          height={88}
+          clipPath={`url(#hub-logo-${service.replace(/[^a-z0-9]/gi, "-").toLowerCase()})`}
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        />
         <circle
           cx={280}
           cy={180}
           r={44}
-          fill="#0e3b2e"
+          fill="none"
           stroke="#c89b3c"
           strokeWidth={1.5}
         />
-        <text
-          x={280}
-          y={180}
-          textAnchor="middle"
-          dominantBaseline="central"
-          fontFamily="'DM Sans Variable', ui-sans-serif, sans-serif"
-          fontWeight={600}
-          fontSize={28}
-          fill="#e3c078"
-        >
-          Z
-        </text>
         <text
           x={280}
           y={248}
