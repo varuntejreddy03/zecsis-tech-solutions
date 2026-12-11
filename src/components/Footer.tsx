@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import { Phone } from "lucide-react"
+import { Heart, Phone } from "lucide-react"
 import {
   ADDRESS,
   BUSINESS_HOURS,
@@ -191,6 +191,33 @@ export function Footer() {
           </p>
           <p className="mt-2 text-sm text-cream-200">
             {ADDRESS} · Open {BUSINESS_HOURS}
+          </p>
+        </div>
+
+        {/* Builder credit */}
+        <div className="mt-8 border-t border-pine-800 pt-6">
+          <p className="flex items-center justify-center gap-1.5 text-sm text-cream-200">
+            Made with
+            <Heart
+              className="size-4 fill-red-500 text-red-500"
+              aria-hidden="true"
+            />
+            <span className="sr-only">love</span>
+            by
+            <a
+              href="https://www.staffarc.in/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 font-semibold text-orange-400 hover:underline hover:underline-offset-4"
+            >
+              <img
+                src="https://www.staffarc.in/images/Staffarc-logo.png"
+                alt=""
+                aria-hidden="true"
+                className="h-9 w-auto"
+              />
+              StaffArc
+            </a>
           </p>
         </div>
       </div>
