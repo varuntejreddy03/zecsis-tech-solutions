@@ -147,28 +147,6 @@ export default function Home() {
             />
           </motion.div>
           <div className="relative mx-auto max-w-7xl px-6 pt-28 pb-16 sm:pt-36 sm:pb-24">
-            {/* Brand plate: full logo, big and highlighted at the top */}
-            <motion.div
-              initial={reduced ? false : { opacity: 0, y: 18, scale: 0.98 }}
-              animate={
-                ready
-                  ? { opacity: 1, y: 0, scale: 1 }
-                  : { opacity: 0, y: 18, scale: 0.98 }
-              }
-              transition={{ delay: 0.1, duration: 0.62, ease: APPLE_EASE }}
-              className="mb-10 inline-block rounded-3xl bg-cream-50 px-6 py-5 shadow-xl ring-1 ring-gold-500/50 sm:px-8"
-            >
-              <img
-                src="/wordmark.png"
-                alt="Zecsis Tech Solutions"
-                width={800}
-                height={307}
-                className="w-[min(76vw,430px)]"
-              />
-              <p className="mt-2 text-center text-sm font-semibold tracking-wide text-pine-800 italic">
-                Your Trusted IT Partner
-              </p>
-            </motion.div>
             <div className="grid items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <HeroHeadline reduced={reduced} ready={ready} />
