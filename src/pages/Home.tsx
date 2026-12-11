@@ -201,21 +201,17 @@ export default function Home() {
                 transition={{ delay: 0.35, duration: 0.68, ease: APPLE_EASE }}
                 className="lg:col-span-5"
               >
-                <div className="group overflow-hidden rounded-3xl bg-pine-950/75 p-2.5 shadow-xl ring-1 ring-gold-500/35 backdrop-blur-sm">
-                  <div className="overflow-hidden rounded-2xl">
+                <div className="overflow-hidden rounded-3xl bg-pine-950/75 p-2.5 shadow-xl ring-1 ring-gold-500/35 backdrop-blur-sm">
+                  <div className="overflow-hidden rounded-2xl bg-cream-50">
                     <img
-                      src="/images/real-office-it.webp"
-                      alt="Sunlit small-business workspace powered by Zecsis IT support and networking"
-                      width={1200}
-                      height={675}
-                      className={
-                        reduced
-                          ? "aspect-[4/3] w-full object-cover"
-                          : "aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                      }
+                      src="/images/logo-lockup.jpg"
+                      alt="Zecsis Tech Solutions — Your Trusted IT Partner"
+                      width={1600}
+                      height={608}
+                      className="w-full"
                     />
                   </div>
-                  <div className="flex items-center justify-between gap-2 px-3 pt-3 pb-1.5 text-xs">
+                  <div className="flex items-center gap-2 px-3 pt-3 pb-1.5 text-xs">
                     <span className="inline-flex items-center gap-2 font-semibold text-cream-100">
                       {!reduced && (
                         <motion.span
@@ -225,9 +221,6 @@ export default function Home() {
                         />
                       )}
                       Four services, one team
-                    </span>
-                    <span className="font-medium text-gold-400">
-                      Your Trusted IT Partner
                     </span>
                   </div>
                 </div>
