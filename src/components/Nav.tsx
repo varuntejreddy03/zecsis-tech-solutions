@@ -67,9 +67,9 @@ export function Nav() {
             aria-label={`${COMPANY_NAME} home page`}
           >
             <img
-              src="/wordmark.png"
+              src="/logo.png"
               alt=""
-              width={115}
+              width={46}
               height={44}
               className="h-11 w-auto"
             />

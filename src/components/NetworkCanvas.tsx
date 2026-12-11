@@ -120,6 +120,8 @@ function LiveNetwork({
     if (!ctx) return
 
     const layout = NETWORK_LAYOUTS[variant]
+    const hubLogo = new Image()
+    hubLogo.src = "/logo.png"
     let w = 0
     let h = 0
     let raf = 0
@@ -317,6 +319,10 @@ function LiveNetwork({
             ctx.arc(n.x - 9, n.y + 9, 3.2, 0, Math.PI * 2)
             ctx.arc(n.x + 9, n.y - 9, 3.2, 0, Math.PI * 2)
             ctx.fill()
+          } else if (hubLogo.complete && hubLogo.naturalWidth > 0) {
+            const logoW = 56
+            const logoH = (logoW * 488) / 512
+            ctx.drawImage(hubLogo, n.x - logoW / 2, n.y - logoH / 2, logoW, logoH)
           } else {
             ctx.fillStyle = "#eed9a4"
             ctx.font = "600 30px 'DM Sans Variable', ui-sans-serif, sans-serif"
