@@ -147,14 +147,18 @@ export function NetworkSvg({
                   />
                 </g>
               ) : (
-                <image
-                  href="/logo.png"
-                  x={node.x - 22}
-                  y={node.y - 21}
-                  width={44}
-                  height={42}
-                  preserveAspectRatio="xMidYMid meet"
-                />
+                <text
+                  x={node.x}
+                  y={node.y}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fontFamily="'DM Sans Variable', ui-sans-serif, sans-serif"
+                  fontWeight={600}
+                  fontSize={28}
+                  fill={p.hubGlyph}
+                >
+                  Z
+                </text>
               )}
               {showLabels && node.label && (
                 <text

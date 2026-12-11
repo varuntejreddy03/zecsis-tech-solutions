@@ -67,11 +67,11 @@ export function Nav() {
             aria-label={`${COMPANY_NAME} home page`}
           >
             <img
-              src="/logo.png"
+              src="/wordmark.png"
               alt=""
-              width={46}
-              height={44}
-              className="h-11 w-auto"
+              width={146}
+              height={56}
+              className="h-14 w-auto"
             />
           </NavLink>
 
